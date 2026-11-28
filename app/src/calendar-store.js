@@ -149,6 +149,12 @@ function titleWordOverlap(a, b) {
 // word-for-word identical.
 function isDuplicateEvent(existing, candidate) {
   if (calendarDayKeyOf(existing.date) !== calendarDayKeyOf(candidate.date)) return false;
+  // Two courses' events with generic titles ("Review Session") on the same
+  // day are different events, not a reminder of one another -- and so are
+  // two events at different stated times.
+  const courseA = existing.courseFolder, courseB = candidate.courseFolder;
+  if (courseA && courseB && courseA !== "uncategorized" && courseB !== "uncategorized" && courseA !== courseB) return false;
+  if (existing.hasTime && candidate.hasTime && existing.time && candidate.time && existing.time !== candidate.time) return false;
   const a = normalizeEventTitle(existing.title);
   const b = normalizeEventTitle(candidate.title);
   if (!a || !b) return false;

@@ -844,13 +844,13 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 ### Concert of Action; Joint and Several Liability
 **Rule: Concert of action (Restatement § 876).** A defendant is liable for another's tortious conduct if they ordered or induced it, knowingly gave substantial assistance or encouragement to a known breach of duty, or substantially assisted a tortious result while their own conduct was itself a breach.
 
-**Rule: Joint and several liability.** Defendants who act in concert, or whose independent negligence causes an indivisible injury, are each liable for the entire harm. The plaintiff may collect from any of them but gets only one satisfaction. Defendants can seek contribution from each other. (See Week 10 for modern reforms.)
+**Rule: Joint and several liability.** Defendants who act in concert, or whose independent negligence causes an indivisible injury, are each liable for the entire harm. The plaintiff may collect from any of them but gets only one satisfaction. Defendants can seek contribution from each other. 
 - **Enterprise liability (Hall v. du Pont):** in a small industry that **jointly controlled the risk** through common safety standards, the burden of causation shifts to all members.
 
 ### Market Share Liability
-**Rule: Market share liability.** When (1) the product is fungible (made from an identical formula), (2) the plaintiff can't identify the maker through no fault of her own, and (3) she joins manufacturers of a substantial share of the market, the burden shifts to each defendant to prove it couldn't have made the product. Each non-exonerated defendant pays its share of the market.
+**Rule: Market share liability.** When (1) the product is fungible (made from an identical formula), (2) the plaintiff can't identify the maker through no fault of their own, and (3) plaintiff joins manufacturers of a substantial share of the market, the burden shifts to each defendant to prove it couldn't have made the product. Each non-exonerated defendant pays its share of the market.
 - **Brown v. Superior Court:** market-share liability is **several only**; the plaintiff bears the shares of absent or bankrupt makers.
-- **Risk contribution (Collins, Wis.):** each maker that contributed to the risk can be liable, even without a substantial market share.
+- **Risk contribution (Collins v. Eli Lily):** each maker that contributed to the risk can be liable, even without a substantial market share.
 
 **Case: Sindell v. Abbott Laboratories** (Cal. 1980)
 - **Facts:** Sindell's mother took DES during pregnancy to prevent miscarriage. Years later, Sindell developed cancer caused by the drug. About 200 companies made DES from the same formula, and after decades she couldn't identify which one made her mother's pills.
@@ -868,10 +868,10 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 - **Facts:** Stevedores (the charterers' servants) negligently let a plank fall into a ship's hold, which was filled with petrol vapor. The plank caused a spark, which ignited the vapor, and the ship burned. Arbitrators found some damage from a falling plank was foreseeable, but a fire was not.
 - **Issue:** Is the defendant liable for an unforeseeable fire caused directly by its negligence?
 - **Holding:** Yes. Because some damage was foreseeable, the act was negligent, and the defendant is liable for all **direct** consequences, including the unforeseeable fire.
-- **Takeaway:** Under the direct consequences test, D is liable for all direct consequences of negligence, even unforeseeable ones. Wagon Mound I later rejected it, and Andrews's Palsgraf dissent endorses it.
+- **Takeaway:** Under the direct consequences test, D is liable for all direct consequences of negligence, even unforeseeable ones. Wagon Mound I later rejected it, and Andrews's dissent in Palsgraf endorses it.
 
 ### Duty vs. Proximate Cause
-**Rule: Duty before proximate cause.** The question of liability comes before the measure of consequences. If the plaintiff was outside the range of foreseeable danger, there's no duty to her, so proximate cause is never reached.
+**Rule: Duty before proximate cause.** The question of liability comes before the measure of consequences. If the plaintiff was outside the range of foreseeable danger, there's no duty to that person, so proximate cause is never reached.
 
 **Rule: Proximate cause.** Everyone owes a duty to the world at large. Liability is limited by proximate cause, which is a matter of "convenience, public policy, [and] a rough sense of justice." Factors: a natural and continuous sequence between cause and effect; whether the act was a substantial factor; a direct connection without too many intervening causes; whether the result was foreseeable; and remoteness in time and space.
 - **Takeaway:** Cardozo: no duty to an unforeseeable plaintiff, so proximate cause is never reached (the majority view). Andrews: a duty to everyone, with liability limited by proximate cause factors (natural and continuous sequence, substantial factor, directness, foreseeability, and remoteness in time and space).
@@ -892,7 +892,7 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 - **Takeaway:** D is liable only for harm of a foreseeable kind, not for all direct consequences. Wagon Mound I replaced the Polemis direct consequences test in England.
 
 ### Type vs. Manner of Harm
-**Rule: Type vs. manner of harm.** Only the type (genus) of harm must be foreseeable, not the precise manner in which it happens or the exact sequence of events.
+**Rule: Type vs. manner of harm.** Only the type of harm must be foreseeable, not the precise manner in which it happens or the exact sequence of events.
 
 **Case: Hughes v. Lord Advocate** (H.L. 1963)
 - **Facts:** Post Office workers left an open manhole under a tent, surrounded by lit paraffin lamps, while they went on break. An 8-year-old took a lamp down the manhole; coming out, he knocked it into the hole. Paraffin vaporized and **exploded** (an unlikely event), and he fell in and was badly burned.
@@ -1314,7 +1314,7 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 - Warnings can also inform users of **safer alternatives** (Liriano), so a duty may exist even for an obvious danger if a warning would tell users how to avoid it.
 - **Employers:** workers' compensation bars suits against employers, which pushes injured workers to sue manufacturers.
 
-**Case: Burke v. Spartanics Ltd.** (2d Cir. 2001) (Calabresi, J.)
+**Case: Burke v. Spartanics Ltd.** (2d Cir. 2001)
 - **Facts:** Burke reached behind a metal-shearing machine to clear cut metal, bracing his right hand on the cutting surface, as he had been trained to do. His employer had installed a ramp that made this necessary. His supervisor, not seeing him, made a cut and severed his fingers. Burke had used the machine for seven months and fully understood the danger. He argued there should have been a warning at the back of the machine.
 - **Issue:** Did the jury instruction misstate New York law by letting Burke's own knowledge negate the duty to warn, and if so, was the error harmless?
 - **Holding:**

@@ -1718,8 +1718,6 @@ Under **20(b)** the court may order **separate trials** to prevent prejudice.
 
 **Rule § 1367(c):** The court **may decline** supplemental jurisdiction if: (1) the claim raises a **novel or complex issue of state law**; (2) the claim **substantially predominates** over the original-jurisdiction claims; (3) the court has **dismissed all claims** with original jurisdiction; or (4) in **exceptional circumstances**, other compelling reasons.
 
-**State National Insurance v. Yates** is introduced (CB 956–57) as an illustration of the § 1367(a) "common nucleus" test. Only the introductory note was in the assigned pages, and it ends before the opinion.
-
 ### Reading: *Exxon Mobil Corp. v. Allapattah Services, Inc.* (CB 962–80)
 **Rule: Background doctrines before § 1367.**
 - **Pendent-claim jurisdiction (Gibbs):** With a federal claim, the court has power (not obligation) to hear related state claims from a **common nucleus of operative fact**.
@@ -1814,8 +1812,8 @@ Under **20(b)** the court may order **separate trials** to prevent prejudice.
 - **Facts:**
   - Lewis (Kentucky) sued in Kentucky state court after a bulldozer injury, naming **Caterpillar** (Delaware/Illinois) and **Whayne Supply** (Kentucky). **No complete diversity** from the start.
   - **Liberty Mutual** (Massachusetts), the employer's workers' comp insurer, intervened with subrogation claims against both defendants.
-  - Lewis settled with Whayne Supply, and Caterpillar **removed one day before the one-year limit**. But **Liberty Mutual's claim against Whayne Supply was still pending**, so Whayne (a Kentucky citizen) was still a defendant.
-  - Lewis **timely moved to remand**; the district court **erroneously denied** it.
+  - Lewis settled with Whayne Supply, and Caterpillar removed the case to federal court one day before the one-year limit. But **Liberty Mutual's claim against Whayne Supply was still pending**, so Whayne (a Kentucky citizen) was still a defendant.
+  - Lewis timely moved to send the case back to state court; the district court **erroneously denied** it.
   - Years later, Liberty Mutual settled with Whayne, which was dismissed, creating complete diversity. A jury then returned a verdict for **Caterpillar**. The Sixth Circuit vacated for lack of jurisdiction at removal.
 - **Issue:** Must a federal judgment be vacated because complete diversity was missing at removal and remand was wrongly denied, when the nondiverse defendant was dismissed and complete diversity existed by trial and judgment?
 - **Holding:** No. The judgment stands; the defect was cured before judgment. **Reversed.**
