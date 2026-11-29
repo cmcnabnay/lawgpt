@@ -364,7 +364,7 @@ function startRun(userId, runId, prompt, cwd, title, pdfFiles = [], { restricted
   const entry = { userId, title: title || "Agent run", output: "", result: "", turns: [{ prompt, result: "", steps: [] }], status: "running", child: null };
   liveRuns.set(runId, entry);
   const usePdfInput = pdfFiles.length > 0;
-  const fullPrompt = restricted ? prompt + RESTRICTED_PROMPT_NOTE : prompt;
+  const fullPrompt = prompt + (restricted ? RESTRICTED_PROMPT_NOTE : ADMIN_PROMPT_NOTE);
   spawnClaude(entry, userId, runId, [
     "-p",
     ...(usePdfInput ? ["--input-format", "stream-json"] : []),
@@ -388,6 +388,10 @@ function startRun(userId, runId, prompt, cwd, title, pdfFiles = [], { restricted
 // Admins (restricted: false) keep the original --permission-mode auto.
 // Defaults to restricted so a caller that forgets to pass it fails closed.
 const RESTRICTED_SETTINGS = JSON.stringify({
+  // No claude.ai connectors (Claude Docs, Microsoft 365, ...): browser users
+  // don't have the server owner's claude.ai account, and nothing they
+  // generate may be saved there -- answers live only in the run's output.
+  disableClaudeAiConnectors: true,
   permissions: {
     // Claude Code reads files inside its cwd without asking, so everything
     // in the repo outside documents/ and notes/ has to be denied explicitly.
@@ -425,8 +429,18 @@ function emailMcpArgs(userId){
   return ["--mcp-config", JSON.stringify(config), "--strict-mcp-config"];
 }
 
+// Admin runs: full tools, but still no claude.ai connectors, and no writes
+// to documents/ (the course materials) -- admins save their own output to
+// notes/ instead. The deny covers Write/Edit/NotebookEdit; Bash is not
+// sandboxed, so this relies on the agent following ADMIN_PROMPT_NOTE there.
+const REPO_DOCUMENTS = path.join(__dirname, "..", "..", "documents");
+const ADMIN_SETTINGS = JSON.stringify({
+  disableClaudeAiConnectors: true,
+  permissions: { deny: [`Edit(/${REPO_DOCUMENTS}/**)`] }
+});
+
 function permissionArgs(restricted, userId){
-  if (!restricted) return ["--permission-mode", "auto", "--allowedTools", ...EMAIL_TOOLS, ...emailMcpArgs(userId)];
+  if (!restricted) return ["--permission-mode", "auto", "--allowedTools", ...EMAIL_TOOLS, "--settings", ADMIN_SETTINGS, ...emailMcpArgs(userId)];
   return [
     "--permission-mode", "dontAsk",
     "--allowedTools", "Read(./documents/**)", "Read(./notes/**)", "Glob", "Grep", "WebSearch", ...EMAIL_TOOLS,
@@ -436,10 +450,14 @@ function permissionArgs(restricted, userId){
   ];
 }
 
+const ADMIN_PROMPT_NOTE =
+  "\n\n---\n\nDo not save anything to claude.ai. You may save files only under notes/; never create or " +
+  "modify anything under documents/. Otherwise put your output in your response.";
+
 const RESTRICTED_PROMPT_NOTE =
   "\n\n---\n\nYou can only read files under documents/ and notes/, and the user's own synced email through " +
-  "the search_emails and read_email tools. You cannot edit or create files, " +
-  "run commands, or fetch URLs -- put your whole answer in your response.";
+  "the search_emails and read_email tools. You cannot edit, create or save files or documents anywhere " +
+  "(including claude.ai), run commands, or fetch URLs -- put your whole answer in your response.";
 
 // Sends a follow-up message into an already-finished run's own Claude Code
 // session, so the Agent tab's chatbox can keep a conversation going instead
@@ -475,7 +493,7 @@ async function continueRun(userId, runId, followupPrompt, cwd, { restricted = tr
     ...permissionArgs(restricted, userId),
     "--output-format", "stream-json",
     "--verbose"
-  ], cwd, restricted ? followupPrompt + RESTRICTED_PROMPT_NOTE : followupPrompt);
+  ], cwd, followupPrompt + (restricted ? RESTRICTED_PROMPT_NOTE : ADMIN_PROMPT_NOTE));
 }
 
 function getLiveRun(runId){
