@@ -368,7 +368,7 @@ function startRun(userId, runId, prompt, cwd, title, pdfFiles = [], { restricted
   spawnClaude(entry, userId, runId, [
     "-p",
     ...(usePdfInput ? ["--input-format", "stream-json"] : []),
-    ...permissionArgs(restricted),
+    ...permissionArgs(restricted, userId),
     "--output-format", "stream-json",
     "--verbose",
     "--session-id", runId
@@ -402,19 +402,43 @@ const RESTRICTED_SETTINGS = JSON.stringify({
   }
 });
 
-function permissionArgs(restricted){
-  if (!restricted) return ["--permission-mode", "auto"];
+// Every run gets the lawgpt-email MCP server (email-mcp-server.js), pinned
+// to the signed-in user's id through its environment -- the only way the
+// agent reads email. The tools take no user id, so a run can only ever see
+// its own user's rows in email_messages. --strict-mcp-config (both modes)
+// keeps every other MCP server out, including the server account's own
+// claude.ai connectors such as Microsoft 365.
+const EMAIL_MCP_SERVER = path.join(__dirname, "email-mcp-server.js");
+const EMAIL_TOOLS = ["mcp__lawgpt_email__search_emails", "mcp__lawgpt_email__read_email"];
+
+function emailMcpArgs(userId){
+  const config = {
+    mcpServers: {
+      lawgpt_email: {
+        type: "stdio",
+        command: process.execPath,
+        args: [EMAIL_MCP_SERVER],
+        env: { LAWGPT_EMAIL_USER_ID: String(userId || "") }
+      }
+    }
+  };
+  return ["--mcp-config", JSON.stringify(config), "--strict-mcp-config"];
+}
+
+function permissionArgs(restricted, userId){
+  if (!restricted) return ["--permission-mode", "auto", "--allowedTools", ...EMAIL_TOOLS, ...emailMcpArgs(userId)];
   return [
     "--permission-mode", "dontAsk",
-    "--allowedTools", "Read(./documents/**)", "Read(./notes/**)", "Glob", "Grep", "WebSearch",
+    "--allowedTools", "Read(./documents/**)", "Read(./notes/**)", "Glob", "Grep", "WebSearch", ...EMAIL_TOOLS,
     "--disallowedTools", "Bash", "Edit", "Write", "NotebookEdit", "WebFetch", "Agent",
     "--settings", RESTRICTED_SETTINGS,
-    "--strict-mcp-config"
+    ...emailMcpArgs(userId)
   ];
 }
 
 const RESTRICTED_PROMPT_NOTE =
-  "\n\n---\n\nYou can only read files under documents/ and notes/. You cannot edit or create files, " +
+  "\n\n---\n\nYou can only read files under documents/ and notes/, and the user's own synced email through " +
+  "the search_emails and read_email tools. You cannot edit or create files, " +
   "run commands, or fetch URLs -- put your whole answer in your response.";
 
 // Sends a follow-up message into an already-finished run's own Claude Code
@@ -448,7 +472,7 @@ async function continueRun(userId, runId, followupPrompt, cwd, { restricted = tr
   spawnClaude(entry, userId, runId, [
     "--resume", runId,
     "-p",
-    ...permissionArgs(restricted),
+    ...permissionArgs(restricted, userId),
     "--output-format", "stream-json",
     "--verbose"
   ], cwd, restricted ? followupPrompt + RESTRICTED_PROMPT_NOTE : followupPrompt);

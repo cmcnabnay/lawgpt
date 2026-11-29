@@ -159,4 +159,29 @@ async function updateMessage(userId, id, patch){
   return result.rows[0] ? result.rows[0].data : null;
 }
 
-module.exports = { getDeltaLink, getIds, addMessages, getAll, getAllSummaries, getMessage, getStaleForReclassify, deleteMessage, markDone, updateMessage };
+// Newest-first page of one user's messages (without bodies), optionally
+// filtered by a case-insensitive text match on subject/sender/body and by
+// received date -- what the agent's email tools (email-mcp-server.js) use.
+// Always scoped to userId; there is deliberately no cross-user variant.
+async function searchSummaries(userId, { query, after, before, limit = 20, offset = 0 } = {}){
+  if (!appPool || !userId) return [];
+  const params = [userId];
+  const where = ["user_id = $1"];
+  if (query) {
+    params.push(`%${String(query).replace(/[\\%_]/g, "\\$&")}%`);
+    const p = `$${params.length}`;
+    where.push(`(data->>'subject' ILIKE ${p} OR data->>'from' ILIKE ${p} OR data->>'body' ILIKE ${p})`);
+  }
+  if (after) { params.push(String(after)); where.push(`received_at >= $${params.length}`); }
+  if (before) { params.push(String(before)); where.push(`received_at < $${params.length}`); }
+  params.push(Math.min(Math.max(parseInt(limit, 10) || 20, 1), 50));
+  params.push(Math.max(parseInt(offset, 10) || 0, 0));
+  const result = await appPool.query(
+    `SELECT data - 'body' AS data FROM email_messages WHERE ${where.join(" AND ")}
+     ORDER BY received_at DESC NULLS LAST LIMIT $${params.length - 1} OFFSET $${params.length}`,
+    params
+  );
+  return result.rows.map(r => r.data);
+}
+
+module.exports = { getDeltaLink, getIds, addMessages, getAll, getAllSummaries, getMessage, searchSummaries, getStaleForReclassify, deleteMessage, markDone, updateMessage };
