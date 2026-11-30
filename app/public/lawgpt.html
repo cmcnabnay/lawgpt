@@ -2123,9 +2123,7 @@ pre code {
 .calendar-event-desc{ font-size:13px; color:var(--text-muted); line-height:1.6; margin-bottom:10px; white-space:pre-wrap; }
 .calendar-event-desc[contenteditable="true"]{ outline:none; border-bottom:1px dashed var(--hairline); }
 .calendar-event-desc:empty::before{ content:"+ Add description"; opacity:0.7; }
-.calendar-event-header{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
-.calendar-event-header .calendar-event-title{ flex:1; min-width:0; }
-.calendar-event-category{ display:flex; align-items:center; gap:6px; flex-shrink:0; margin-top:2px; }
+.calendar-event-category{ display:flex; align-items:center; gap:6px; margin-bottom:10px; }
 .calendar-event-category select{
   background:var(--ink); border:1px solid var(--hairline); color:var(--text-light);
   padding:4px 8px; border-radius:var(--radius); font-family:'IBM Plex Mono',monospace; font-size:12px; cursor:pointer;
@@ -9964,12 +9962,7 @@ function renderCalendarEventModal(){
     const trimmed = title.textContent.trim();
     if (trimmed && trimmed !== ev.title) saveCalendarEventEdit(ev.id, { title: trimmed });
   });
-  // Title on the left, category picker pinned to the card's top right.
-  const header = document.createElement("div");
-  header.className = "calendar-event-header";
-  header.appendChild(title);
-  header.appendChild(buildCalendarCategoryPicker(ev));
-  body.appendChild(header);
+  body.appendChild(title);
 
   const dateLine = document.createElement("div");
   dateLine.className = "calendar-event-time";
@@ -10003,6 +9996,8 @@ function renderCalendarEventModal(){
     body.appendChild(tagRow);
     if (needsRsvp && String(calendarRsvpConfirmFor) === String(ev.id)) body.appendChild(buildCalendarRsvpConfirm(ev));
   }
+
+  body.appendChild(buildCalendarCategoryPicker(ev));
 
   const desc = document.createElement("div");
   desc.className = "calendar-event-desc";
