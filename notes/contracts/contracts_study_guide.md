@@ -233,7 +233,7 @@
 - The remedy "may be limited as justice requires." Courts can award reliance damages instead of expectation.
 - **§ 90(2):** A charitable subscription or a marriage settlement is binding without proof of reliance.
 
-**Common four-element version** (used in *Aceves*, *Pop's*): (1) a clear and definite promise; (2) the promisor's reasonable expectation of reliance; (3) actual, reasonable reliance; (4) detriment of a definite and substantial nature.
+**Common four-element version**: (1) a clear and definite promise; (2) the promisor's reasonable expectation of reliance; (3) actual, reasonable reliance; (4) detriment of a definite and substantial nature.
 
 ## Class 9 — Promissory Estoppel: Family Promises
 
@@ -397,7 +397,9 @@
 2. The defendant knew of and accepted or retained the benefit.
 3. Under the circumstances, it would be inequitable for the defendant to keep it without paying its value.
 
-Not a contract. Restitution, "quasi-contract," and "implied-in-law" contracts are all remedies created by law. Compare an implied-in-fact contract, which is a real contract inferred from conduct.
+**Implied in Law vs Implied in Fact:** 
+- **Implied-in-fact:** meaning the court finds it implicit in the parties' own words or conduct even though not literally expressed 
+- **Implied-in-law:** meaning the court imposes the term by operation of a statute, common-law precedent, or its own judgment that implication is appropriate in the case, regardless of whether the parties actually agreed to it
 
 **Case: Commerce Partnership 8098 v. Equity Contracting Co.** (Fla. Dist. Ct. App. 1997)
 - **Facts:** A subcontractor (Equity) did work on a building and wasn't paid by the general contractor. It sued the owner directly for unjust enrichment.
@@ -405,17 +407,11 @@ Not a contract. Restitution, "quasi-contract," and "implied-in-law" contracts ar
 - **Holding:** Reversed and remanded. An owner isn't unjustly enriched just because the sub wasn't paid. The sub has to show the owner hasn't paid anyone for the work, meaning the owner got the benefit free. If the owner paid the general contractor, it gave value and isn't enriched unjustly. The sub's remedy is against the general contractor (and any mechanic's lien).
 - **Takeaway:** An owner who paid the general contractor isn't unjustly enriched by an unpaid subcontractor's work.
 
-**Rule: Limits on restitution.**
-- Volunteers (officious intermeddlers) don't recover. You can't force a benefit on someone and send a bill.
-- Emergencies are an exception. A person who provides emergency services to protect someone's life or health (R3 Restitution § 20), or their property (§ 21), recovers, if the services were intended to be paid for.
-
 **Case: Credit Bureau Enterprises v. Pelo** (Iowa 2000)
 - **Facts:** Pelo was involuntarily committed to a hospital after a suicide threat. He refused to sign financial-responsibility forms. The hospital sued for the cost of his care.
 - **Issue:** Must an involuntarily committed patient pay for hospital care he never agreed to?
 - **Holding:** Pelo was liable on an implied-in-law contract for the reasonable value of the services. He received necessary emergency medical care, and it would be unjust for him to keep the benefit without paying. His lack of consent didn't matter because the duty is imposed by law.
 - **Takeaway:** A person who receives necessary emergency services owes their reasonable value under an implied-in-law contract, even without consent.
-
-**Case (note): Watts v. Watts** (Wis. 1987). An unmarried cohabitant can bring an unjust enrichment claim for contributions to the property the couple accumulated. Posner's view: restitution works where transaction costs made bargaining impossible (emergencies), but not where the plaintiff could have bargained first.
 
 ---
 
@@ -442,6 +438,8 @@ Not a contract. Restitution, "quasi-contract," and "implied-in-law" contracts ar
 
 # UNIT VI — Statute of Frauds (Classes 17–18)
 
+**Statute of Frauds** is a rule that certain kinds of contracts can't be enforced unless there's a writing signed by the party being sued.
+
 **Framework:**
 1. Is the contract within the Statute (one of the covered categories)?
 2. If so, is there a sufficient writing, signed by the party to be charged?
@@ -451,7 +449,7 @@ Not a contract. Restitution, "quasi-contract," and "implied-in-law" contracts ar
 ## Class 17 — The Statute of Frauds
 
 ### Reading: CB 335–371 (Crabtree; Beaver; Rice)
-**Rule: Covered categories (R2 § 110). Mnemonic "MY LEGS":**
+**Rule: Covered categories (R2 § 110).**
 - **M**arriage: a promise made in consideration of marriage (prenups), not mutual promises to marry. Construed narrowly.
 - **Y**ear: a contract that cannot be performed within one year of its making.
 - **L**and: a contract for the sale of an interest in land.
@@ -489,15 +487,11 @@ Not a contract. Restitution, "quasi-contract," and "implied-in-law" contracts ar
 
 **Rule: Reliance exception to the Statute of Frauds (R2 § 139).** A promise that induces foreseeable reliance is enforceable despite the statute if injustice can be avoided only by enforcement. Factors: (a) whether other remedies like restitution are available and adequate; (b) the definite and substantial character of the reliance; (c) how far the reliance corroborates the promise, or the promise is shown by clear and convincing evidence; (d) the reasonableness of the reliance; (e) its foreseeability.
 
-**Rule: Split on § 139.** Some states reject § 139 entirely (estoppel can't override the statute). Others limit it to unconscionable injury.
-
 **Case: Alaska Democratic Party v. Rice** (Alaska 1997)
 - **Facts:** Rice was promised orally a two-year job as executive director of the Alaska Democratic Party. She quit her Maryland job and moved to Alaska. The party's executive committee refused to hire her.
 - **Issue:** Can an oral two-year employment promise be enforced despite the Statute of Frauds when the employee relied on it?
 - **Holding:** The oral two-year contract was within the one-year provision, but Rice could recover under promissory estoppel (R2 § 139).
 - **Takeaway:** Reasonable reliance on an oral promise can make it enforceable despite the Statute of Frauds (R2 § 139).
-
-Restitution survives the statute. Even when the statute bars enforcement, a party can recover the value of benefits conferred under the unenforceable contract (R2 § 375).
 
 ---
 
@@ -519,11 +513,6 @@ Restitution survives the statute. Even when the statute bars enforcement, a part
 - **Issue:** Was the buyer's check a sufficient writing under UCC § 2-201, and if not, was the oral contract enforceable anyway?
 - **Holding:** Jury verdict for Buffaloe ($21,000) affirmed. (1) The check was not a sufficient writing. It stated a quantity, but it was signed only by Buffaloe, not by the Harts, the parties to be charged. (2) The contract was still enforceable under the part-performance exception, § 2-201(3)(c). There was evidence that Buffaloe accepted the barns (he treated them as his and arranged to resell them) and that the Harts accepted payment by holding the check for days. Acceptance is a jury question.
 - **Takeaway:** A writing must be signed by the party to be charged, but a goods contract is enforceable to the extent payment was made and accepted (UCC § 2-201(3)(c)).
-
-**Other points from the reading:**
-- **UCC § 1-103(b):** Principles of law and equity, including estoppel, supplement the Code. Courts are split on whether promissory estoppel can overcome § 2-201.
-- UCC § 1-201 definitions: "Signed" means any symbol adopted with present intent to adopt or accept a writing. "Writing" includes printing or any other intentional reduction to tangible form. A "record" can be electronic.
-- **CISG Art. 11:** International sales contracts need not be in writing.
 
 ---
 
@@ -563,16 +552,12 @@ Restitution survives the statute. Even when the statute bars enforcement, a part
 - **Holding:** The objective standard applied. The question was whether a reasonable person would be satisfied, not whether GM actually was. The siding was a functional wall for a factory, so the objective standard applied, even though it involved some appearance.
 - **Takeaway:** When a satisfaction clause concerns commercial quality or fitness rather than personal taste, the objective reasonable-person standard applies.
 
-**Case (note): Seidenberg v. Summit Bank** (N.J. Super. Ct. App. Div. 2002). A breach of the implied covenant of good faith claim can survive dismissal even between sophisticated parties. Equal bargaining power is one factor, not a bar. The parol evidence rule doesn't block the claim.
-
 ### Reading: Warranties (CB 551–552)
 **Rule: Express warranty (UCC § 2-313).** Created by (a) an affirmation of fact or promise about the goods, (b) a description, or (c) a sample or model, that becomes part of the basis of the bargain. No special words or intent to warrant are needed. Puffing ("best car in town") isn't a warranty.
 
 **Rule: Implied warranty of merchantability (UCC § 2-314).** Arises when the seller is a merchant with respect to goods of that kind. The goods must be fit for their ordinary purpose and pass without objection in the trade.
 
 **Rule: Fitness for a particular purpose (UCC § 2-315).** Applies when the seller has reason to know of the buyer's particular purpose and that the buyer is relying on the seller's skill or judgment. It applies to any seller, not just merchants.
-
-- **Javins v. First National Realty** (D.C. Cir. 1970): an implied warranty of habitability is read into residential leases. It replaced the common-law no-repair rule. Compare URLTA § 2.104, which codifies the landlord's duty to maintain the premises.
 
 ---
 
@@ -600,10 +585,6 @@ Restitution survives the statute. Even when the statute bars enforcement, a part
 - **Holding:** The commission cutoff was enforceable. It didn't violate the wage statute (§ 31-72) or public policy, because under the contract's express terms he hadn't earned the unpaid commissions. He could pursue a claim for breach of the implied covenant. An employer may fire an at-will employee, but it may not fire someone in bad faith to avoid paying commissions the employee reasonably expected for work already done (following *Fortune v. NCR*, Mass. 1977).
 - **Takeaway:** An employer may fire an at-will employee but breaches the implied covenant of good faith if it fires the employee to avoid paying earned commissions.
 
-**At-will employment notes:**
-- The presumption is at-will (either side can end it for any reason or no reason).
-- **Exceptions:** public policy (firing someone for refusing to break the law, or for jury duty), implied-in-fact for-cause terms (employee handbooks, as in *Toussaint*), and bad-faith firing to grab earned benefits (*Fortune*, *Geysen*).
-
 ---
 
 # UNIT VIII — Interpretation & the Parol Evidence Rule (Classes 22–26)
@@ -611,8 +592,8 @@ Restitution survives the statute. Even when the statute bars enforcement, a part
 **Big picture:**
 - Interpretation finds what the parties meant. Construction decides the legal effect of the words, including gap-filling and implied terms.
 - The parol evidence rule (PER) has two prongs:
-  - **Ambiguity** (Classes 22–23): Can outside evidence be used to explain the writing's meaning?
-  - **Integration** (Classes 25–26): Can outside evidence add to or contradict a final writing?
+  - **Ambiguity**: Can outside evidence be used to explain the writing's meaning?
+  - **Integration**: Can outside evidence add to or contradict a final writing?
 
 ## Class 22 — The Ambiguity Determination
 
@@ -628,10 +609,9 @@ Restitution survives the statute. Even when the statute bars enforcement, a part
 | Stage two: resolving ambiguity | Then extrinsic evidence comes in to decide the meaning. | Same. Usually a question for the fact-finder. |
 | Who decides ambiguity? | The judge (question of law) | The judge (question of law) |
 
-- **Patent ambiguity:** apparent from the text, for example a vague term or two conflicting provisions. Latent ambiguity: the text looks clear, but facts outside the writing show two meanings (as in *Raffles v. Wichelhaus*, two ships named *Peerless*).
+- **Patent ambiguity:** apparent from the text, for example a vague term or two conflicting provisions. **Latent ambiguity**: the text looks clear, but facts outside the writing show two meanings.
 - **Not ambiguity:** The parties disagreeing about what a term means doesn't make it ambiguous. Ask whether both readings are reasonable, in the contested respect.
 - Dictionaries are not extrinsic evidence. Textualist courts use them.
-- **Holmes/Corbin critique:** Words have no meaning apart from context, so a judge can't decide that text is "plain" without knowing its setting.
 
 **Case: Prochazka v. Bee-Three Development, LLC** (Ark. Ct. App. 2015)
 - **Facts:** A land purchase agreement let the buyer terminate "in its sole and absolute discretion" if the property was "not suitable for Buyer's intended use." The clause sat inside the article on inspecting the property. The buyer (Bee-Three) terminated during the inspection period because its undisclosed prospective tenant backed out, not because of anything wrong with the property. It sued to recover its $7,000 earnest money. The trial court granted it summary judgment, reading the clause as an absolute right to terminate.
@@ -643,7 +623,7 @@ Restitution survives the statute. Even when the statute bars enforcement, a part
 
 ## Class 23 — The Ambiguity Prong of the PER; Contextualist Methodology
 
-### Reading: CB 440–455 (Taylor) (skip notes 1 and 5, pp. 450–51)
+### Reading: CB 440–455 (Taylor) 
 
 **Rule: Interpretation and the parol evidence rule (Corbin § 573).** The rule doesn't bar evidence offered to show what the writing means. It bars evidence offered to vary or contradict an integrated writing. R2 § 214(c): prior agreements and negotiations are admissible to establish the meaning of the writing, whether or not it is integrated.
 
@@ -672,23 +652,11 @@ Restitution survives the statute. Even when the statute bars enforcement, a part
 
 **Rule: UCC § 1-303 hierarchy.** Express terms control over course of performance (this contract), which controls over course of dealing (past contracts between the parties), which controls over usage of trade (the industry).
 
-**Rule: Canons of interpretation (R2 §§ 202–203).**
-1. Read the contract as a whole.
-2. Avoid readings that put terms in conflict.
-3. Avoid readings that make terms surplus.
-4. Prefer reasonable, lawful meanings over unreasonable ones.
-5. Give weight to the contract's principal purpose.
-6. **Noscitur a sociis:** a word is known by the company it keeps.
-7. **Ejusdem generis:** general words after specific ones cover only similar things.
-8. **Expressio unius:** listing some things excludes others.
-9. Specific terms control over general ones, and negotiated terms over boilerplate.
-10. **Contra proferentem:** ambiguity is construed against the drafter. It's a tiebreaker of last resort.
-
 ---
 
 ## Class 24 — Whose Meaning?
 
-### Reading: CB 418–429 (C & J Fertilizer; Problem 5-1)
+### Reading: CB 418–429 (C & J Fertilizer)
 
 **Rule: Reasonable expectations doctrine.** In insurance and other form contracts, courts may honor the objectively reasonable expectations of the non-drafting party, even against fine print.
 
@@ -744,7 +712,6 @@ Restitution survives the statute. Even when the statute bars enforcement, a part
 2. **Subsequent agreements:** modifications made after the writing.
 3. **Oral condition precedent** (R2 § 217): the parties agreed orally that the writing wouldn't take effect until some event happened.
 4. Invalidity (R2 § 214(d)): fraud, duress, undue influence, incapacity, mistake, illegality.
-   - Some courts allow only fraud in the execution (factum), meaning a trick about what's being signed. Most also allow fraud in the inducement, even with a merger clause. Some bar fraud evidence that directly contradicts the writing (*Sherrodd*, Class 26).
 5. Equitable remedy (R2 § 214(e)): reformation for a mistake in writing down the deal. It requires clear and convincing evidence.
 6. Collateral agreement (R2 § 216(2)): separate consideration, or a term naturally omitted.
 
@@ -839,11 +806,6 @@ Restitution survives the statute. Even when the statute bars enforcement, a part
 ## Class 28 — Implied (Constructive) Conditions
 
 ### Reading: CB 850–862 (Jacob & Youngs)
-**History of dependent promises:**
-- **Independent covenants** (*Nichols v. Raynbred*, 1615): Each side had to perform even if the other didn't, and could only sue separately.
-- **Kingston v. Preston** (1773): The buyer's promise to give security was a condition precedent to the seller's duty to hand over the business. Mansfield identified three kinds of covenants: (1) mutual and independent; (2) conditions and dependent, where one performance depends on the prior performance of the other; and (3) mutual conditions to be performed at the same time.
-- **Morton v. Lamb:** When performances can be exchanged at the same time, they're concurrent conditions. A plaintiff must show it performed or tendered.
-
 **Rule: Order of performance (R2 § 234).**
 - **R2 § 234(1):** If the performances can be exchanged simultaneously, they're due at the same time. Each party's tender is a condition of the other's duty.
 - **UCC §§ 2-507, 2-511:** Tender of delivery conditions the buyer's duty to pay. Tender of payment conditions the seller's duty to deliver.
@@ -923,17 +885,7 @@ Restitution survives the statute. Even when the statute bars enforcement, a part
 ## Class 30 — Capacity and Duress
 
 ### Reading: CB 575–606 (Dodson; Sparrow; Totem Marine)
-**Rule: Infancy.**
-- A minor's contracts are voidable, not void. The minor may disaffirm before reaching majority or within a reasonable time after. Ratification after majority (by words, or by failing to disaffirm in time) binds the minor.
-- **Traditional rule:** The minor gets a full refund and returns only what's left, with nothing owed for use or depreciation.
-- **Minority rules:** the benefit rule (deduct the value of the minor's use) and the use-and-depreciation rule (deduct use plus depreciation).
-- **Necessaries:** The minor is liable for their reasonable value, in restitution, not under the contract.
-- **Other limits:**
-  - Misrepresenting age or willfully destroying goods may restrict the right to disaffirm (courts split three ways on misrepresentation).
-  - The minor must accept or reject the whole contract. It can't keep the benefits and reject a forum-selection clause.
-  - Statutes make some contracts binding (insurance, education loans, medical care).
-  - Emancipated minors are treated as adults.
-  - Parental pre-injury releases for minors are usually unenforceable (a slight majority). Court-approved settlements can't be disaffirmed.
+**Rule: Infancy.** A minor's contracts are voidable, not void: the minor may disaffirm before majority or within a reasonable time after, and ratification after majority (by words or by failing to disaffirm in time) binds the minor. 
 
 **Case: Dodson v. Shrader** (Tenn. 1992)
 - **Facts:** A 16-year-old bought a used truck for $4,900. Nobody asked his age and he didn't lie about it. He drove it until the engine blew, and a hit-and-run driver later damaged it. He tried to return it, now worth $500, for a full refund.
@@ -964,7 +916,7 @@ Restitution survives the statute. Even when the statute bars enforcement, a part
   - bad-faith threats to sue;
   - bad-faith threats to breach a contract or withhold an admitted debt.
 - Inducement is subjective: did this victim, given their age, background, and relationship to the other party, actually give in because of the threat?
-- **Majority rule:** The threatening party must have caused the victim's financial distress. Taking advantage of hardship you didn't cause isn't enough. Using leverage from a market change isn't duress.
+- The threatening party must have caused the victim's financial distress. Taking advantage of hardship you didn't cause isn't enough. Using leverage from a market change isn't duress.
 - Duress contracts are voidable and can be ratified, for example by keeping the benefits without protest.
 
 **Case: Totem Marine Tug & Barge, Inc. v. Alyeska Pipeline Service Co.** (Alaska 1978)
@@ -979,7 +931,6 @@ Restitution survives the statute. Even when the statute bars enforcement, a part
 
 ### Reading: CB 606–632 (Odorizzi; Martinez-Gonzalez)
 **Rule: Undue influence (R2 § 177).** Unfair persuasion of a party who is (a) dominated by the persuader, or (b) in a relationship where it's justified in assuming the persuader will act in its welfare (a confidential or fiduciary relationship). A fiduciary relationship creates a rebuttable presumption of undue influence.
-- *Odorizzi* definition: "persuasion which overcomes the will without convincing the judgment."
 - **Two elements that balance against each other:** (1) undue susceptibility of the weaker party, and (2) excessive pressure by the stronger party. If one is strong, less of the other is needed.
 
 **The *Odorizzi* excessive-pressure factors** (several, usually together):
@@ -1011,21 +962,7 @@ Restitution survives the statute. Even when the statute bars enforcement, a part
 **Rule: Misrepresentation (R2 § 164(1)).** A contract is voidable if assent was induced by a misrepresentation that was either fraudulent or material, and the recipient was justified in relying on it.
 - Fraudulent (R2 § 162(1)): The speaker knows the statement is false, or asserts it without confidence in its truth or knowing there's no basis for it (recklessness counts).
 - Material (R2 § 162(2)): It would induce a reasonable person to agree, or the speaker knows it would induce this particular person.
-  - An innocent but material misrepresentation is enough for rescission.
-  - Tort damages require fraud, proved by clear and convincing evidence.
 - **Opinions** (R2 § 168): An opinion is usually not a misrepresentation of fact. But it is actionable if:
-  - the speaker doesn't actually hold the opinion (R2 § 159 cmt. d); or
-  - under R2 § 169, the speaker is in a relationship of trust, is an expert, or is speaking to someone especially susceptible (because of age or other factors).
-  - Whether a statement is fact or opinion is usually a jury question.
-- **Justified reliance:** Reliance isn't justified when there's obvious contrary evidence or the parties had equal access to the facts. Failing to read a document doesn't by itself defeat a fraud claim.
-- **Remedies:** The victim elects:
-  - Rescission plus restitution (the contract route); or
-  - **Tort damages**: "benefit of the bargain" or "out of pocket," plus possible punitive damages.
-- **Fraud vs. the contract's own clauses:**
-  - "Parol evidence is always admissible to show fraud."
-  - A party can't contract out of liability for its own fraud.
-  - A general merger clause doesn't bar a fraud claim. A specific disclaimer of the particular representation may defeat reliance (*Danann*).
-  - An "as is" clause may bar claims for nondisclosure of latent defects, but not for fraudulent misrepresentation or concealment.
 
 **Case: Syester v. Banta** (Iowa 1965)
 - **Facts:** A lonely, elderly widow bought 4,057 hours of Arthur Murray dance lessons for about $29,000. Instructors trained in high-pressure "emotional selling" told her she would become a professional dancer and gave her medals she hadn't earned. When she sued, the studio rehired her favorite instructor to talk her into firing her lawyer and signing a release in exchange for a $6,090 refund.
@@ -1055,14 +992,7 @@ Restitution survives the statute. Even when the statute bars enforcement, a part
 ## Class 32 — Unconscionability and Public Policy
 
 ### Reading: CB 661–676 (Williams)
-**Rule: Unconscionability (UCC § 2-302; R2 § 208).**
-- UCC § 2-302 and R2 § 208: A court may refuse to enforce a contract or term that was unconscionable at the time it was made. It may also limit the term's application or enforce the rest without it.
-- It's a question of law for the court, but the parties get a chance to present evidence about commercial setting and purpose.
-- **Williams definition:** "an absence of meaningful choice on the part of one of the parties together with contract terms which are unreasonably favorable to the other party."
-  - **Procedural** (absence of meaningful choice): gross inequality of bargaining power, fine print, hiding terms, high-pressure tactics, no real alternative, and the party's education.
-  - **Substantive** (unreasonable terms): terms "so extreme as to appear unconscionable according to the mores and business practices of the time and place."
-- Most courts require both, usually on a sliding scale (more of one, less of the other). Some courts let substantive unconscionability alone suffice in extreme cases, such as an excessive price (R2 § 208 cmt. c).
-- **Duty to read:** Normally a party who signs without reading assumes the risk. But that doesn't hold when a party with little bargaining power signs a commercially unreasonable contract with little knowledge of its terms.
+**Rule: Unconscionability (UCC § 2-302; R2 § 208):** UCC § 2-302 and R2 § 208: A court may refuse to enforce a contract or term that was unconscionable at the time it was made. It may also limit the term's application or enforce the rest without it.
 
 **Case: Williams v. Walker-Thomas Furniture Co.** (D.C. Cir. 1965)
 - **Facts:** A furniture store sold goods on installment "leases." Under its add-on (cross-collateral) clause, every payment was spread pro rata across all items ever bought, so the store kept a security interest in everything until the entire balance was paid. Williams, a mother of seven living on a $218/month government stipend (which the store knew), bought a $514 stereo and then defaulted. The store sought to repossess everything she had bought since 1957.
@@ -1128,8 +1058,6 @@ Restitution survives the statute. Even when the statute bars enforcement, a part
   - Rescission plus restitution. It's equitable and discretionary, and courts sometimes craft creative remedies.
   - Reformation when the writing fails to state what the parties actually agreed.
 
-**Older test (now replaced):** *Sherwood v. Walker* (the "barren" cow Rose 2d of Aberlone, actually pregnant) asked whether the mistake went to the "very nature of the thing" (rescission allowed) or only to its quality or value (no rescission). *Lenawee* called this distinction "inexact" and adopted R2 § 152.
-
 **Case: Lenawee County Board of Health v. Messerly** (Mich. 1982)
 - **Facts:** The Pickleses bought a three-unit apartment building for $25,500 on a land contract. The contract said: "Purchaser has examined this property and agrees to accept same in its present condition." Days later, raw sewage surfaced. A previous owner had installed an illegal septic system, and the lot was too small for a legal one. The county condemned the property. Neither side knew of the problem.
 - **Issue:** Can buyers rescind a land contract for mutual mistake when the property turned out to have an illegal septic system?
@@ -1152,22 +1080,11 @@ Restitution survives the statute. Even when the statute bars enforcement, a part
 
 **Mistake vs. excuse:** Mistake is about facts that existed at signing. Impracticability and frustration are about events after signing. Both ask the same core question: Who bore the risk of a circumstance the contract didn't address?
 
-**History:**
-- **Paradine v. Jane** (1647): Strict liability. A lessee owed rent even though an army drove him off the land.
-- **Taylor v. Caldwell** (1863): A music hall burned before the concerts. There's an implied condition that the specific thing needed for performance will continue to exist, so the parties were excused. The same applies to the death of a person needed to perform.
-- **Krell v. Henry** (1903): A room rented to watch the coronation procession. When the procession was canceled, the renter was excused. This was the origin of frustration of purpose.
-- **Mineral Park Land Co. v. Howard** (Cal. 1916): Removing gravel would have cost 10 times the normal amount. This was the origin of impracticability: performance that is possible but only at excessive and unreasonable cost.
-
 **Rule: Impracticability and frustration (R2 §§ 261, 265; UCC § 2-615).**
 1. An event makes performance impracticable (extreme and unreasonable difficulty or expense) or substantially frustrates a party's principal purpose (the other party's performance becomes virtually worthless to it).
 2. The non-occurrence of the event was a basic assumption on which the contract was made.
 3. The party seeking excuse wasn't at fault.
 4. That party didn't assume the risk, either in the contract's language or from the circumstances.
-
-- Foreseeability points toward assumption of the risk, but it isn't decisive by itself.
-- **Market changes don't count:** A rise or collapse in the market is "exactly the type of business risk which business contracts made at fixed prices are intended to cover" (UCC § 2-615 cmt. 4). Mere unprofitability isn't enough.
-- The defenses rarely succeed. One empirical study found impracticability failed in 78% of cases and frustration in 84%.
-- **Other R2 sections:** § 262 (death or incapacity of a person necessary for performance), § 263 (destruction of a thing necessary for performance), § 264 (government regulation or order). UCC § 2-613 covers the casualty to identified goods.
 
 **Case: Hemlock Semiconductor Operations v. SolarWorld Industries Sachsen** (6th Cir. 2017)
 - **Facts:** A long-term take-or-pay contract required the buyer (Sachsen) to buy fixed quantities of polysilicon at fixed prices through 2019, or pay anyway. The buyer's advance payments helped fund the seller's $4 billion plant expansion. After China subsidized its own production (allegedly illegally), the market price collapsed below the contract price. The buyer stopped paying.
@@ -1224,13 +1141,6 @@ Restitution survives the statute. Even when the statute bars enforcement, a part
 - **Issue:** Is an oral modification enforceable despite a no-oral-modification clause?
 - **Holding:** The oral modification was enforceable despite the NOM and no-waiver clauses. The buyer was estopped: The buyer had promised to put the changes in writing, and Brookside reasonably relied. Under § 2-201(3)(c), the Statute of Frauds (and the private one created by the NOM clause) is satisfied for goods received and accepted. The buyer was the one that materially breached.
 - **Takeaway:** An oral modification can be enforced despite a no-oral-modification clause through estoppel, waiver, or the received-and-accepted exception to the Statute of Frauds.
-
-**Modification checklist:**
-1. Common law or UCC?
-2. **Common law:** Is there new consideration? If not, does § 89(a) (unanticipated circumstances, fair and equitable) or § 89(c) (reliance) apply?
-3. **UCC:** Was it made in good faith? Was there a NOM clause, and is the Statute of Frauds satisfied? If not, does waiver or estoppel save it?
-4. **Either:** Was it coerced? Check duress (wrongful threat, no reasonable alternative, protest).
-5. **Parol evidence is no obstacle:** A later modification isn't barred by the PER.
 
 ---
 

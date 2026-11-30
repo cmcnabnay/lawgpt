@@ -238,7 +238,8 @@ async function createEvent(userId, data) {
     location: data.location || "",
     sourceMessageId: null,
     sourceSubject: null,
-    courseFolder: "uncategorized",
+    courseFolder: data.courseFolder || "uncategorized",
+    courseManual: true,
     createdAt: new Date().toISOString()
   };
   await upsertEvents(userId, [event]);
@@ -257,11 +258,12 @@ async function updateEvent(userId, id, patch) {
 }
 
 // Applies the same patch to every event extracted from one email -- used
-// when that email gets recategorized, so its events follow it.
+// when that email gets recategorized, so its events follow it. Events whose
+// category the user set by hand (courseManual) stay where they put them.
 async function updateEventsForMessage(userId, messageId, patch) {
   if (!appPool || !userId || messageId == null) return;
   await appPool.query(
-    "UPDATE calendar_events SET data = data || $3::jsonb WHERE user_id = $1 AND source_message_id = $2",
+    "UPDATE calendar_events SET data = data || $3::jsonb WHERE user_id = $1 AND source_message_id = $2 AND COALESCE(data->>'courseManual', 'false') <> 'true'",
     [userId, String(messageId), JSON.stringify(patch || {})]
   );
 }

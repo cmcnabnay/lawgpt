@@ -2120,7 +2120,16 @@ pre code {
 .calendar-event-location{ font-size:13px; color:var(--brass-dim); margin-bottom:10px; }
 .calendar-event-location[contenteditable="true"]{ outline:none; border-bottom:1px dashed var(--hairline); }
 .calendar-event-location:empty::before{ content:"+ Add location"; color:var(--text-muted); opacity:0.7; }
-.calendar-event-desc{ font-size:13px; color:var(--text-muted); line-height:1.6; margin-bottom:10px; }
+.calendar-event-desc{ font-size:13px; color:var(--text-muted); line-height:1.6; margin-bottom:10px; white-space:pre-wrap; }
+.calendar-event-desc[contenteditable="true"]{ outline:none; border-bottom:1px dashed var(--hairline); }
+.calendar-event-desc:empty::before{ content:"+ Add description"; opacity:0.7; }
+.calendar-event-category{ display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text-muted); margin-bottom:10px; }
+.calendar-event-category select{
+  background:var(--ink); border:1px solid var(--hairline); color:var(--text-light);
+  padding:4px 8px; border-radius:var(--radius); font-family:'IBM Plex Mono',monospace; font-size:12px; cursor:pointer;
+}
+.calendar-event-category select:focus{ outline:none; border-color:var(--brass-dim); }
+.calendar-event-category .email-event-course-dot{ margin-right:0; }
 .calendar-event-tags{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
 .calendar-event-tag{
   font-family:'IBM Plex Mono',monospace;
@@ -3276,6 +3285,8 @@ pre code {
       <input type="date" id="calendarNewEventDate" autocomplete="off">
       <label for="calendarNewEventTime">Time (leave blank for an all-day event)</label>
       <input type="time" id="calendarNewEventTime" autocomplete="off">
+      <label for="calendarNewEventCategory">Category</label>
+      <select id="calendarNewEventCategory"></select>
       <label for="calendarNewEventLocation">Location</label>
       <input type="text" id="calendarNewEventLocation" placeholder="Room, building, Zoom, etc." autocomplete="off">
       <label for="calendarNewEventDescription">Description</label>
@@ -9286,7 +9297,7 @@ async function setEmailCourse(id, courseFolder){
     // The server moved this email's events too; mirror that in the
     // calendar's cache so it recolors without a reload.
     calendarEventsCache.forEach(ev => {
-      if (String(ev.sourceMessageId) === String(data.id)) ev.courseFolder = data.courseFolder;
+      if (String(ev.sourceMessageId) === String(data.id) && !ev.courseManual) ev.courseFolder = data.courseFolder;
     });
     renderEmailList();
     if (calendarEventsCache.length) renderCalendarWeek();
@@ -9701,6 +9712,7 @@ const CALENDAR_OTHER_COLOR = "#a3a9b3";
 // Prefers the source email's current course (it may have been recategorized
 // since the event was extracted) over the course stamped on the event.
 function calendarEventColor(ev){
+  if (ev.courseManual) return CALENDAR_COURSE_COLORS[ev.courseFolder] || CALENDAR_OTHER_COLOR;
   const source = ev.sourceMessageId && emailMessagesCache.find(m => String(m.id) === String(ev.sourceMessageId));
   const folder = (source && source.courseFolder) || ev.courseFolder;
   return CALENDAR_COURSE_COLORS[folder] || CALENDAR_OTHER_COLOR;
@@ -9969,6 +9981,8 @@ function renderCalendarEventModal(){
   });
   body.appendChild(locationEl);
 
+  body.appendChild(buildCalendarCategoryPicker(ev));
+
   const hasLunch = calendarEventHasLunch(ev);
   const needsRsvp = calendarEventNeedsRsvp(ev);
   if (hasLunch || needsRsvp){
@@ -9985,12 +9999,16 @@ function renderCalendarEventModal(){
     if (needsRsvp && String(calendarRsvpConfirmFor) === String(ev.id)) body.appendChild(buildCalendarRsvpConfirm(ev));
   }
 
-  if (ev.description){
-    const desc = document.createElement("div");
-    desc.className = "calendar-event-desc";
-    desc.textContent = ev.description;
-    body.appendChild(desc);
-  }
+  const desc = document.createElement("div");
+  desc.className = "calendar-event-desc";
+  desc.contentEditable = "true";
+  desc.textContent = ev.description || "";
+  desc.addEventListener("blur", () => {
+    const trimmed = desc.innerText.trim();
+    if (!trimmed) desc.textContent = ""; // so the :empty placeholder shows again
+    if (trimmed !== (ev.description || "").trim()) saveCalendarEventEdit(ev.id, { description: trimmed });
+  });
+  body.appendChild(desc);
 
   if (ev.sourceSubject){
     const source = document.createElement("div");
@@ -10030,6 +10048,43 @@ function renderCalendarEventModal(){
   closeBtn.textContent = "Close";
   closeBtn.addEventListener("click", closeCalendarEventPanel);
   actions.appendChild(closeBtn);
+}
+
+// The event's current category: a hand-picked one (courseManual) wins;
+// otherwise the source email's current course, as in calendarEventColor.
+function calendarEventCourse(ev){
+  if (ev.courseManual) return ev.courseFolder || "uncategorized";
+  const source = ev.sourceMessageId && emailMessagesCache.find(m => String(m.id) === String(ev.sourceMessageId));
+  return (source && source.courseFolder) || ev.courseFolder || "uncategorized";
+}
+
+function fillCalendarCategoryOptions(select, current){
+  select.innerHTML = "";
+  Object.keys(EMAIL_COURSE_LABELS).forEach(folder => {
+    const opt = document.createElement("option");
+    opt.value = folder;
+    opt.textContent = EMAIL_COURSE_LABELS[folder];
+    select.appendChild(opt);
+  });
+  select.value = EMAIL_COURSE_LABELS[current] ? current : "uncategorized";
+}
+
+function buildCalendarCategoryPicker(ev){
+  const row = document.createElement("label");
+  row.className = "calendar-event-category";
+  const dot = document.createElement("span");
+  dot.className = "email-event-course-dot";
+  dot.style.background = calendarEventColor(ev);
+  row.appendChild(dot);
+  const select = document.createElement("select");
+  fillCalendarCategoryOptions(select, calendarEventCourse(ev));
+  select.addEventListener("change", async () => {
+    const ok = await saveCalendarEventEdit(ev.id, { courseFolder: select.value });
+    if (ok) renderCalendarEventModal();
+    else select.value = calendarEventCourse(ev);
+  });
+  row.appendChild(select);
+  return row;
 }
 
 // The RSVP pill opens the event's RSVP link in a new tab and asks, back in
@@ -10241,6 +10296,7 @@ function openCalendarNewEventModal(){
   document.getElementById("calendarNewEventTime").value = "";
   document.getElementById("calendarNewEventLocation").value = "";
   document.getElementById("calendarNewEventDescription").value = "";
+  fillCalendarCategoryOptions(document.getElementById("calendarNewEventCategory"), "uncategorized");
   const statusEl = document.getElementById("calendarNewEventStatus");
   statusEl.textContent = "";
   statusEl.className = "settings-status";
@@ -10258,6 +10314,7 @@ async function saveCalendarNewEvent(){
   const time = document.getElementById("calendarNewEventTime").value;
   const location = document.getElementById("calendarNewEventLocation").value.trim();
   const description = document.getElementById("calendarNewEventDescription").value.trim();
+  const courseFolder = document.getElementById("calendarNewEventCategory").value || "uncategorized";
   const statusEl = document.getElementById("calendarNewEventStatus");
 
   if (!title){
@@ -10277,7 +10334,7 @@ async function saveCalendarNewEvent(){
     const res = await fetch(PROXY_ORIGIN + "/api/calendar/events", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title, date, time, hasTime: Boolean(time), location, description })
+      body: JSON.stringify({ title, date, time, hasTime: Boolean(time), location, description, courseFolder })
     });
     const data = await res.json();
     if (!res.ok) throw new Error((data && data.error && data.error.message) || "Couldn't add that event.");

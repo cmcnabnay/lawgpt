@@ -1,7 +1,5 @@
 # Torts — Course Outline
 
-Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sanders, Fall 2026. The final is open book, part multiple choice and part essay (weighted toward the essay).
-
 ---
 
 # UNIT I — Introduction & Intentional Torts (Weeks 1–2)
@@ -10,8 +8,6 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 
 ### The Aims of Tort Law; The Common Law
 **Rule: Aims of tort law.** Tort law aims to (1) prevent self-help (give people a peaceful alternative to vengeance), (2) do corrective justice, (3) express retribution, (4) deter unreasonable conduct, and (5) compensate victims.
-- **The common law** is law common to all England, developed **case by case by courts** rather than by statute, and carried into the English-speaking world.
-- Tort law adapts to new situations through judicial decisions, but courts also hit limits on how far they will go without the legislature (Roberson).
 
 ### Limits of Common-Law Tort-Making
 **Rule: Limits of common-law tort-making.** A court will not create a new cause of action (here, a right of privacy) when no precedent supports it; the remedy for a gap like this is with the legislature.
@@ -124,8 +120,6 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 **Rule: Civil conspiracy.** (1) An agreement between two or more persons (it can be tacit), (2) to participate in an unlawful act or a lawful act in an unlawful manner, (3) an injury caused by an unlawful overt act by one party, (4) done in furtherance of the common scheme.
 
 **Rule: Aiding and abetting.** (1) The person aided commits a wrongful act causing injury, (2) the defendant is generally aware of their role in the overall illegal activity when they help, and (3) the defendant knowingly and substantially assists the principal.
-- **Substantial assistance factors:** nature of the act encouraged, amount and kind of assistance, presence at the time of the tort, relation to the tortfeasor, state of mind, and (added by Halberstam) **duration** of the assistance.
-- A participant is liable for **reasonably foreseeable** acts in furtherance of the activity, even ones they didn't know about or plan (Restatement (Second) § 876).
 
 **Case: Halberstam v. Welch** (D.C. Cir. 1983)
 - **Facts:**
@@ -652,10 +646,6 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 - Invitee: enters with permission either (1) for a purpose in which the possessor has a material (business) interest, or (2) as a member of the public on land held open to the public. Duty: reasonable care to inspect, repair, and warn of dangers the possessor knew or would discover by reasonable inspection.
 - Licensee: enters with permission but for their own purposes, including social guests and people using a shortcut with implied permission. Duty: warn of or make safe known dangers that the licensee is unlikely to discover.
 - Trespasser: no permission, or exceeds the scope of permission. Duty: only to refrain from willful or wanton injury. The trespasser takes the land as they find it.
-- Activities vs. conditions: the limited duties apply to conditions on the land. For the possessor's active conduct, ordinary reasonable care is owed to invitees and licensees (and known trespassers).
-- Known or foreseeable trespassers: most courts owe known trespassers reasonable care regarding known dangers; Restatement (Second) § 335 extends this to constant trespassers on a limited area.
-- Open and obvious dangers: a minority treat them as no duty; the majority consider obviousness at breach and comparative fault.
-- Related rules: recreational-use statutes (no liability without a fee unless willful or malicious); the firefighter's rule (professional rescuers can't recover for the negligence that created the emergency); duty to people outside the land for artificial conditions near a highway; a duty to aid a visitor injured on the land, whatever their status (Restatement (Third) § 52).
 
 ### Exceeding the License
 **Rule: Exceeding the license.** Status is fixed at the moment of injury. An entrant who goes beyond the scope of an implied license (in area or purpose) becomes a trespasser. Whether a duty exists is a question of law; without a duty, even reckless conduct by the possessor is immaterial.
@@ -727,8 +717,6 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 
 ### Bystanders
 **Rule: Bystander recovery (N.J.).** A plaintiff may recover for emotional distress from witnessing another's injury by proving (1) the death or serious physical injury of another caused by the defendant's negligence; (2) a marital or intimate family relationship with the victim; (3) observation of the death or injury at the scene; and (4) resulting severe emotional distress.
-- **Dillon v. Legg** (Cal.) factors: closeness to the scene, **sensory and contemporaneous** observation, close relationship. (California later made these strict requirements in Thing v. La Chusa.)
-- Jurisdictions vary on each element: arriving shortly after the accident, mistaken beliefs of injury, unmarried partners (Dunphy factors: duration, mutual dependence, shared life), and harm to property or pets.
 
 **Case: Portee v. Jaffee** (N.J. 1980)
 - **Facts:** Seven-year-old Guy Portee was trapped between an elevator door and the shaft wall in the defendants' building and dragged up to the third floor. His mother watched for four and a half hours as police tried to free him. He died in the shaft.
@@ -738,7 +726,6 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 
 ### Duty Through Ordinary Negligence
 **Rule: NIED as ordinary negligence (Cal.).** NIED is not an independent tort; it's ordinary negligence, so the plaintiff must show a duty. Duty is decided under the Rowland factors: foreseeability of harm, certainty of injury, closeness of connection, moral blame, policy of preventing harm, burden on the defendant, and insurance. (Public agencies add factors such as the impact on public resources.)
-- **Mishandled remains** (Restatement (Second) § 868) and **death communications** are recognized NIED categories.
 
 **Case: Catsouras v. Department of the California Highway Patrol** (Cal. Ct. App. 2010)
 - **Facts:** An 18-year-old was decapitated in a car crash. CHP officers emailed photos of the scene to friends and family "for shock value on Halloween." The photos spread to thousands of websites, and the family was taunted with them.
@@ -757,11 +744,6 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 
 ### Pure Economic Loss
 **Rule: Economic loss rule.** As a default, tort law doesn't allow recovery for purely economic loss (no personal injury or property damage). Under Aikens, a plaintiff with purely economic loss from an interruption in commerce can't recover without (1) physical harm to their person or property, (2) a contractual relationship with the defendant, or (3) a special relationship showing the defendant had a duty to that particular plaintiff and the harm was clearly foreseeable to it.
-- **Special relationship:** the plaintiff is affected **differently from society in general**, and the defendant knew or had specific reason to know of the consequences, the people likely to be hurt, and the damages likely to result.
-- **Robins Dry Dock:** no recovery for economic loss from negligent damage to **someone else's** property.
-- **Minority approaches:** *People Express* (N.J.) allows recovery by **particular, identifiable** plaintiffs whose economic loss the defendant had reason to know of; *J'Aire* (Cal.) allows recovery with a special relationship even without privity.
-- **Exception:** commercial fishermen can recover lost profits from oil spills (*Union Oil v. Oppen*). The federal Oil Pollution Act allows broad economic recovery for oil spills.
-- In **product** cases, the economic loss rule bars tort recovery for damage to the product itself (*East River*); contract and warranty govern.
 
 **Case: Aikens v. Debow** (W. Va. 2000)
 - **Facts:** A truck carrying an oversized trackhoe hit a highway overpass, closing it for 19 days. Aikens's motel and restaurant, reachable by detour, lost about $9,000 in income. He had no injury, no property damage, and no contract with the defendants.
@@ -777,8 +759,6 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 
 ### General Principles of Cause in Fact (CB 579–82)
 **Rule: But-for causation.** The defendant's negligence is a factual cause if the harm would not have occurred without it. The plaintiff must prove this more likely than not (preponderance). A mere possibility isn't enough, and "post hoc ergo propter hoc" (it happened after, so it was caused by) isn't proof.
-- **All-or-nothing rule:** if the plaintiff proves causation by a preponderance, they recover 100%; if not, nothing.
-- **Relaxed causation:** courts are sometimes lenient when the defendant omitted a precaution aimed at the **very risk** that came about, and harm of that exact type happened (Zuchowicz; Haft).
 
 ### Circumstantial Proof
 **Rule: Circumstantial proof of causation.** When several causes are possible and the defendant is responsible for only one, the plaintiff need not eliminate every other cause. It's enough to prove facts showing with reasonable certainty that the defendant's cause was the direct cause.
@@ -800,9 +780,6 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 
 ### Gatekeeping Expert Testimony
 **Rule: FRE 702 / Daubert.** The trial judge is the gatekeeper and must ensure expert testimony is relevant and reliable: the expert is qualified, the testimony helps the jury, it rests on sufficient facts or data, uses reliable methods, and applies them reliably to the case. (*Kumho Tire* applies this to all experts, not just scientists.)
-- **Analytical gap (Joiner):** a court may exclude an opinion connected to the data "only by the **ipse dixit** of the expert."
-- Review of admissibility rulings is for **abuse of discretion**.
-- Toxic tort plaintiffs must show **general causation** (the substance can cause this disease) and **specific causation** (it caused this plaintiff's disease).
 
 **Case: General Electric Co. v. Joiner** (U.S. 1997)
 - **Facts:** Joiner, an electrician exposed to PCB-laced transformer fluid, developed lung cancer. He was a smoker with a family history of lung cancer. His experts relied on studies of mice injected with massive PCB doses and on epidemiological studies that didn't find a link.
@@ -849,8 +826,6 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 
 ### Market Share Liability
 **Rule: Market share liability.** When (1) the product is fungible (made from an identical formula), (2) the plaintiff can't identify the maker through no fault of their own, and (3) plaintiff joins manufacturers of a substantial share of the market, the burden shifts to each defendant to prove it couldn't have made the product. Each non-exonerated defendant pays its share of the market.
-- **Brown v. Superior Court:** market-share liability is **several only**; the plaintiff bears the shares of absent or bankrupt makers.
-- **Risk contribution (Collins v. Eli Lily):** each maker that contributed to the risk can be liable, even without a substantial market share.
 
 **Case: Sindell v. Abbott Laboratories** (Cal. 1980)
 - **Facts:** Sindell's mother took DES during pregnancy to prevent miscarriage. Years later, Sindell developed cancer caused by the drug. About 200 companies made DES from the same formula, and after decades she couldn't identify which one made her mother's pills.
@@ -914,7 +889,8 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 
 ### Same Forces, Same General Harm
 **Rule: Same forces, same general harm.** When damages result from the same physical forces whose existence required more care, and are of the same general sort that was expectable, the unforeseeability of the exact sequence and the extent of the loss doesn't limit liability. But liability ends where the link becomes "too tenuous," a matter of fair judgment.
-- **Very duty rule:** when the actor is negligent precisely for failing to guard against a third party's act or a force of nature, that act doesn't cut off liability.
+
+**Rule: Very duty rule:** when the actor is negligent precisely for failing to guard against a third party's act or a force of nature, that act doesn't cut off liability.
 
 **Case: Petition of Kinsman Transit Co.** (2d Cir. 1964)
 - **Facts:** A negligently moored ship broke loose on the ice-filled Buffalo River at night and hit a second ship, which also broke free. The city failed to raise a drawbridge in time, despite warnings and a federal regulation. The ships crashed into the bridge and formed a **dam** of ice and debris, which **flooded** property upstream.
@@ -960,11 +936,6 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 
 ### Contributory Negligence
 **Rule: Contributory negligence (total bar).** A plaintiff whose own failure to use ordinary care contributed to the injury cannot recover anything, even if the defendant was also at fault.
-- Contributory negligence is an **affirmative defense**; the defendant bears the burden.
-- The plaintiff is held to the **same objective standard** as the defendant.
-- The plaintiff's statutory violation can be contributory negligence per se.
-- **No bar** if the defendant's conduct was **intentional, willful, or wanton** (sometimes gross negligence).
-- **Last clear chance:** a plaintiff could still recover if the defendant had the last clear opportunity to avoid the accident.
 
 **Case: Butterfield v. Forrester** (K.B. 1809)
 - **Facts:** Forrester put a pole across part of a road while repairing his house. At dusk, Butterfield, riding very hard, hit the pole and was thrown. A witness said he could have seen it from 100 yards if he hadn't been riding so fast.
@@ -980,9 +951,6 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 
 ### Pure Comparative Negligence
 **Rule: Pure comparative negligence.** The plaintiff's negligence does not bar recovery; it reduces damages by the plaintiff's percentage of fault, however large (a plaintiff 90% at fault recovers 10%).
-- **Last clear chance** is abolished (no longer needed).
-- **Set-off:** when both parties have claims, one judgment is entered for the difference.
-- **Procedure:** the jury finds total damages and each party's percentage of fault by special verdict; the court computes the award.
 
 **Case: Hoffman v. Jones** (Fla. 1973)
 - **Facts:** A Florida negligence case in which the plaintiff's contributory negligence was at issue. Florida had followed the total bar since 1886, and the legislature had failed to change it.
@@ -995,9 +963,6 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 **Rule: Modified comparative negligence.** The plaintiff recovers reduced damages only if their fault is below a threshold:
 - "Less than" (49%) form (Bradley): recovery is barred if the plaintiff's fault equals or exceeds the combined fault of the other parties.
 - "Not greater than" (50%) form (Wisconsin): recovery is barred only if the plaintiff's fault is greater than the defendant's.
-- Most states use some modified form. A plaintiff's fault is compared against the combined fault of all defendants in Bradley; some states compare against each defendant separately.
-- Restatement (Third) Apportionment § 8: shares of responsibility depend on the nature of each party's conduct (awareness, intent, how unreasonable) and the strength of the causal connection.
-- Comparative negligence is not a defense to intentional torts. Jurisdictions split on comparing a plaintiff's negligence with a defendant's reckless conduct.
 
 **Case: Bradley v. Appalachian Power Co.** (W. Va. 1979)
 - **Facts:** Two consolidated cases asking West Virginia to soften its contributory negligence rule.
@@ -1023,11 +988,9 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 **Rule: Traditional elements.** The plaintiff (1) knew of the risk, (2) appreciated its danger, and (3) voluntarily chose to encounter it. The test is subjective, but a court may find knowledge as a matter of law when the risk is obvious to anyone.
 - **Primary implied:** the defendant owes **no duty** (or a limited duty) because the risk is **inherent** in the activity (spectator sports, recreation). This survives comparative fault as a no-duty rule.
 - **Secondary implied:** the plaintiff knowingly encounters a risk created by the defendant's **negligence**. Most comparative-fault states **merge** it into comparative fault.
-- **Co-participants in sports:** liable only for **intentional or reckless** conduct totally outside the range of ordinary activity in the sport (the California *Knight* approach, followed by many states).
 
 ### Limited Duty for Inherent Risks
 **Rule: Limited duty for inherent risks.** An amusement operator owes no duty to protect patrons from risks that are common, frequent, and expected in the activity itself (batted balls into the stands), but owes ordinary care for risks not inherent in the activity, like features of the particular facility.
-- In inherent-risk cases, a plaintiff can get to the jury only with evidence that the facility **deviated from established custom** (e.g., screening behind home plate).
 
 **Case: Jones v. Three Rivers Management Corp.** (Pa. 1978)
 - **Facts:** Jones, standing in an interior concourse of a new stadium, looked out through an opening onto the field during batting practice. A batted ball hit her in the eye.
@@ -1060,11 +1023,6 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 
 ### Respondeat Superior
 **Rule: Respondeat superior.** An employer is vicariously liable for an employee's negligence within the scope of employment. Under Restatement (Second) of Agency § 228, conduct is within scope if (a) it's the kind of work the employee is hired to do, (b) it occurs substantially within authorized time and space, and (c) it's motivated at least in part by a purpose to serve the employer.
-- **Enterprise benefit test (Hawaii):** whether the conduct was **related to the employment enterprise** or benefited the employer (even indirectly, like morale), and whether the risk is incident to the enterprise.
-- **Restatement (Third) of Agency § 7.07:** outside scope if part of an **independent course of conduct** not meant to serve the employer.
-- **Frolic vs. detour:** the employer isn't liable for a **frolic** of the employee's own, but is for a minor **detour**.
-- **Intentional torts:** jurisdictions split; liability is more likely when the tort arose out of or was made possible by the job.
-- **Indemnity:** a merely vicariously liable employer may recover the full amount from the employee.
 
 **Case: Wong-Leong v. Hawaiian Independent Refinery, Inc.** (Haw. 1994)
 - **Facts:** Rellamas, a refinery employee, paid for beer at an on-premises party celebrating his promotion (part of a company tradition, with drinking tolerated on site). He drove home drunk and crashed, killing three people and himself.
@@ -1076,7 +1034,6 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 **Rule: Independent contractors.** A principal is generally not liable for an independent contractor's negligence. Employee vs. contractor status turns on the right to control the manner and means of the work.
 
 **Rule: Apparent agency (Restatement (Third) of Agency § 2.03).** A principal is liable for a contractor's negligence if (1) the principal held the actor out as its agent, and (2) the plaintiff accepted the services in the reasonable belief that the principal (or its employees) was providing them. Reliance need not be proven.
-- **Nondelegable duties:** a hirer is liable for a contractor's negligence in **inherently dangerous** activities (blasting) and for duties to keep land or chattels safe.
 
 **Case: Jones v. HealthSouth Treasure Valley Hospital** (Idaho 2009)
 - **Facts:** Jones had spine surgery at the hospital. A blood-salvage technician, an independent contractor wearing the same scrubs as hospital staff, allegedly made an error that caused her harm. The hospital's consent forms didn't disclose that the technicians were contractors.
@@ -1084,18 +1041,8 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 - **Holding:** Yes. Apparent agency applies to tort claims and extends beyond physicians to support personnel the hospital assigns. The plaintiff needs only a reasonable belief traceable to the hospital, not reliance. Summary judgment was reversed.
 - **Takeaway:** Hospitals generally aren't liable for independent contractor doctors, except under apparent agency: the hospital held the doctor out as its own, and P reasonably relied on that.
 
-### Other Vicarious Liability; Imputed Contributory Negligence (CB 793–800)
-- **Parents** aren't vicariously liable for their children's torts by status alone (only for their own negligent supervision).
-- **Joint enterprise:** members are vicariously liable for each other's torts in furtherance of the enterprise. Requires an agreement, a common purpose, a **community of pecuniary interest**, and an **equal right of control**.
-- **Car owners:** liable for permissive users by statute in some states, or under the **family purpose doctrine**. The federal Graves Amendment shields rental and leasing companies.
-- **Imputed contributory negligence (both-ways rule):** negligence that would be imputed to a party as a defendant is also imputed to them as a plaintiff. The Restatement (Third) § 5 excepts car accident cases.
-
 ### Joint and Several Liability
 **Rule: Joint and several liability.** When independent tortfeasors cause an indivisible injury, the plaintiff may collect the entire judgment from any one of them. That defendant bears the risk that a co-defendant can't pay, subject to contribution.
-- **Contribution:** a defendant who pays more than its share may recover the excess from the others, now usually by percentage of fault.
-- **Settlements:** a non-settling defendant gets a credit either for the **dollar amount** (pro tanto) or for the **settling party's percentage** of fault (Restatement (Third) Apportionment § 16). A good-faith settlement cuts off contribution claims against the settler.
-- **Reforms:** (1) pure **several** liability (each pays only its share; the plaintiff bears insolvency risk); (2) several liability only when the plaintiff is partly at fault; (3) **threshold** tests (joint liability only above a set percentage, e.g., Texas more than 50%); (4) joint liability only for **economic** damages; (5) **reallocation** of uncollectible shares among all parties, including the plaintiff.
-- **Indivisible injury:** defendants bear the burden to prove the harm can be divided.
 
 **Case: Walt Disney World Co. v. Wood** (Fla. 1987)
 - **Facts:** Aloysia Wood was hurt on Disney's grand prix ride when her fiancé (later husband) rammed her car from behind. The jury found her 14% at fault, her husband 85%, and Disney 1%. Her husband's share was uncollectible because of spousal immunity, so under joint and several liability Disney would pay 86% of the damages.
@@ -1105,10 +1052,6 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 
 ### Strict Liability for Animals
 **Rule: Domestic animals (Restatement (Second) § 509).** A possessor of a domestic animal known (or with reason to be known) to have dangerous propensities abnormal to its class is strictly liable for harm resulting from that propensity (the "one bite" rule). Otherwise, liability requires negligence (§ 518), which includes taking reasonable steps against the animal's normal dangers.
-- **Wild animals (Restatement (Third) § 22):** strict liability for harm from a species not generally domesticated and likely to cause injury unless restrained.
-- **Exceptions:** no strict liability for animals kept under a public duty (zoos for some courts), or where the plaintiff came near the animal to get a benefit from it (e.g., a vet).
-- **Defenses:** traditionally only assumption of risk; under the Restatement (Third), comparative responsibility applies.
-- **Livestock trespass:** strict liability, modified by "fencing in" or "fencing out" statutes. **Dog bite statutes** often impose strict liability regardless of prior viciousness.
 
 **Case: Duren v. Kunkel** (Mo. 1991)
 - **Facts:** Kunkel bought an 1,800-pound bull cheaply because it "acted up" in the sale ring. A year later, he told his neighbor Duren, who was helping on the farm, to drive the bull out of the corral alone, past fresh blood from castrating calves. The bull attacked Duren.
@@ -1129,8 +1072,6 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 **Rule: Rylands strict liability (Exchequer Chamber).** A person who for his own purposes brings onto his land and keeps there anything likely to do mischief if it escapes must keep it in at his peril, and is prima facie liable for all damage that is the natural consequence of its escape.
 
 **Rule: Non-natural use (House of Lords).** Liability attaches to a non-natural use of land (introducing something not naturally there). A natural use (water collecting naturally) isn't actionable.
-- Modern English law treats Rylands as part of nuisance: an **escape** onto another's land, **foreseeable** damage, and an **extraordinary and unusual** use.
-- Defenses suggested by Blackburn: the plaintiff's own default, or an act of God.
 
 **Case: Rylands v. Fletcher** (Exch. Ch. 1866; H.L. 1868)
 - **Facts:** The defendants hired competent contractors to build a reservoir on their land. Unknown to anyone, it sat over old mine shafts connected to the plaintiff's coal mine. When the reservoir filled, water broke through the shafts and flooded the mine. The defendants personally weren't negligent.
@@ -1159,12 +1100,7 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 - (f) the extent to which its value to the community is outweighed by its dangerous attributes.
 - No factor is required or sufficient alone; usually several must be present. The question is for the court.
 
-**Rule: Abnormally dangerous activities (Restatement (Third) § 20).** An activity is abnormally dangerous if (1) it creates a foreseeable and highly significant risk of physical harm even when reasonable care is exercised, and (2) it is not a matter of common usage.
-- **Blasting** is the classic example. Others are mixed (storing or transporting gasoline, crop dusting, fireworks). Aircraft ground damage is strictly liable (§ 520A).
-- **Common carriers** that must accept dangerous cargo aren't strictly liable (§ 521).
-- **Defenses:** assumption of risk under the Second Restatement; comparative fault in many modern courts. Act of God is not a defense under the Restatements.
-- **Rationales:** loss spreading, a defendant who profits from the risk should bear its costs, destruction of evidence makes negligence hard to prove, and **nonreciprocal risk** (Fletcher): the defendant imposes a risk greater than the community imposes on itself.
-- **Statutes:** CERCLA imposes strict liability for hazardous-waste cleanup; the Price-Anderson Act caps liability for nuclear accidents.
+**Rule: Abnormally dangerous activities (Restatement (Third) § 20).** An activity is abnormally dangerous if (1) it creates a foreseeable and highly significant risk of physical harm even when reasonable care is exercised, and (2) it is not a matter of common usage. **Blasting** is the classic example. Others are mixed (storing or transporting gasoline, crop dusting, fireworks). Aircraft ground damage is strictly liable (§ 520A).
 
 ### Fireworks
 **Case: Klein v. Pyrodyne Corp.** (Wash. 1991)
@@ -1198,7 +1134,6 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 
 ### Ending Privity in Negligence
 **Rule: Manufacturer's duty without privity.** A manufacturer of a product that is reasonably certain to endanger life and limb if negligently made (a "thing of danger"), which it knows will be used by people other than the buyer without new tests, owes those people a duty of care regardless of contract. A manufacturer must inspect components it buys from others.
-- Before MacPherson, under **Winterbottom v. Wright**, a negligence duty ran only to those in **privity** of contract, with narrow exceptions for "imminently dangerous" items.
 
 **Case: MacPherson v. Buick Motor Co.** (N.Y. 1916)
 - **Facts:** Buick sold a car to a dealer, who resold it to MacPherson. A wooden wheel, made by another company, collapsed because of defective spokes, and MacPherson was thrown out and injured. Reasonable inspection would have revealed the defect.
@@ -1220,11 +1155,6 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 **Rule: Strict products liability.** A manufacturer is strictly liable in tort when a product it places on the market, knowing it will be used without inspection for defects, proves to have a defect that causes injury to a human being. The plaintiff need not satisfy warranty rules (notice, privity, reliance) and need not prove negligence.
 
 **Rule: Strict products liability (Restatement (Second) § 402A).** One who sells a product in a defective condition unreasonably dangerous to the user or consumer is liable for physical harm caused, if (a) the seller is engaged in the business of selling such products, and (b) the product reaches the user without substantial change. This applies even if the seller used all possible care and had no contract with the user.
-- **Who is liable:** everyone in the **chain of distribution** (manufacturers, wholesalers, retailers). Middlemen can seek indemnity from the manufacturer. Courts extended protection to foreseeable **bystanders**.
-- **Comment g:** the defect must exist when the product leaves the seller's hands.
-- **Comment i (consumer expectations):** the product must be dangerous beyond what the **ordinary consumer** would expect.
-- California rejects the "unreasonably dangerous" element as sounding in negligence (Cronin).
-- **Three types of defect:** manufacturing, design, warning (Week 12).
 
 **Case: Greenman v. Yuba Power Products, Inc.** (Cal. 1963)
 - **Facts:** Greenman's wife bought him a Shopsmith combination power tool, relying on its brochure. While he was using it as a lathe, a piece of wood flew out and hit his head, seriously injuring him. Experts testified the set screws were inadequate to hold the wood. He gave notice of breach of warranty 10 months later.
@@ -1244,14 +1174,9 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 - a manufacturing defect: it departs from its intended design, even if all possible care was used (true strict liability);
 - a design defect: the foreseeable risks could have been reduced or avoided by a reasonable alternative design, and leaving it out makes the product not reasonably safe; or
 - a warning defect: the foreseeable risks could have been reduced or avoided by reasonable instructions or warnings, and leaving them out makes the product not reasonably safe.
-- Common elements (any theory): the plaintiff (1) was injured by the product, (2) the product was in essentially the same condition as when it left the defendant, and (3) the injury occurred because the product was defective. There's no separate "failure to test" claim.
-- Food (§ 7): an ingredient is a defect if a reasonable consumer wouldn't expect it in the food.
 
 ### Manufacturing Defects and Circumstantial Proof
 **Rule: Malfunction doctrine (§ 3).** A defect may be inferred without proof of the specific flaw when the incident (a) is of a kind that ordinarily occurs as a result of a product defect, and (b) was not solely the result of other causes existing at the time of sale. It works like res ipsa loquitur, which creates a permissible inference, not a presumption.
-- **Factors for inferring a defect:** expert testimony on possible causes; time between sale and accident (strongest for new products); whether similar accidents happened; whether other causes are eliminated; whether the accident is the kind that doesn't happen without a defect.
-- Expert testimony isn't needed when lay jurors can see the accident rarely happens without a defect, but it **is** needed when they can't. Experts must satisfy **FRE 702** (sufficient facts, reliable methods, reliably applied).
-- **Spoliation:** destroying the product can lead to an adverse inference instruction, a separate claim, or other remedies.
 
 **Case: Smoot v. Mazda Motors of America, Inc.** (7th Cir. 2006)
 - **Facts:** Mrs. Smoot's one-year-old Mazda hit a large pothole (or a chunk of asphalt) at 35–40 mph. The airbags deployed and injured her. The day before, Mazda had sent a recall notice about a risk of airbag deployment in minor impacts. The windshield and front wheel were damaged, suggesting a hard jolt. The car, including the airbag control unit, was repaired and sold before suit.
@@ -1263,15 +1188,6 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 **Rule: Two tests for design defect.**
 - Consumer expectations: the product is unreasonably dangerous to the ordinary consumer given the conditions that foreseeably attend its use.
 - Risk-utility: the product's risks outweigh its benefits, shown by a feasible (reasonable) alternative design that would have reduced the risk without unduly impairing utility or costing too much. Risk-utility is essentially the Hand formula applied to products.
-- Branham (S.C.): risk-utility with a feasible alternative design is the exclusive test in design cases. Consumer expectations still fits manufacturing defects. Many states (e.g., California's Barker two-prong test) let the plaintiff use either test, with the burden on the defendant on risk-utility.
-- A product isn't defective merely because it could be made safer.
-- Timing: design is judged by what was known or reasonably attainable at the time of manufacture (foresight), so post-manufacture evidence is generally inadmissible. (Some courts impute later-discovered knowledge, e.g., Keeton's test in Phillips.)
-- Other incidents are admissible only if substantially similar.
-- Foreseeable careless use (like careless driving) must be part of the design evaluation.
-- Obvious dangers don't bar recovery as a matter of law; they're a factor in the risk-utility balance (Campo overruled by Micallef).
-- Crashworthiness: car makers are liable for design defects that enhance injuries in foreseeable accidents, even if they didn't cause the crash (§ 16 apportions divisible enhanced injuries).
-- Product category liability (O'Brien: above-ground pools too dangerous even without an alternative design) has been rejected by reform statutes requiring a feasible alternative design.
-- Submitting factually identical risk-utility claims under several labels (strict liability, negligence, warranty) risks confusing the jury.
 
 **Case: Branham v. Ford Motor Co.** (S.C. 2010)
 - **Facts:** The driver of a 1987 Ford Bronco II looked back at the children, drifted off the road, overcorrected, and rolled over. Branham, unbelted in the back seat, was ejected and injured. He claimed a defective seatbelt sleeve (on a failure-to-test theory) and a handling and stability design defect. A former Ford vice president testified that engineers favored a MacPherson suspension and opposed the Twin I-Beam suspension because it raised the center of gravity, but management chose the Twin I-Beam.
@@ -1292,10 +1208,6 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 - **Holding:** No. The catheter was "dangerous because it is capable of causing serious injury," but **not unreasonably dangerous**, so it wasn't defective as a matter of law. Summary judgment for the defendant.
 - **Takeaway:** Under risk-utility, P must show a feasible alternative design that is safer overall and not too costly. An alternative that creates new risks or costs too much doesn't prove a defect.
 
-### Prescription Drugs and Comment k (CB 940–47)
-- **Comment k (§ 402A):** "unavoidably unsafe" products (some drugs and vaccines), properly made and accompanied by proper warnings, are **not defective**. Courts split: some apply it **case by case**, some give **blanket** protection to all prescription drugs (Brown v. Superior Court (Cal.); Grundberg (Utah)), and a few reject it. Most apply it to implanted medical devices.
-- **Restatement (Third) Products § 6(c):** a drug or device is defectively designed only if its risks are so great relative to its benefits that reasonable health-care providers wouldn't prescribe it for **any** class of patients. It has gained little acceptance.
-
 ### Adequacy of Warnings
 **Rule: Adequate warning (Pavlides).** A warning must (1) be designed to catch the attention of the consumer, (2) be comprehensible and give a fair indication of the specific risks, and (3) be of an intensity proportional to the magnitude of the risk.
 - A warning can be **substantively** inadequate (doesn't convey the severity of the risk) or **procedurally** inadequate (not conspicuous enough to reach the user).
@@ -1310,9 +1222,6 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 
 ### Obvious Dangers; Duty vs. Causation
 **Rule: Open and obvious exception.** There's no duty to warn of dangers that are patently obvious to the class of foreseeable users. Whether the particular plaintiff already knew the danger goes to causation, not duty. Courts must keep these separate so one unusually knowledgeable plaintiff doesn't erase the duty for everyone else.
-- **Read-and-heed presumption:** most jurisdictions presume the plaintiff would have read and heeded an adequate warning.
-- Warnings can also inform users of **safer alternatives** (Liriano), so a duty may exist even for an obvious danger if a warning would tell users how to avoid it.
-- **Employers:** workers' compensation bars suits against employers, which pushes injured workers to sue manufacturers.
 
 **Case: Burke v. Spartanics Ltd.** (2d Cir. 2001)
 - **Facts:** Burke reached behind a metal-shearing machine to clear cut metal, bracing his right hand on the cutting surface, as he had been trained to do. His employer had installed a ramp that made this necessary. His supervisor, not seeing him, made a cut and severed his fingers. Burke had used the machine for seven months and fully understood the danger. He argued there should have been a warning at the back of the machine.
@@ -1325,11 +1234,6 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 
 ### State of the Art in Warning Cases
 **Rule: State of the art in warning cases.** In warning cases, liability depends on what the manufacturer knew or should have known from information reasonably available when it distributed the product (Restatement (Second) § 402A cmt. j). It is not liable for unknowable dangers. The manufacturer is held to the knowledge of an expert in the field and must keep up with scientific advances. In strict liability warning cases, the defendant bears the burden of proving the danger wasn't reasonably knowable.
-- Reliance on **FDA** approval doesn't excuse a warning the manufacturer knew or should have known was needed.
-- **Post-sale duty to warn:** a manufacturer that later learns of a danger must take reasonable steps to warn those who already have the product (Restatement (Third) Products § 10).
-- **Learned intermediary doctrine:** a drug maker's duty runs to the patient but is fulfilled by warning the **prescribing physician**.
-- **Bulk supplier doctrine:** a supplier of raw materials that can't practically warn end users may rely on a sophisticated intermediary buyer to warn.
-- The **National Childhood Vaccine Injury Compensation Act** provides no-fault compensation for vaccine injuries, with limits on pain and suffering.
 
 **Case: Feldman v. Lederle Laboratories** (N.J. 1984)
 - **Facts:** Carol Ann Feldman's father, a doctor and pharmacist, gave her the tetracycline Declomycin several times as a young child from 1960 to 1963. It turned her teeth gray. The drug reference guide didn't mention tooth discoloration until 1965–66. Experts disagreed about whether the earlier medical literature should have alerted Lederle.
@@ -1337,45 +1241,9 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 - **Holding:** Liability turns on whether the danger was **reasonably knowable** at the time of distribution; the manufacturer isn't liable for truly unknowable dangers. **Beshada** (no state-of-the-art defense in asbestos cases) is limited to its facts. The **defendant** bears the burden of proving the information wasn't reasonably available. Judgment for Lederle was reversed and remanded for a new trial.
 - **Takeaway:** Manufacturers must warn only of risks an expert in the field knew or could have known at the time of distribution. In strict liability warning cases, D bears the burden of proving the danger was unknowable.
 
-### Defendants and Interests Covered (CB 975–85)
-- **Component makers:** liable if the component itself was defective, or if they **substantially participated** in integrating it into the final product's defective design.
-- **Successor corporations:** a merger passes on liability. After an **asset sale**, liability passes only if the buyer (1) agreed to assume it, (2) the deal is a **de facto merger**, (3) the buyer is a **mere continuation** of the seller, or (4) the deal was a **fraud** to escape liability. California's "**product line**" exception is rejected by most states.
-- **Apparent manufacturers:** one who sells another's product **as its own** is liable as if it made it (§ 14).
-- **Used goods sellers** generally aren't liable (they keep the used market cheap and can't influence design), unless they rebuild or modify the product.
-- **Products vs. services:** commercial **lessors** may be liable; financers, repairers, installers, and service providers generally aren't. **Blood shield statutes** treat blood and tissue as a service, not a sale. Doctors, hospitals, and pharmacies are rarely strictly liable.
-- **Intangibles:** products liability is limited to **tangible** personal property. Claims based on bad information in books generally fail, and electricity isn't a product until it reaches the customer.
-- **Real estate:** not goods, but some courts recognize an **implied warranty of habitability** for new homes.
-
-### Defenses; Plaintiff's Behavior (CB 985–95)
-- **Comment n (§ 402A):** ordinary contributory negligence (failing to **discover** a defect or guard against it) is **not** a defense; assumption of risk (knowingly using a product despite a known defect) is.
-- **Comparative fault** now applies to strict products liability in most states, usually by statute. The jury assigns percentages of responsibility to each party, whether based on negligence or a defective product. Restatement (Third) Products § 17 reduces recovery when the plaintiff's own conduct combined with the defect to cause the harm.
-- Some states keep **assumption of risk** or **misuse** as complete defenses. Misuse is often treated not as a defense but as a question of whether the product was defective or the misuse was **foreseeable** (foreseeable misuse must be designed or warned against).
-
 ---
 
 ## Week 13 (CB 996–1058) — Pre-emption; Regulatory Compliance; Nuisance
-
-### Pre-emption
-**Rule: Types of pre-emption.** Federal law displaces state tort law through (1) express pre-emption (a statute's pre-emption clause), (2) field pre-emption (Congress occupied the field), or (3) implied conflict pre-emption (it's impossible to comply with both, or state law is an obstacle to federal objectives). Congressional intent is the touchstone.
-
-**Rule: FIFRA § 136v(b).** A state may not impose labeling or packaging "requirements" "in addition to or different from" FIFRA's.
-- "Requirements" include **common-law duties** enforced through damages, but only **rules of law that must be obeyed**, not verdicts that merely **induce** a manufacturer to change its label.
-- Two steps: (1) is it a requirement **for labeling or packaging**; (2) is it **in addition to or different from** FIFRA's?
-- **Parallel requirements:** a state labeling rule that is **equivalent to and fully consistent with** FIFRA's misbranding standard is **not** pre-empted.
-
-**Case: Bates v. Dow Agrosciences LLC** (U.S. 2005)
-- **Facts:** Dow's weed killer Strongarm's label said it was recommended "in all areas where peanuts are grown." It badly stunted peanut crops in the high-pH soils of West Texas, where 29 farmers used it. The EPA never reviewed the efficacy claim.
-- **Issue:** Does FIFRA pre-empt the farmers' state-law claims for defective design, defective manufacture, negligent testing, breach of express warranty, fraud, and failure to warn?
-- **Holding:** The design, manufacturing, testing, and express warranty claims are **not** labeling requirements and are not pre-empted. The fraud and failure-to-warn claims are labeling requirements, but they survive if they **parallel** FIFRA's misbranding standard. Remanded.
-- **Takeaway:** Federal law expressly pre-empts state claims only when they impose requirements "in addition to or different from" federal ones. Claims based on parallel duties (design, manufacturing, express warranty) survive. Implied (impossibility) pre-emption is a separate doctrine.
-
-### Compliance with Regulations (CB 1020–30)
-- **Noncompliance** with a product safety statute makes the product **defective** as to the risks the statute addresses (Restatement (Third) Products § 4(a)), the products version of negligence per se.
-- **Compliance** is **evidence** the product isn't defective, but in the overwhelming majority of states it's **not conclusive**; regulations are often only minimum standards. Some states create a **rebuttable presumption** of non-defect (e.g., Colorado).
-- **Statutes of repose** bar product claims a fixed number of years after first sale, regardless of when the injury occurs.
-
-### Products Liability in Other Countries (CB 1030–40)
-- **EU Directive:** a product is defective when it doesn't provide the **safety a person is entitled to expect** (a consumer-expectations standard), with a **development risk** defense (the defect couldn't be discovered given the scientific knowledge at the time) and reduction for the injured person's fault. Brazil and Japan have similar strict liability codes.
 
 ### Private Nuisance
 **Rule: Private nuisance.** A substantial interference with the use and enjoyment of land that causes unreasonable discomfort or annoyance to persons of ordinary sensibilities.
@@ -1383,7 +1251,6 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 - **Intentional:** the defendant acts **for the purpose** of causing the interference or **knows** it is resulting or substantially certain to result (Restatement (Second) § 825). Continuing after notice makes it intentional.
 - **Unreasonableness** focuses on the **effect** on the plaintiff, not the reasonableness of the defendant's land use (Texas). Under the Restatement (Second): an intentional invasion is unreasonable if (§ 826) the **gravity of the harm outweighs the utility** of the conduct, or the harm is serious and the defendant could compensate and still stay in business; or (§ 830) the harm is significant and could practicably be avoided.
 - **Balancing factors:** character of the neighborhood, each party's land use, the extent, frequency, and duration of the interference, its effect on health and property value, the social utility of the conduct, and who was there first.
-- **Trespass vs. nuisance:** see Larkin (Week 2).
 
 **Case: Crosstex North Texas Pipeline, L.P. v. Gardiner** (Tex. 2016)
 - **Facts:** Crosstex built a natural-gas compressor station next to the Gardiners' ranch. Its diesel engines ran continuously, making noise and vibration a neighbor compared to "a locomotive engine sitting in [the] driveway." Crosstex's fixes didn't help, and it allegedly declined to fully enclose the station because of cost. The jury found negligent (not intentional) nuisance.
@@ -1391,22 +1258,8 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 - **Holding:** Nuisance is a legal injury (substantial interference causing unreasonable discomfort to ordinary people). Liability requires intentional, negligent, or abnormally dangerous conduct. Neither intentional nor negligent nuisance requires a separate finding that the defendant's use was unreasonable. The court of appeals' remand for a new trial under these principles was affirmed.
 - **Takeaway:** Private nuisance requires a substantial, unreasonable interference with P's use and enjoyment of land. The injury (the nuisance) is separate from the basis of liability (intentional and unreasonable, negligent, or abnormally dangerous conduct).
 
-### Ordinary Sensibilities
-**Rule: Ordinary sensibilities.** Nuisance is judged objectively: would the interference unreasonably affect a person of ordinary sensibilities in the same circumstances? A plaintiff's special sensitivity doesn't count (unlike the eggshell-skull rule in negligence).
-
-**Case: Impellizerri v. Jamesville Federated Church** (N.Y. Sup. Ct. 1979)
-- **Facts:** A church played carillon bells several times a day for about four minutes each. The neighbors said the bells kept their son (who had a neurological disease) awake and worsened the mother's migraines. The church had already moved the speakers and reduced volume and playing time. No other neighbors complained, and ordinary traffic noise sometimes drowned out the bells.
-- **Issue:** Is the carillon a nuisance that should be enjoined?
-- **Holding:** No. It wouldn't bother an ordinary person in the same circumstances. The religious freedom argument also failed.
-- **Takeaway:** Nuisance is judged from the standpoint of a person of ordinary sensibilities, so a plaintiff's special sensitivity (or a hypersensitive use of land) can't create a nuisance.
-
 ### Remedies
 **Rule: Nuisance injunctions.** Finding a nuisance and granting an injunction are separate questions; an injunction is equitable and discretionary. Where the economic consequences of an injunction greatly exceed the harm, a court may grant an injunction that is vacated on payment of permanent damages (compensation for a servitude on the land).
-- **Traditional rule (Whalen):** substantial damage = injunction, regardless of economic disparity.
-- **Balancing of equities:** grant a permanent injunction unless the hardship to the defendant **greatly outweighs** the benefit to the plaintiff.
-- **Coming to the nuisance** isn't a bar by itself, just a factor (Restatement (Second) § 840D). In *Spur Industries v. Del Webb*, the developer who brought residents to a feedlot got an injunction but had to **pay the feedlot's** relocation costs.
-- **Calabresi–Melamed framework:** (1) injunction for the plaintiff; (2) damages for the plaintiff; (3) no nuisance (the plaintiff bears the loss); (4) injunction only if the plaintiff **pays** the defendant (Spur).
-- **Right-to-farm statutes** protect established agricultural operations from nuisance claims.
 
 **Case: Boomer v. Atlantic Cement Co.** (N.Y. 1970)
 - **Facts:** Atlantic's large cement plant, which used the most modern dust controls available, caused dirt, smoke, and vibration that damaged neighbors' properties. Total permanent damages to all plaintiffs were $185,000, small compared with the value of the plant and the consequences of closing it.
@@ -1427,15 +1280,6 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 - **Issue:** Did the State state a public nuisance claim?
 - **Holding:** No. The claim should have been dismissed at the outset: the State didn't allege interference with a **public right**, and the defendants didn't **control** the lead paint when it harmed children. Judgment reversed.
 - **Takeaway:** Public nuisance requires interference with a public right and D's control of the instrumentality when the harm occurs. It doesn't fit mass product claims (lead paint); those belong in products liability.
-
-### Private Enforcement of Public Nuisance
-**Rule: Special damage.** A public nuisance is ordinarily remedied only by public authorities. A private party may sue only if they suffer special damage: harm different in kind (not just degree) from that suffered by the general public. Substantial obstruction of a public way (not total) is enough. Coming to the nuisance carries little weight where the defendant's use is illegal, and equity can enjoin despite available public remedies.
-
-**Case: Graceland Corp. v. Consolidated Laundries Corp.** (N.Y. App. Div. 1958)
-- **Facts:** A laundry regularly parked and stored trucks on the public sidewalk on its block for years. A neighboring landlord that bought and remodeled apartment buildings on the same block showed that the obstruction lowered its rental values.
-- **Issue:** Can the neighbor enjoin the public nuisance?
-- **Holding:** Yes. Substantial (not total) obstruction suffices, and the reduced rental value was special damage peculiar to the owner. The injunction was affirmed, modified to allow reasonable loading and unloading.
-- **Takeaway:** A private party can sue over a public nuisance only if they suffered harm different in kind, not just in degree, from the public generally.
 
 ---
 
@@ -1476,7 +1320,6 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 
 ### Special Without General Damages
 **Rule: Special without general damages (Louisiana).** A verdict awarding medical expenses but no pain and suffering is not legal error per se. The reviewing court asks whether the awards are so inconsistent as to be an abuse of discretion. The plaintiff must prove compensable suffering by a preponderance; damage awards get great deference.
-- A tortfeasor who exposes the victim to a reasonable possibility of serious injury is liable for reasonable **precautionary** medical expenses, even if no injury results.
 
 **Case: Wainwright v. Fontenot** (La. 2000)
 - **Facts:** A Walgreens pharmacist mislabeled a child's Prozac prescription at four times the prescribed dose. The child took three high doses; his parents said he became violent. He was hospitalized overnight for observation and released. The jury awarded medical expenses but nothing for pain and suffering.
@@ -1485,8 +1328,7 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 - **Takeaway:** Awarding medical expenses without pain and suffering isn't automatically error. P must prove compensable suffering, and courts defer heavily to the jury.
 
 ### Loss of Enjoyment of Life
-**Rule: Loss of enjoyment of life.** Some degree of cognitive awareness is a prerequisite to recovering for pain and suffering and loss of enjoyment of life. Loss of enjoyment of life is not a separate category from pain and suffering; it's one factor in a single award for non-pecuniary loss.
-- Rationale: non-pecuniary damages are **compensatory**. An award that the plaintiff can't experience has no compensatory purpose and would be **punitive**.
+**Rule: Loss of enjoyment of life.** Some degree of cognitive awareness is a prerequisite to recovering for pain and suffering and loss of enjoyment of life. Loss of enjoyment of life is not a separate category from pain and suffering; it's one factor in a single award for non-pecuniary loss..
 
 **Case: McDougald v. Garber** (N.Y. 1989)
 - **Facts:** During a C-section, Emma McDougald suffered oxygen deprivation that left her permanently comatose. The parties disputed whether she had any awareness. The jury was told loss of enjoyment of life required **no** awareness and awarded it separately ($1 million for pain and suffering and $3.5 million for loss of enjoyment of life).
@@ -1500,8 +1342,6 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 - **Spousal consortium** for a non-fatal injury is recognized virtually everywhere.
 - **Child's consortium** for a parent's serious, permanent injury is recognized in many states, including Texas.
 - **Parent's (filial) consortium** for a child's **non-fatal** injury: Texas **rejects** it.
-- **Unmarried cohabitants** generally can't recover (Elden v. Sheldon).
-- Courts weigh deterrence, loss-shifting, and fairness against the burden of expanding liability before recognizing new relational claims.
 
 **Case: Roberts v. Williamson** (Tex. 2003)
 - **Facts:** A newborn suffered permanent brain injury and developmental delays allegedly caused by a doctor's delayed treatment. Her life expectancy wasn't shortened. Her parents sought loss of consortium.
@@ -1523,14 +1363,6 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 - **Issue:** Are recoverable "pecuniary injuries" limited to services and financial contributions, and can a zero verdict stand?
 - **Holding:** The jury may award the **pecuniary value of lost companionship** and of lost **advice, guidance, and counsel** as the parents age (limited to the kind of services that could be purchased, not grief). A zero verdict for a child's death should ordinarily be set aside. New trial on damages.
 - **Takeaway:** In the wrongful death of a child, "pecuniary loss" can include the value of the child's services, companionship, and guidance, but not grief or emotional loss.
-
-### Attorney's Fees and the Contingency Fee (CB 1140–49)
-- **American rule:** each side pays its own attorney's fees, win or lose. The winner recovers only narrow court costs.
-- **Contingency fee:** the plaintiff's lawyer takes a percentage of the recovery (usually 33⅓%, sometimes up to 40–45%) and often advances litigation expenses. Some states **cap** contingency fees (e.g., New Jersey's sliding scale).
-- **Defense:** liability insurers must **defend** covered claims, and defense costs don't reduce policy limits.
-- **English (loser-pays) rule:** used in Britain and most of Europe.
-- **Rule 68 offers of judgment:** a plaintiff who rejects an offer and does worse at trial pays the defendant's later costs.
-- Pain and suffering awards often effectively fund the plaintiff's attorney's fee (the Seffert dissent's point).
 
 ---
 
@@ -1601,3 +1433,571 @@ Christie et al., *Cases and Materials on the Law of Torts* (6th ed.). Mr. Sander
 - **Consortium:** spousal yes; parent for a child's non-fatal injury no in Texas (Roberts).
 - **Death:** wrongful death (survivors' losses) vs. survival (decedent's losses); pecuniary value of companionship (Green).
 - **Fees:** American rule; contingency fees.
+
+---
+
+# EXAM ANSWER SKELETONS
+
+## SCENARIO 1: INTENTIONAL TORTS (Saturday Market)
+
+**Issues:** Trespass to Land, Trespass to Chattels, Conversion, Battery, Assault, Participation Liability, Transferred Intent, False Imprisonment, Consent, Self-Defense
+
+### Delia sues Roscoe for Trespass to Land
+
+**Rule:** Define trespass to land: intentional entry onto land in P's possession, or causing a thing to enter it. Mistake as to the boundary is no defense. No damage required.
+
+**Analysis:**
+- Roscoe intentionally and voluntarily rolled the smoker "about eighteen inches inside the painted line of Stall 14"
+- A thing (the smoker) entered → physical invasion
+- Delia asked "twice" for him to move it and he did not → continuing, knowing entry
+- **Counter:** Delia only rents the stall, or holds a license from the market; she doesn't own it
+- **Rebuttal:** trespass protects possession, and Delia possesses Stall 14 as against Roscoe, who has no right to it
+
+**Conclusion:** Delia likely prevails. Nominal damages, plus an argument for punitive damages because he did it to drive off a competitor.
+
+### Delia sues Roscoe for Trespass to Chattels / Conversion
+
+**Rule:** Define trespass to chattels: intentional interference with possession of personal property causing dispossession or actual damage. Define conversion: interference so serious that D should pay full value.
+
+**Analysis:**
+- He angled the chimney so the exhaust drifted "directly across Delia's display table." After two requests, he was substantially certain soot would land on her loaves
+- A "visible film of greasy soot" on bread for sale → damage to its condition and value
+- Conversion? Soot-covered loaves can't be sold → destroyed → full value
+- **Counter:** soot is airborne particles, not a "taking"
+- **Rebuttal:** intermeddling covers damage, not just taking, and destroying property can be conversion
+
+**Conclusion:** Trespass to chattels likely; conversion likely as to the ruined loaves.
+
+### Delia sues Roscoe for Battery (smoke)
+
+**Rule:** Define battery: intent to cause a harmful or offensive contact, and contact results. Contact can be through a substance (Leichtman: smoke).
+
+**Analysis:**
+- He opened the firebox and "fans a thick cloud of smoke directly into Delia's face from about two feet away," holding it there while she coughed
+- Purpose to make contact → intent
+- Smoke in the face is offensive, and harmful (she coughed)
+- He did it twice
+
+**Conclusion:** Battery established, twice.
+
+### Delia sues Roscoe for Assault (smoke)
+
+**Rule:** Define assault: intent to cause, and causing, apprehension of an imminent harmful or offensive contact.
+
+**Analysis:**
+- Delia saw it coming from two feet away. The second time came right after Teo said "Fan it again!", so she anticipated the contact
+
+**Conclusion:** Assault likely, at least for the second fanning.
+
+### Delia sues Teo for Battery (Participation Liability)
+
+**Rule:** Define participation liability: a person who orders, encourages, or knowingly gives substantial assistance is liable along with the actor (Halberstam; Singer v. Marx).
+
+**Analysis:**
+- Teo "laughs and says, 'Fan it again!'" → encouragement
+- Roscoe "does it again" right after → the encouragement led to the second battery
+- **Counter:** words alone, or just laughing; no substantial assistance
+- **Rebuttal:** encouragement is enough; he shares the stall and his words prompted the act
+
+**Conclusion:** Close. Teo is likely liable for the second fanning only.
+
+### Delia sues Roscoe for Assault (crate)
+
+**Rule:** See assault above.
+
+**Analysis:**
+- Roscoe hurled the crate "toward her"
+- But Delia "hears nothing and does not see the crate"; she "goes pale" only after it landed
+- No apprehension at the time of the act
+
+**Conclusion:** No assault, because fear after the fact doesn't count. Also no battery on Delia: the crate never touched her.
+
+### Pilar sues Roscoe for Battery (Transferred Intent)
+
+**Rule:** Define battery and transferred intent: intent toward one person transfers to the person actually hit.
+
+**Analysis:**
+- Roscoe intentionally and voluntarily threw the crate at Delia
+- That intent transfers to Pilar
+- The crate "strikes Pilar"; she is "knocked into the shelf and bruises her ribs" → harmful contact
+- **Counter:** Roscoe didn't see Pilar
+- **Rebuttal:** knowledge of the actual victim isn't required
+
+**Conclusion:** Battery met. Compensatory damages, plus possible punitive damages.
+
+### Pilar sues Delia for Battery (stepping back)
+
+**Rule:** See battery above.
+
+**Analysis:**
+- Delia "steps backward without looking"
+- A voluntary act, but no purpose or substantial certainty of contact
+
+**Conclusion:** No battery (no intent). Add one line: any negligence claim goes to the other attorney.
+
+### Delia sues Pilar for Assault
+
+**Rule:** See assault above. Add: a conditional threat is an assault when D has no right to impose the condition.
+
+**Analysis:**
+- "If you don't get far away from me right now, I'll hurt you" → conditional threat, and Pilar has no right to make Delia leave her own stall
+- **Counter:** Delia laughed → no apprehension
+- Then Pilar actually threw a punch. Was there apprehension of an imminent contact as the punch came?
+
+**Conclusion:** The words alone are likely not an assault, since Delia laughed. The punch is arguably an assault if Delia saw it coming.
+
+### Delia sues Pilar for Battery
+
+**Rule:** See battery above.
+
+**Analysis:**
+- Pilar "throws a punch and hits Delia on the shoulder" → intent, harmful contact
+
+**Conclusion:** Prima facie case established.
+
+**Affirmative Defenses:**
+- **Consent:** Delia said "you couldn't hit me if you tried." But a taunt is not consent to be hit, and provocation is no defense
+- **Self-defense:** Pilar was under no threat from Delia at that moment (the collision was accidental and over)
+
+**Conclusion:** Defenses fail. Pilar is likely liable for battery.
+
+### Pilar sues Delia for Battery (flour)
+
+**Rule:** See battery above.
+
+**Analysis:**
+- Delia "grabs a handful of flour and throws it at Pilar's eyes, clouding her vision" → intent, harmful contact
+
+**Conclusion:** Prima facie case established.
+
+**Affirmative Defenses:**
+- Define self-defense: reasonable belief of imminent harm, reasonable force, and the privilege ends when the threat ends (Silas v. Bowen)
+- Delia had just been punched → privilege to defend herself
+- **Counter:** Delia "winces and steps back" first, then retaliates → the threat was over
+- No facts that Pilar was about to strike again
+
+**Conclusion:** Self-defense likely fails because this was retaliation. Delia is likely liable.
+
+### Delia and Pilar sue Roscoe for False Imprisonment
+
+**Rule:** Define false imprisonment: intent to confine, confinement within boundaries D fixed, P aware of it, and no reasonable means of escape known to P.
+
+**Analysis:**
+- **Intent:** "Nobody's going anywhere until you apologize" → purpose to confine
+- **Boundaries:** handcart in front, Roscoe's stall to the right, brick wall behind, knee-high rope on the left
+- **Aware:** yes, they "look at each other"
+- **Escape:** they "step over the rope and walk out." Was a knee-high rope a reasonable escape?
+- **Duration:** "perhaps thirty seconds" (no minimum time is required)
+- **Counter:** a reasonable means of escape existed, and they used it
+- **Rebuttal:** did they know of the exit right away? Was stepping over a rope reasonable for both of them?
+
+**Conclusion:** Likely no false imprisonment (a reasonable, known exit), but argue both sides.
+
+---
+
+## SCENARIO 2: NEGLIGENCE, DUTY AND BREACH (Dancing Under the Stars)
+
+**Issues:** Standard of Care, Duty (Misfeasance/Nonfeasance, Affirmative Duties, Rescue, Land Possessors, Special Standards), Breach (Hand, Custom, Res Ipsa, Med Mal)
+
+### Jane sues Mara for Negligence (bag)
+
+**Rule:** Define the negligence elements, the reasonably prudent person (RPP) standard, and breach (Hand formula B < PL, or failure to conform to the standard).
+
+**Analysis:**
+- **Duty:** misfeasance. Mara created the risk by bringing the bag onto the floor, with the audience "just feet from the dance floor" → foreseeable
+- **Breach:** she held the bag "loosely" during "a particularly complicated turn"
+- **Hand formula:** B (leaving the bag backstage) is tiny; P (losing her grip during spins) is high; L (a hard object hitting the audience) is moderate
+- **Counter:** it was an emotional support item, and the producer approved by staying silent
+- **Rebuttal:** approval doesn't change the RPP standard
+
+**Conclusion:** Duty and breach likely.
+
+### Jane sues StarLight (producer) for Negligence
+
+**Rule:** Define misfeasance and nonfeasance; there is no general duty to act. Exceptions: special relationship (business and invitee), control of a third person.
+
+**Analysis:**
+- **Duty:** the producer "watched her bring the bag on stage but said nothing" → nonfeasance?
+- **Exception:** StarLight runs the venue and the audience are invitees → duty of reasonable care for their safety. StarLight also controls contestants on its set
+- **Breach:** the burden of saying something was low; the producer chose not to, "wanting to be supportive"
+- **Counter:** no duty to control a contestant's personal belongings
+
+**Conclusion:** Duty likely through the invitee relationship or control. Breach arguable.
+
+### Jane sues Mara for Negligence (rescue/undertaking)
+
+**Rule:** Define the no-duty-to-rescue rule and the voluntary undertaking exception (Farwell v. Keaton: once you begin, you must act reasonably and not leave P worse off).
+
+**Analysis:**
+- Mara "rushes Jane to a hospital" → undertaking
+- Did she leave Jane worse off? No. She got Jane to doctors
+
+**Conclusion:** The undertaking created a duty, but there was no breach.
+
+### Jane sues Doctors for Negligence (Med Mal)
+
+**Rule:** Define the med mal standard of care: a reasonably competent doctor in the same specialty, in the same or similar circumstances. Expert testimony is needed (Shilkret; Helling).
+
+**Analysis:**
+- **Duty:** doctor-patient relationship
+- **Breach:** "so distracted by the reality TV superstar" that they "dismiss Jane's injury as nothing more than a bruise" and "failed to do an x-ray"
+- Expert testimony would establish that an x-ray is standard for an arm struck by a hard object
+- **Counter:** the profession's custom may not require an x-ray for an apparent bruise (Helling: custom is not conclusive)
+
+**Conclusion:** Duty and breach likely.
+
+### Rob sues StarLight for Negligence (frame)
+
+**Rule:** See negligence above. Define custom and internal policy as evidence of the standard of care (not conclusive). Define res ipsa (see the Res Ipsa skeleton below).
+
+**Analysis:**
+- **Duty:** StarLight hung the frame (misfeasance), and Rob is a contestant on its set
+- **Breach, own policy and custom:** the "written rigging policy, like standard practice in live television, requires a secondary safety cable." None was used
+- **Breach, Hand formula:** B (a safety cable) is small; L (a 300-lb frame falling on performers) is severe
+- **Breach, res ipsa:** frames don't fall without negligence, and StarLight's crew hung it from its own grid
+- **Counter (res ipsa):** exclusive control? Jackson swung on it, and Frame-It-Fast supplied the brackets
+- **Spoliation:** StarLight "sent the frame and its brackets back… before anyone examined them" → inference against StarLight
+- **Subsequent remedial measures** (adding cables): mention it, but it's usually not admissible to prove breach
+
+**Conclusion:** Duty and breach likely.
+
+### Rob sues Frame-It-Fast for Negligence
+
+**Rule:** See negligence above.
+
+**Analysis:**
+- **Duty:** supplier of the brackets, to foreseeable users
+- **Breach:** the rigging is certified for 600 lbs "when installed properly" → points to installation, not the brackets
+- The brackets were returned before inspection → hard to prove
+
+**Conclusion:** Weak; need more facts.
+
+### Rob sues Jackson for Negligence
+
+**Rule:** See negligence above.
+
+**Analysis:**
+- **Duty:** misfeasance (swinging on the set)
+- **Breach:** he ignored his choreographer and a "DO NOT TOUCH THE SET" sign and swung from a 300-lb overhead piece
+- **Counter:** the frame "held" for forty minutes afterward (a causation issue → other associate)
+
+**Conclusion:** Duty and breach likely.
+
+### Laney sues Dave for Negligence (fire)
+
+**Rule:** Define the child standard of care (a child of like age, intelligence, and experience) and the adult-activity exception (Goss v. Allen: adult standard for adult or inherently dangerous activities).
+
+**Analysis:**
+- Dave is 13, dancing on a "Ring of Fire" set with pyrotechnics → inherently dangerous or adult activity → adult standard
+- He was "warned about the particular danger" but chose to dance
+- He brought Laney "a little too close to the elaborate pyrotechnics"
+- **Counter:** dancing is a normal child activity → child standard
+
+**Conclusion:** Adult standard likely; breach likely.
+
+### Laney sues StarLight (producer) for Negligence
+
+**Rule:** Define duty arising from control of a third person, or negligent selection (entrustment).
+
+**Analysis:**
+- The producer "brought her 13-year-old child" to replace a professional on the most dangerous episode
+- **Breach:** putting an untrained child next to pyrotechnics
+
+**Conclusion:** Duty and breach likely.
+
+### Laney sues Crew Member for Negligence (rescue)
+
+**Rule:** No duty to rescue, but once a rescue is undertaken, the rescuer must not leave P worse off or discourage others from helping (Farwell).
+
+**Analysis:**
+- No duty at first (nonfeasance)
+- He undertook a rescue: "I'll save you!" and a bucket of water
+- Then he "decides to leave the set" → abandoned it
+- Was Laney worse off? Did his shout stop others from helping?
+- **Counter:** he did nothing to make the fire worse
+
+**Conclusion:** Close. He's liable only if abandoning the rescue left Laney worse off.
+
+### Jackson sues StarLight for Negligence (disco balls)
+
+**Rule:** Define land-possessor duties: invitee, licensee, or trespasser; or the R3 unitary reasonable-care standard (Nelson v. Freeland).
+
+**Analysis:**
+- **Status:** Jackson was "removed from the show and told to leave weeks ago" → trespasser
+- Duty to a trespasser is limited: no willful or wanton injury, or reasonable care under R3 for non-flagrant trespassers
+- A box of disco balls "sitting on the loading dock" is not a hidden trap
+
+**Conclusion:** Likely no breach.
+
+### Jackson sues Mara for Negligence
+
+**Rule:** See duty above.
+
+**Analysis:** Mara only opened a door; no act created a risk.
+
+**Conclusion:** No duty. One line.
+
+---
+
+## SCENARIO 3: CAUSATION, PLAINTIFF'S CONDUCT, STRICT AND PRODUCTS LIABILITY (Practice Problem 3)
+
+**Issues:** Negligence (all elements), Alternative Liability, Proximate Cause, Comparative Fault, Assumption of Risk (Express/Implied), Joint and Several, Vicarious Liability, Abnormally Dangerous Activities, Products (R3)
+
+### Isabeau sues Alysa and Amber for Negligence
+
+**Rule:** Define the negligence elements: duty, breach, causation, damages.
+
+**Analysis:**
+- **Duty:** RPP; misfeasance (firing the cannons)
+- **Breach:** they "aimed both of their cannons towards Isabeau." A reasonable person knows shooting objects at a person risks injury
+- **Causation, but-for:** "One of their snowballs hit Isabeau," but "neither is sure which did it"
+- Define alternative liability (Summers v. Tice: both negligent, one caused an indivisible harm → burden shifts to each D)
+- Both fired the same way at the same P → the burden shifts
+- **Proximate cause:** foreseeable P (the only other skater on the rink); foreseeable type of harm (impact injury); the extent need not be foreseeable (Hughes)
+- **Damages:** dislocated shoulder
+- **Counter:** each D can try to prove she didn't fire the snowball that hit
+
+**Conclusion:** Both likely jointly and severally liable.
+
+### Isabeau sues Oakland Skating Instruments for Products Liability
+
+**Rule:** Define R3 products liability: a commercial seller is liable for harm from a manufacturing, design, or warning defect. Use R3 only.
+
+**Analysis:**
+- **Commercial seller:** the cannons were "developed and produced by Oakland Skating Instruments"
+- **Warning defect (R3 § 2(c)):** "internal testing… significant hazard… when fired directly at a person," with "no mention… on the packaging" → a foreseeable risk that a reasonable warning would reduce
+- **Design defect (R3 § 2(b)):** is there a reasonable alternative design (softer projectile, lower velocity)? The Texas statute on p. 950 requires a safer alternative
+- **Causation:** would a warning have been heeded? The skaters kept using the cannons after the injury, which cuts against it
+- **Counter:** misuse (firing at a person)
+- **Rebuttal:** the misuse was foreseeable, since the company's own tests anticipated it
+
+**Conclusion:** Warning defect likely; design defect arguable.
+
+### Alysa sues Amber for Negligence (concussion)
+
+**Rule:** See negligence above.
+
+**Analysis:**
+- **Duty and breach:** Amber "fired the cannon straight at her"
+- **Causation:** but-for; foreseeable (the same risk as the first injury)
+- **Damages:** concussion
+
+**Plaintiff's conduct defenses:**
+- Define comparative negligence: pure (Hoffman v. Jones) or modified (Bradley). Texas bars P if P is more than 50% at fault
+- Define implied assumption of risk: primary vs. secondary (secondary is folded into comparative fault)
+- Alysa "insisted on continuing to use the cannons" after Isabeau's injury → she knew the risk and chose it → secondary assumption of risk / comparative fault
+
+**Conclusion:** Amber likely liable, with recovery reduced by Alysa's share of fault.
+
+### Alysa sues Oakland Skating for Products Liability (concussion)
+
+**Rule:** See products above.
+
+**Analysis:** Same warning defect. But she knew the danger from the first injury → heeding problem; comparative fault.
+
+**Conclusion:** Weaker than Isabeau's claim.
+
+### Alysa sues Coaches / Ice Center for Strict Liability (shark tank)
+
+**Rule:** Define abnormally dangerous activity (R3T § 20 / R2 § 520: a highly significant risk even with reasonable care, and not a common usage; Rylands; Klein v. Pyrodyne). Scope: liability covers only harms from the risk that made the activity dangerous (Foster v. Preston Mill).
+
+**Analysis:**
+- A shark tank in a rink is abnormally dangerous (wild animals carry strict liability; Duren)
+- **Injury:** she "skated into a slushy area and twisted her ankle" from spilled salt water
+- That harm didn't come from the danger that made the sharks dangerous (being bitten)
+
+**Conclusion:** No strict liability (outside its scope). Go to negligence.
+
+### Alysa sues Coaches / Ice Center for Negligence (ankle)
+
+**Rule:** See negligence above.
+
+**Analysis:**
+- **Duty:** reasonable care for the skating surface
+- **Breach:** the installation "left some spilled salt water on the ice," and the melted areas weren't cleaned
+- **Causation:** but for the slush, no twisted ankle; foreseeable
+- **Defense, primary assumption of risk:** are falls and uneven ice inherent risks of skating?
+- **Rebuttal:** slush from spilled salt water isn't an inherent risk of skating
+
+**Conclusion:** Coaches and rink likely liable.
+
+### Alysa sues Ice Center (Vicarious Liability)
+
+**Rule:** Define respondeat superior: an employee acting within the scope of employment.
+
+**Analysis:** Were the coaches employed or directed by the rink? Designing the routine falls within the scope of their work.
+
+**Conclusion:** Vicarious liability likely; need facts on employment.
+
+### Dan sues Ice Center (Vicarious Liability for Phillip)
+
+**Rule:** See vicarious liability above. An intentional act is in scope only if motivated in part to serve the employer, or foreseeable from the job (Wong-Leong).
+
+**Analysis:**
+- Phillip "grabbed a bucket… and dumped it on Dan" because Dan was his "mortal enemy" → personal motive
+- **Waiver:** the audience signed "release waivers" because of the sharks. Define express assumption of risk; the waiver's scope doesn't cover a coach's attack
+
+**Conclusion:** Likely no vicarious liability (a personal frolic). The waiver doesn't bar any claim.
+
+### Dan sues Phillip for Battery
+
+One line: intentional tort → other associate.
+
+---
+
+## SCENARIO 4: NUISANCE AND DAMAGES
+
+No practice problem tested these. They'll likely appear as one extra claim in a fact pattern with smoke, noise, or dust between neighbors (like the Saturday Market soot), or as the damages paragraph at the end of a claim.
+
+**Issues:** Private Nuisance, Public Nuisance, Remedies, Damages
+
+### [P] sues [D] for Private Nuisance
+
+**Rule:** Define private nuisance (Crosstex: a substantial interference with the use and enjoyment of land, causing unreasonable discomfort to a person of ordinary sensibilities). It can be intentional, negligent, or from an abnormally dangerous activity.
+
+**Analysis:**
+- Does P possess the land? (Delia's stall: possession, not ownership)
+- Substantial interference? (soot settling all morning; smoke)
+- Ordinary sensibilities? (Impellizerri: a hypersensitive P isn't protected)
+- Unreasonable? (weigh the gravity of the harm against the utility of D's conduct; locality; who was there first)
+- **Basis:** intentional, since D continued after being asked twice to stop
+- **Counter:** smoke from a barbecue at a food market is normal for the locality
+
+**Conclusion:** Likely a nuisance.
+
+**Remedy:**
+- Define the options: injunction, damages, or no nuisance
+- Boomer v. Atlantic Cement: permanent damages instead of an injunction when the cost of shutting D down far outweighs the harm
+- Argue both sides: the utility of D's business vs. P's property rights
+
+### [P] sues [D] for Public Nuisance
+
+**Rule:** Define public nuisance (State v. Lead Industries: an unreasonable interference with a right common to the general public, by a D who controlled the instrumentality, plus causation). Many private harms added together are not a public right.
+
+**Analysis:**
+- Is there a public right? (air, water, roads)
+- Did D control the instrumentality when the harm happened?
+- Private enforcement requires a special injury, different in kind from the public's (Graceland)
+
+**Conclusion:** Usually fails for a private P without a special injury.
+
+### Damages (attach to any successful claim)
+
+- **Compensatory, economic:** medical bills, lost wages, earning capacity
+- **Compensatory, non-economic:** pain and suffering (Seffert). Loss of enjoyment requires awareness and is not a separate category (McDougald)
+- **Others' claims:** loss of consortium (Roberts v. Williamson); wrongful death and survival (Green v. Bittner)
+- **Nominal:** trespass and other dignitary torts with no harm
+- **Punitive/exemplary:** malice, fraud, or gross negligence, proved by clear and convincing evidence. Texas caps them (see the exemplary damages statute Sanders handed out)
+
+---
+
+## GENERIC SKELETONS (use for any new fact pattern)
+
+### Battery
+
+**Rule:** Define battery
+- Intentional, voluntary act?
+- Intent to cause contact (purpose or substantial certainty)? Transferred intent?
+- Harmful or offensive contact? (direct, through an object, or through a substance)
+- Defenses: consent (scope? capacity?), self-defense, defense of others
+- Conclusion
+
+### Assault
+
+**Rule:** Define assault
+- Intent to cause apprehension (or contact)?
+- Was P aware at the time?
+- Imminent? (a future threat isn't; Dickens)
+- Words alone? Conditional threat?
+- Conclusion
+
+### False Imprisonment
+
+**Rule:** Define false imprisonment
+- Intent to confine?
+- Confinement complete, in a bounded area?
+- P aware (or harmed)?
+- Reasonable, known means of escape?
+- Shopkeeper's privilege?
+- Conclusion
+
+### Trespass to Land
+
+**Rule:** Define trespass to land. Airborne particles count as an invasion only if they cause substantial damage
+- Intentional, voluntary entry (or causing a thing to enter)?
+- Land in P's possession?
+- Mistake is no defense; no damage required
+- Defenses: consent; necessity (private: privileged but pays for damage, Vincent; public: complete); defense of property (no deadly force, Brown v. Martinez)
+- Conclusion
+
+### Trespass to Chattels / Conversion
+
+**Rule:** Define both
+- Intentional interference with P's chattel?
+- Dispossession (no damage needed) or intermeddling (actual damage needed)?
+- Serious enough to require full value → conversion?
+- Defenses: consent, recapture of chattels
+- Conclusion
+
+### Negligence
+
+- **Big I:** "The issue is whether P can sue D for negligence."
+- **Big R:** duty, breach, causation, damages
+- **Duty:** RPP standard. Special standard (child or adult activity, disability, professional)? Misfeasance or nonfeasance? Affirmative-duty exception? Land possessor status? Policy limit (Strauss, Graff)?
+- **Breach:** Hand formula; custom; negligence per se (statute, class of persons, type of harm, excuse); res ipsa; med mal
+- **Causation:** but-for, substantial factor, or alternative liability. Proximate cause: foreseeable P and foreseeable type of harm (extent and manner need not be foreseeable, Hughes). Intervening or superseding cause?
+- **Damages:** legally cognizable injury
+- **Defenses:** comparative fault; express or implied assumption of risk
+- **Big C**
+
+### Res Ipsa Loquitur
+
+**Rule:** Define RIL
+- No direct evidence of negligence?
+- Does this kind of event usually happen only with negligence?
+- In D's exclusive control? P and third persons didn't contribute? (Ybarra for multiple Ds)
+- Defenses: an outside agency; it commonly occurs without negligence
+- Conclusion
+
+### Negligence Per Se
+
+**Rule:** Define NPS
+- Statute? (state your assumption if the facts imply one)
+- P in the protected class?
+- Harm of the type the statute meant to prevent?
+- Excuse? (emergency; compliance more dangerous, Tedla)
+- Conclusion
+
+### Vicarious Liability
+
+**Rule:** Define respondeat superior
+- Employee (control) vs. independent contractor?
+- Within the scope of employment? Frolic vs. detour?
+- Intentional tort: did it serve the employer's purpose, or was it foreseeable from the job?
+- Conclusion
+
+### Abnormally Dangerous Activity / Animals
+
+**Rule:** Define strict liability for abnormally dangerous activities and wild animals
+- Highly significant risk even with reasonable care? Common usage?
+- Wild animal, or domestic animal with a known dangerous propensity?
+- Harm from the risk that made it dangerous? (Foster)
+- Exception: public duty (zoos)
+- Conclusion
+
+### Products Liability (R3 only)
+
+**Rule:** Define R3 products liability
+- Commercial seller?
+- Defect type: manufacturing (departs from the design), design (reasonable alternative design, risk-utility), or warning (a reasonable warning would reduce a foreseeable risk)?
+- Causation: would a warning have been heeded?
+- Defenses: misuse (foreseeable?), modification, comparative fault, preemption
+- Conclusion
+
+### NIED
+
+**Rule:** Define NIED
+- Physical impact, or parasitic to a physical injury?
+- Zone of danger? Bystander (close relative, present, perceived it; Portee)?
+- Texas: no general NIED claim (Boyles v. Kerr); recover it as parasitic damages
+- Conclusion

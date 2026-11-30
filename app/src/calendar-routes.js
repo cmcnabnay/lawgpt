@@ -22,6 +22,12 @@ function requireLogin(req, res, next) {
 }
 router.use(requireLogin);
 
+// A course folder slug ("contracts", "civil_procedure", "uncategorized") --
+// the same keys the email tab's course picker uses.
+function isCourseFolder(value) {
+  return typeof value === "string" && /^[a-z0-9_]{1,64}$/.test(value);
+}
+
 router.get("/events", async (req, res) => {
   const events = await calendarStore.getAll(req.session.userId);
   // Fill in RSVP links for older events in the background (see
@@ -36,7 +42,7 @@ router.get("/events", async (req, res) => {
 // synced email) -- e.g. something they heard about in person, or an
 // extraction the model missed.
 router.post("/events", async (req, res) => {
-  const { title, date, time, hasTime, description, location } = req.body || {};
+  const { title, date, time, hasTime, description, location, courseFolder } = req.body || {};
   if (typeof title !== "string" || !title.trim()) {
     return res.status(400).json({ error: { message: "Title is required." } });
   }
@@ -51,7 +57,8 @@ router.post("/events", async (req, res) => {
     hasTime: useTime,
     time: useTime ? time : null,
     description: typeof description === "string" ? description.trim() : "",
-    location: typeof location === "string" ? location.trim() : ""
+    location: typeof location === "string" ? location.trim() : "",
+    courseFolder: isCourseFolder(courseFolder) ? courseFolder : "uncategorized"
   });
   res.status(201).json(created);
 });
@@ -60,8 +67,11 @@ router.post("/events", async (req, res) => {
 // guessed wrong (or fill in one it didn't extract), without waiting on a
 // re-sync.
 router.put("/events/:id", async (req, res) => {
-  const { title, date, time, hasTime, description, location, rsvpDone } = req.body || {};
+  const { title, date, time, hasTime, description, location, rsvpDone, courseFolder } = req.body || {};
   const patch = {};
+  if (courseFolder !== undefined && !isCourseFolder(courseFolder)) {
+    return res.status(400).json({ error: { message: "Invalid category." } });
+  }
   if (typeof date === "string" && !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
     return res.status(400).json({ error: { message: "A valid date (YYYY-MM-DD) is required." } });
   }
@@ -79,6 +89,13 @@ router.put("/events/:id", async (req, res) => {
   // Set from the RSVP pill in the event popup once the user confirms they
   // submitted the event's RSVP form.
   if (typeof rsvpDone === "boolean") patch.rsvpDone = rsvpDone;
+  // A category picked by hand sticks: courseManual keeps a later
+  // recategorization of the source email (updateEventsForMessage) from
+  // moving it back.
+  if (courseFolder !== undefined) {
+    patch.courseFolder = courseFolder;
+    patch.courseManual = true;
+  }
 
   const updated = await calendarStore.updateEvent(req.session.userId, req.params.id, patch);
   if (!updated) return res.status(404).json({ error: { message: "No calendar event with that id." } });

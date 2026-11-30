@@ -17,7 +17,6 @@
 - **Issue:** Was the malpractice claim time-barred when the patient knew of the symptoms years before filing?
 - **Holding:** Yes. The court **reversed the denial of summary judgment**, so the claim is barred.
   - The trigger is awareness of **symptoms** that would prompt a reasonable person to investigate. Actual knowledge of malpractice isn't required.
-  - Shows a live procedural posture: denial of SJ → interlocutory appeal. Connects to Unit VI, since denials of SJ are normally *not* final.
 - **Takeaway:** An occurrence-based statute of limitations starts running when the plaintiff knows of symptoms that would prompt a reasonable person to investigate, not when the plaintiff learns of the malpractice.
 
 ### Reading: Hubbard Introduction (CB 3–6, 45–54)
@@ -49,7 +48,8 @@
 - (B) the movant's attorney **certifies in writing** the efforts made to give notice and why notice shouldn't be required.
 
 **TRO limits:** It expires in **≤ 14 days** unless extended for good cause. The preliminary injunction hearing is set "at the earliest possible time." The adverse party can move to dissolve on **2 days' notice**. Rule 65(c) requires **security** (a bond).
-- **TRO vs. PI:** A TRO is short-term and can be ex parte. A PI requires notice and a hearing. This is the federal-rules echo of Fuentes/Doehr: deprivations without a prior hearing are tightly limited.
+
+**TRO vs. PI:** A TRO is short-term and can be ex parte. A PI requires notice and a hearing. This is the federal-rules echo of Fuentes/Doehr: deprivations without a prior hearing are tightly limited.
 
 ### Reading: U.S. Const. Amend. V; Amend. XIV, § 1 (CB 79)
 **Rule: Due Process.** No person shall be deprived of **life, liberty, or property** without due process of law.
@@ -78,8 +78,7 @@
 **Case: Greene v. Lindsey** (U.S. 1982)
 - **Facts:** Kentucky eviction notices were **posted on apartment doors** in public housing, where notices were **frequently torn down**. The tenants never saw them and default judgments were entered.
 - **Issue:** Is posting notice on the door, alone, constitutionally adequate when posted notices are known to be removed?
-- **Holding:** No. Posting alone was **not** reasonably calculated to give notice *under these circumstances*. **Mail** was a cheap, efficient **supplement**.
-  - Courts ask whether a better, **feasible**, cost-effective alternative existed.
+- **Holding:** No. Posting alone was **not** reasonably calculated to give notice *under these circumstances*. **Mail** was a cheap, efficient **supplement**. Courts ask whether a better, **feasible**, cost-effective alternative existed.
 - **Takeaway:** Posting alone is constitutionally inadequate when the government knows it often fails and a cheap supplement like mail is available.
 
 ### Reading: *Jones v. Flowers* (CB 136–45)
@@ -89,9 +88,6 @@
 - **Facts:** The state sent notice of a tax sale of Jones's house by certified mail. It came back **unclaimed**. The state then published notice and sold the house.
 - **Issue:** When mailed notice is returned unclaimed, must the state do more before taking the property?
 - **Holding:** Yes. Once the state knew notice failed, it had to take additional reasonable steps, e.g., resending by **regular mail** (no signature needed), **posting** on the door, or addressing mail to "**occupant**."
-  - No duty to search phone books or other records (no "exhaustive search").
-  - Core idea: "If the party providing notice reasonably should have known that it failed, it is unreasonable not to try again, if there is another feasible way."
-  - Signals that notice may have failed: returned mail, and **no response to a letter asking for acknowledgment** (both sides arguable, since silence might just mean the person doesn't want to settle).
 - **Takeaway:** When the government learns that its notice attempt failed, due process requires additional reasonable steps if any are practicable.
 
 ### Reading: Rule 4 (CB 154–55)
@@ -123,7 +119,6 @@
   - A **temporary** deprivation is still a deprivation. Post-seizure hearings don't cure it.
   - A buyer who hasn't finished paying still has a protected **possessory interest**.
   - The hearing must come **before** the seizure, absent extraordinary circumstances (e.g., an urgent public interest, with the state keeping strict control over the process).
-  - Common mistake: treating a post-seizure remedy as enough. Under Fuentes it generally isn't.
 - **Takeaway:** Prejudgment seizure of property without notice and a prior hearing, on a creditor's bare say-so, violates due process.
 
 ### Reading: *Connecticut v. Doehr* (CB 96–101)
@@ -166,8 +161,10 @@
 
 ### Reading: Rules 2, 3, 7, and 8 (CB 175–77)
 **Rule 2:** One form of action, the **civil action**. 
+
 **Rule 3:** An action is **commenced by filing a complaint** with the court.
-**Rule 7(a):** The only **pleadings** allowed are the complaint, the answer (to a complaint, counterclaim, crossclaim, or third-party complaint), and a reply to an answer **only if the court orders one**. **Motions are not pleadings.** This matters for Rule 15(a)(1)(B) and Rule 12(c) ("after the pleadings are closed").
+
+**Rule 7(a):** The only **pleadings** allowed are the complaint, the answer (to a complaint, counterclaim, crossclaim, or third-party complaint), and a reply to an answer **only if the court orders one**. 
 
 **Rule 8(a): A claim must contain:**
 1. a short and plain statement of the grounds for **jurisdiction**;
@@ -183,7 +180,6 @@
 - **Facts:** An importer filed a poorly constructed complaint against the customs collector over the handling and sale of his tonic shipment. The district court dismissed it.
 - **Issue:** Does a poorly drafted complaint that still suggests a claim satisfy Rule 8(a)?
 - **Holding:** Yes, the **2d Circuit reversed**. However poorly written, the complaint gave enough notice of the claim. The defendant's remedy is discovery and summary judgment.
-  - The **high-water mark of liberal "notice pleading,"** in contrast to code pleading's technicality.
 - **Takeaway:** Under Rule 8 notice pleading, an inartful complaint survives if it gives notice of the claim, and weak claims are left to discovery and summary judgment.
 
 ### Reading: *Conley v. Gibson* (CB 186–90)
@@ -247,7 +243,7 @@
 **Rule:** **Plausibility ≠ probability.** A complaint needn't exclude innocent explanations; **circumstantial evidence** ("plus factors") is enough at the pleading stage.
 
 **Case: In re Text Messaging Antitrust Litig.** (7th Cir. 2010)
-- **Facts:** Four carriers with about 90% of the market allegedly fixed text-messaging prices. The case came up on an **interlocutory appeal under § 1292(b)** (a link to Unit VI).
+- **Facts:** Four carriers with about 90% of the market allegedly fixed text-messaging prices. The case came up on an **interlocutory appeal under § 1292(b)**.
 - **Issue:** Did the complaint plausibly allege a price-fixing conspiracy?
 - **Holding:** Yes.
   - **"Plus factors"** beyond parallel conduct: a concentrated market; **simultaneous price increases while costs fell**; a switch to an identical pricing structure; meetings through a **trade association** (an opportunity to conspire).
@@ -255,7 +251,7 @@
 - **Takeaway:** Parallel conduct plus "plus factors" (such as industry structure and conduct against self-interest) can make an antitrust conspiracy plausible under Twombly.
 
 ### Reading: *Swanson v. Citibank* (CB 228–38)
-**Rule:** Plausibility means the plaintiff "must give enough details about the subject-matter of the case to present a **story that holds together**." It is **context-dependent**: simple claims need less, complex claims (antitrust, high-official misconduct) need more.
+**Rule: Plausibility** means the plaintiff "must give enough details about the subject-matter of the case to present a **story that holds together**." It is **context-dependent**: simple claims need less, complex claims (antitrust, high-official misconduct) need more.
 
 **Case: Swanson v. Citibank** (7th Cir. 2010)
 - **Facts:** A Black homeowner was denied a home-equity loan after a low appraisal. She alleged race discrimination under the Fair Housing Act, plus fraud claims.
@@ -272,7 +268,9 @@
 
 ### Reading: Rule 8(d) (CB 252–53)
 **Rule 8(d)(1):** Each allegation must be **simple, concise, and direct**. No technical form is required.
+
 **Rule 8(d)(2):** A party may set out **two or more statements of a claim or defense alternatively or hypothetically**. If **any one** of them is sufficient, the pleading is sufficient.
+
 **Rule 8(d)(3):** A party may state as many separate claims or defenses as it has, "**regardless of consistency**."
 
 ### Reading: *McCormick v. Kopmann* (CB 254–58)
@@ -298,8 +296,10 @@
 4. **denials** are warranted on the evidence (or reasonably based on belief or lack of information).
 
 **Rule 11(c):** If 11(b) is violated, the court **may** impose an appropriate sanction on the attorney, firm, or party.
-- **Safe harbor, 11(c)(2):** A sanctions motion must be made **separately**. It is **served but not filed**, and can be filed only if the offending paper isn't withdrawn or corrected within **21 days**.
-- **11(c)(4):** The sanction is limited to what **suffices to deter** repetition. It can be nonmonetary, a penalty paid into court, or the opponent's fees.
+
+**Rule 11(c)(2) - Safe harbor** A sanctions motion must be made **separately**. It is **served but not filed**, and can be filed only if the offending paper isn't withdrawn or corrected within **21 days**.
+
+**Rule 11(c)(4):** The sanction is limited to what **suffices to deter** repetition. It can be nonmonetary, a penalty paid into court, or the opponent's fees.
 
 **Rule 11(d):** Rule 11 does **not** apply to discovery (Rules 26–37). **Discovery has its own certification in Rule 26(g).**
 - A legally baseless complaint calls for a **12(b)(6)** motion, not sanctions "under Rule 37."
@@ -1739,7 +1739,6 @@ Under **20(b)** the court may order **separate trials** to prevent prejudice.
 - **Holding:** Yes, for both **Rule 20 co-plaintiffs** and **Rule 23 class members**. § 1367 "by its plain text overruled **Clark and Zahn**." (Exxon affirmed; Ortega reversed.)
   - § 1367(b) lists Rule 19 and Rule 24 plaintiffs but **not Rule 20 or Rule 23 plaintiffs**, so it doesn't take away jurisdiction over their claims.
   - Ordinary statutory construction applies: no canon requires Congress to speak "with extraordinary clarity" to change jurisdiction.
-  - **Dissent (Ginsburg):** Read "original jurisdiction" to incorporate the complete-diversity and nonaggregation rules as they stood, so § 1367 just codifies pendent and ancillary jurisdiction.
 - **Takeaway:** Under § 1367, once one plaintiff meets the amount in controversy in a diversity case, supplemental jurisdiction extends to Rule 20 co-plaintiffs and Rule 23 class members with smaller claims, but complete diversity is still required.
 
 ---
@@ -1752,7 +1751,8 @@ Under **20(b)** the court may order **separate trials** to prevent prejudice.
 - **Place:** Removal goes to the specific federal district and division covering the state courthouse.
 - **One-way street:** No removal from federal to state court. A plaintiff's choice of federal court beats a defendant's preference for state court.
 
-**Rule § 1441(b)(2): Forum-defendant rule.** A case removable **solely on diversity** "may not be removed if any of the parties in interest properly joined and served as defendants is a **citizen of the State in which such action is brought**." (Diversity protects out-of-state defendants from local prejudice; a home-state defendant doesn't need that.)
+**Rule § 1441(b)(2): Forum-defendant rule.** If a case can get into federal court only because the parties are from different states (diversity), the defendant can't move it to federal court when any defendant lives in the state where the lawsuit was filed. That only counts for a defendant who was properly added to the lawsuit and has actually been served. 
+- **Example:** Paula lives in Texas, she is hurt by a defective ladder made by a Michigan Corporation, and sues them as well as an Ohio store that sold the ladder, in an Ohio state court for $500,000. The case is removable only because of diversity, Plaintiff (TX) is diverse from defendants (MI and OH) and more than $75,000 is at stake. The store is from Ohio, the forum in which the suit was filed. The corporation that made the ladder cannot remove because the store is a forum defendant. 
 
 **Rule § 1441(f):** The federal court can hear a claim even if the state court lacked jurisdiction over it (e.g., exclusive federal claims).
 
