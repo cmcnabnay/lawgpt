@@ -674,7 +674,7 @@
   .view-tab:hover{ color:var(--text-light); }
   .view-tab.active{ color:var(--brass); border-bottom-color:var(--brass); }
 
-  /* ---------- DOCUMENT EDITOR (Draft & Compile) ---------- */
+  /* ---------- DOCUMENT EDITOR (Draft) ---------- */
   .editor-view{
     flex:1;
     display:flex;
@@ -2679,7 +2679,7 @@ pre code {
    <table> by tryRenderMarkdownTable/formatParagraph, instead of the raw
    "| cell | cell |" text -- which is unreadable outside a monospace font.
    Shared by the chat bubble and the report panel; .doc-page already styles
-   plain <table> for the Draft & Compile editor. */
+   plain <table> for the Draft editor. */
 .bubble table, .notes-report-body table{
   border-collapse:collapse;
   margin:10px 0 14px;
@@ -3386,7 +3386,7 @@ pre code {
       <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle docket">&#9776;</button>
       <div class="view-tabs-scroll" id="viewTabsScroll">
       <button class="view-tab active" id="tabChat" data-view="chat">Chat</button>
-      <button class="view-tab" id="tabEditor" data-view="editor">Draft &amp; Compile</button>
+      <button class="view-tab" id="tabEditor" data-view="editor">Draft</button>
       <button class="view-tab" id="tabSchedule" data-view="schedule">Schedule</button>
       <button class="view-tab" id="tabDocuments" data-view="documents">Documents</button>
       <button class="view-tab" id="tabNotes" data-view="notes">Notes</button>
@@ -3418,14 +3418,7 @@ pre code {
             <circle cx="20" cy="20" r="14" stroke="#c6a15b" stroke-width="0.7"/>
             <text x="20" y="25" text-anchor="middle" font-family="Fraunces, serif" font-size="14" font-weight="600" fill="#c6a15b">LG</text>
           </svg>
-          <h1>Chambers is in session.</h1>
-          <p>Open a matter on the left and put your question to counsel. Draft, research, and issue-spot &mdash; verify everything before it leaves this room.</p>
-          <div class="prompt-chips">
-            <button class="chip" data-prompt="Draft a mutual NDA between two companies, California governing law, 2-year term.">Draft a mutual NDA (CA law, 2yr term)</button>
-            <button class="chip" data-prompt="Summarize the elements of a negligence claim and common defenses.">Elements of negligence &amp; defenses</button>
-            <button class="chip" data-prompt="Outline a discovery request checklist for a breach of contract case.">Discovery checklist &mdash; breach of contract</button>
-            <button class="chip" data-prompt="Explain the difference between a provisional and non-provisional patent application.">Provisional vs. non-provisional patents</button>
-          </div>
+          <h1>Law GPT</h1>
         </div>
       </div>
     </div>
@@ -3810,7 +3803,7 @@ pre code {
           <div class="agent-panel" id="agentOutputPanel">
             <div class="agent-panel-label-row">
               <div class="agent-panel-label">Session</div>
-              <button type="button" class="notes-head-btn" id="agentSendToEditorBtn" title="Send this run's output to the Draft &amp; Compile editor">Send to Editor</button>
+              <button type="button" class="notes-head-btn" id="agentSendToEditorBtn" title="Send this run's output to the Draft editor">Send to Editor</button>
             </div>
             <div class="notes-report-body agent-output-body" id="agentOutputBody"></div>
           </div>
@@ -3845,7 +3838,7 @@ pre code {
                   <div class="notes-report-cost" id="notesReportCost" style="display:none;"></div>
                 </div>
                 <div class="notes-report-actions">
-                  <button type="button" id="notesReportOpenEditorBtn" title="Open this AI-generated report in the Draft &amp; Compile editor">Open in Editor</button>
+                  <button type="button" id="notesReportOpenEditorBtn" title="Open this AI-generated report in the Draft editor">Open in Editor</button>
                   <button type="button" class="primary" id="notesReportSaveBtn">Save</button>
                   <button type="button" id="notesReportDeleteBtn" style="display:none;">Delete</button>
                   <button type="button" id="notesReportCloseBtn" aria-label="Close report" title="Close">&#10005;</button>
@@ -4462,7 +4455,7 @@ async function syncAfterLogin(){
         if (!Array.isArray(m.attachedDocumentIds)) m.attachedDocumentIds = [];
       });
       matterCounter = typeof data.data.matterCounter === "number" ? data.data.matterCounter : matters.length;
-      activeMatterId = matters.some(m => m.id === data.data.activeMatterId) ? data.data.activeMatterId : (matters[0] ? matters[0].id : null);
+      activeMatterId = null; // open on the blank chat page; only switch when the user picks a matter
       savedReports = Array.isArray(data.data.savedReports) ? data.data.savedReports : [];
       reportCounter = typeof data.data.reportCounter === "number" ? data.data.reportCounter : savedReports.length;
       resetReportSyncTracking();
@@ -5062,10 +5055,7 @@ function deleteMatter(id){
   const idx = matters.findIndex(m => m.id === id);
   if (idx === -1) return;
   matters.splice(idx, 1);
-  if (activeMatterId === id){
-    activeMatterId = matters.length ? matters[Math.min(idx, matters.length - 1)].id : null;
-  }
-  if (!matters.length) createMatter();
+  if (activeMatterId === id) activeMatterId = null;
   renderDocket();
   renderChat();
   refreshMatterDependentViews();
@@ -5089,7 +5079,8 @@ function refreshMatterDependentViews(){
 function renderDocket(){
   const docket = document.getElementById("docket");
   docket.innerHTML = "";
-  matters.forEach(m => {
+  // A matter with no messages is just the blank chat page -- not listed.
+  matters.filter(m => m.messages && m.messages.length).forEach(m => {
     const btn = document.createElement("button");
     btn.className = "file-tab" + (m.id === activeMatterId ? " active" : "");
     btn.innerHTML = `<span class="num">${m.num}</span><span class="title">${escapeHtml(m.title)}</span>`;
@@ -5130,14 +5121,7 @@ function renderChat(){
           <circle cx="20" cy="20" r="14" stroke="#c6a15b" stroke-width="0.7"/>
           <text x="20" y="25" text-anchor="middle" font-family="Fraunces, serif" font-size="14" font-weight="600" fill="#c6a15b">LG</text>
         </svg>
-        <h1>Chambers is in session.</h1>
-        <p>Open a matter on the left and put your question to counsel. Draft, research, and issue-spot &mdash; verify everything before it leaves this room.</p>
-        <div class="prompt-chips">
-          <button class="chip" data-prompt="Draft a mutual NDA between two companies, California governing law, 2-year term.">Draft a mutual NDA (CA law, 2yr term)</button>
-          <button class="chip" data-prompt="Summarize the elements of a negligence claim and common defenses.">Elements of negligence &amp; defenses</button>
-          <button class="chip" data-prompt="Outline a discovery request checklist for a breach of contract case.">Discovery checklist &mdash; breach of contract</button>
-          <button class="chip" data-prompt="Explain the difference between a provisional and non-provisional patent application.">Provisional vs. non-provisional patents</button>
-        </div>
+          <h1>Law GPT</h1>
       </div>`;
     attachChipListeners();
     return;
@@ -5565,7 +5549,15 @@ document.getElementById("input").addEventListener("keydown", (e) => {
   }
 });
 document.getElementById("input").addEventListener("input", (e) => autoGrow(e.target));
-document.getElementById("newMatterBtn").addEventListener("click", () => createMatter());
+document.getElementById("newMatterBtn").addEventListener("click", showBlankChat);
+// Shows the default (empty) chat page without creating a matter -- one is
+// only created when the first message is sent (see sendMessage()).
+function showBlankChat(){
+  activeMatterId = null;
+  renderDocket();
+  renderChat();
+  refreshMatterDependentViews();
+}
 function toggleSidebar(){
   document.getElementById("sidebar").classList.toggle("open");
   const collapsed = document.querySelector(".app").classList.toggle("sidebar-collapsed");
@@ -5685,7 +5677,11 @@ function setView(view){
     tabChat.classList.add("active");
   }
 }
-document.getElementById("tabChat").addEventListener("click", () => setView("chat"));
+document.getElementById("tabChat").addEventListener("click", () => {
+  const alreadyOnChat = document.getElementById("chatView").style.display !== "none";
+  setView("chat");
+  if (!alreadyOnChat) showBlankChat();
+});
 document.getElementById("tabEditor").addEventListener("click", () => setView("editor"));
 document.getElementById("tabSchedule").addEventListener("click", () => setView("schedule"));
 document.getElementById("tabDocuments").addEventListener("click", () => setView("documents"));
@@ -7707,7 +7703,7 @@ notesReportTitleNameEl.addEventListener("blur", () => {
   if (currentReport.id) persistState();
 });
 
-// Sends the report into the Draft & Compile editor. An edited report sends
+// Sends the report into the Draft editor. An edited report sends
 // its edited HTML (currentReport.contentHtml) directly rather than through
 // loadFormattedTextIntoEditor's markdown-lite-text pipeline, which would
 // re-derive HTML from the original currentReport.content and silently drop
@@ -7730,7 +7726,7 @@ document.getElementById("notesReportOpenEditorBtn").addEventListener("click", ()
   setView("editor");
 });
 
-// Sends an agent run's final deliverable into the Draft & Compile editor --
+// Sends an agent run's final deliverable into the Draft editor --
 // same pattern as notesReportOpenEditorBtn above, just off run.result
 // (already-compiled plain text) instead of a report's HTML/markdown-lite text.
 document.getElementById("agentSendToEditorBtn").addEventListener("click", () => {
@@ -8103,7 +8099,7 @@ document.getElementById("notesRightCloseBtn").addEventListener("click", () => se
 // included in the prompt to OpenAI, regardless of keyword relevance.
 let documentsCache = [];
 
-// Extensions the Draft & Compile editor's Open pipeline actually understands
+// Extensions the Draft editor's Open pipeline actually understands
 // (see openDocumentFile) — used to decide whether a document card in the
 // Documents tab gets an "Open in Editor" button, or just "Download" (e.g.
 // for a .pptx or image Canvas file the editor can't render). PDFs are
@@ -16220,7 +16216,7 @@ document.getElementById("backupImportInput").addEventListener("change", async (e
     if (replace){
       matters = data.matters;
       matterCounter = typeof data.matterCounter === "number" ? data.matterCounter : matters.length;
-      activeMatterId = matters.some(m => m.id === data.activeMatterId) ? data.activeMatterId : (matters[0] ? matters[0].id : null);
+      activeMatterId = null;
     } else {
       // Merge: keep existing matters, append the backup's as new ones
       // (fresh ids, so nothing collides with what's already open).
