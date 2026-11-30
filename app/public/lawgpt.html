@@ -267,12 +267,20 @@
     margin:0 auto;
     padding:0 32px 40px;
   }
+  /* Blank chat page: center the logo/title in the middle of the chat area */
+  .chat-inner:has(> .empty-state){
+    min-height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding-bottom:0;
+  }
   .empty-state{
     max-width:520px;
-    margin:60px auto;
+    margin:0 auto;
     text-align:center;
   }
-  .empty-state .seal-lg{ width:64px; height:64px; margin:0 auto 18px; }
+  .empty-state .seal-lg{ display:block; width:64px; height:64px; margin:0 auto 18px; }
   .empty-state h1{
     font-family:'Fraunces',serif;
     font-weight:600;
@@ -3419,6 +3427,7 @@ pre code {
             <text x="20" y="25" text-anchor="middle" font-family="Fraunces, serif" font-size="14" font-weight="600" fill="#c6a15b">LG</text>
           </svg>
           <h1>Law GPT</h1>
+          <p>What's on the docket today?</p>
         </div>
       </div>
     </div>
@@ -5122,6 +5131,7 @@ function renderChat(){
           <text x="20" y="25" text-anchor="middle" font-family="Fraunces, serif" font-size="14" font-weight="600" fill="#c6a15b">LG</text>
         </svg>
           <h1>Law GPT</h1>
+          <p>What's on the docket today?</p>
       </div>`;
     attachChipListeners();
     return;
