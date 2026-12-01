@@ -135,7 +135,31 @@ async function callOpenrouter(model, input) {
 // logged into. Notes generation, the Notes follow-up chat, and the Chat tab
 // all share the one /api/chat route below, so wiring it in there is enough
 // to light it up in all three places at once.
-const CLAUDE_CODE_MODEL_ID = "claude-code";
+//
+// The dropdown no longer has one generic "Claude Code (agent)" entry: each
+// option is a real model id from Claude Code's own /model menu, and the CLI
+// is spawned with --model <id>. The Fable models are deliberately left out --
+// Claude Code bills them against usage credits, purchased separately from
+// the subscription this CLI is logged into. The legacy "claude-code" id (an
+// option value saved before this change) still works and maps to the default.
+const CLAUDE_CODE_MODELS = [
+  { id: "claude-opus-5-5", label: "Opus 5.5" },
+  { id: "claude-sonnet-5-5", label: "Sonnet 5.5" },
+  { id: "claude-haiku-5-5", label: "Haiku 5.5" },
+  { id: "claude-sonnet-5", label: "Sonnet 5" },
+  { id: "claude-opus-5", label: "Opus 5" },
+  { id: "claude-opus-4-8", label: "Opus 4.8" },
+  { id: "claude-opus-4-7", label: "Opus 4.7" },
+  { id: "claude-opus-4-6", label: "Opus 4.6" },
+  { id: "claude-sonnet-4-6", label: "Sonnet 4.6" }
+];
+const CLAUDE_CODE_MODEL_IDS = new Set(CLAUDE_CODE_MODELS.map(m => m.id));
+const CLAUDE_CODE_DEFAULT_MODEL = CLAUDE_CODE_MODELS[0].id;
+const LEGACY_CLAUDE_CODE_MODEL_ID = "claude-code";
+function resolveClaudeCodeModel(model) {
+  if (model === LEGACY_CLAUDE_CODE_MODEL_ID) return CLAUDE_CODE_DEFAULT_MODEL;
+  return CLAUDE_CODE_MODEL_IDS.has(model) ? model : null;
+}
 
 // Runs one stateless turn through the Claude Code CLI and resolves to
 // { ok: true, text, usage } or { ok: false, message }.
@@ -195,7 +219,7 @@ const CLAUDE_CODE_CHAT_TOOLS_NOTE =
 // prompt can't carry a file), which in turn requires stream-json output with
 // --verbose -- so that mode is only used when there are PDFs to send, and
 // every other call keeps the original plain-text/JSON path.
-function runClaudeCode({ systemPrompt, userPrompt, resumeSessionId, pdfFiles = [] }) {
+function runClaudeCode({ model, systemPrompt, userPrompt, resumeSessionId, pdfFiles = [] }) {
   return new Promise((resolve) => {
     const sessionId = resumeSessionId || crypto.randomUUID();
     const resumeHint = `Resume it from SSH: cd ${CLAUDE_CODE_REPO_ROOT} && claude --resume ${sessionId}`;
@@ -209,11 +233,12 @@ function runClaudeCode({ systemPrompt, userPrompt, resumeSessionId, pdfFiles = [
       "--allowedTools", CLAUDE_CODE_CHAT_TOOLS,
       "--disallowedTools", "Read(**/.env*)",
       resumeSessionId ? "--resume" : "--session-id", sessionId,
-      "--permission-prompts", "none"
+      "--permission-prompts", "none",
+      "--model", model || CLAUDE_CODE_DEFAULT_MODEL
     ];
     args.push("--system-prompt", (systemPrompt ? systemPrompt + "\n\n" : "") + CLAUDE_CODE_CHAT_TOOLS_NOTE);
 
-    console.log(`[claude-code] ${resumeSessionId ? "resuming" : "starting"} session ${sessionId}`);
+    console.log(`[claude-code] ${resumeSessionId ? "resuming" : "starting"} session ${sessionId} on ${model || CLAUDE_CODE_DEFAULT_MODEL}`);
 
     let child;
     try {
@@ -744,7 +769,7 @@ async function getPersonalApiKey(req) {
 app.get("/api/provider-status", async (req, res) => {
   const personalKey = await getPersonalApiKey(req);
   const provider = personalKey ? "openai" : (OPENROUTER_API_KEY ? "openrouter" : "none");
-  res.json({ provider, openrouterModel: OPENROUTER_MODEL, openrouterModels: OPENROUTER_MODELS });
+  res.json({ provider, openrouterModel: OPENROUTER_MODEL, openrouterModels: OPENROUTER_MODELS, claudeCodeModels: CLAUDE_CODE_MODELS });
 });
 
 // ---- User accounts + saved notes/chat history ----
@@ -1053,7 +1078,8 @@ app.post("/api/chat", async (req, res) => {
     // Claude Code runs locally via the CLI (see runClaudeCode above) and
     // needs no OpenAI or OpenRouter key at all, so it skips the
     // key-configured check below entirely.
-    const useClaudeCode = model === CLAUDE_CODE_MODEL_ID;
+    const claudeCodeModel = resolveClaudeCodeModel(model);
+    const useClaudeCode = Boolean(claudeCodeModel);
 
     // Claude Code (agent) is admin-only -- it runs the real Claude Code CLI
     // on this server with no per-user API key of its own, so any signed-in
@@ -1063,7 +1089,7 @@ app.post("/api/chat", async (req, res) => {
     // that's cosmetic -- this is the enforcement, same isLocalhostRequest-or-
     // admin-role check requireDbAdmin uses for the other admin-only routes.
     if (useClaudeCode && !(isLocalhostRequest(req) || (req.session && req.session.role === "admin"))) {
-      return res.status(403).json({ error: { message: "Claude Code (agent) is admin-only." } });
+      return res.status(403).json({ error: { message: "Claude models are admin-only." } });
     }
 
     // OpenAI is used only if the signed-in account has saved its own key
@@ -1121,7 +1147,7 @@ app.post("/api/chat", async (req, res) => {
 
       if (useClaudeCode) {
         const { systemText, transcript } = flattenMessagesToPrompt(passthroughInput);
-        const result = await runClaudeCode({ systemPrompt: systemText, userPrompt: transcript });
+        const result = await runClaudeCode({ model: claudeCodeModel, systemPrompt: systemText, userPrompt: transcript });
         return sendClaudeCodeResult(res, result);
       }
 
@@ -1203,7 +1229,7 @@ app.post("/api/chat", async (req, res) => {
           `Canvas course materials:\n\n${context || "(No relevant Canvas documents found.)"}\n\n` +
           `User question:\n${question}`;
       }
-      const result = await runClaudeCode({ systemPrompt: developerText, userPrompt, resumeSessionId: claudeSessionId || undefined, pdfFiles });
+      const result = await runClaudeCode({ model: claudeCodeModel, systemPrompt: developerText, userPrompt, resumeSessionId: claudeSessionId || undefined, pdfFiles });
       if (result.ok) {
         const realDocNames = attachedDocuments.map(doc => doc.fileName || doc.title).filter(Boolean);
         result.text = fixDocumentFieldsInText(result.text, realDocNames);

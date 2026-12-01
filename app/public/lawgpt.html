@@ -3339,6 +3339,15 @@ pre code {
     <div class="sidebar-foot">
       <label for="modelSelect">Model</label>
       <select class="model-select" id="modelSelect">
+        <optgroup label="GPT-6">
+          <option value="gpt-6.2-astra">gpt-6.2-astra</option>
+          <option value="gpt-6.2-sol">gpt-6.2-sol</option>
+          <option value="gpt-6.1-sol">gpt-6.1-sol</option>
+          <option value="gpt-6.1-terra">gpt-6.1-terra</option>
+          <option value="gpt-6-astra">gpt-6-astra</option>
+          <option value="gpt-6-sol">gpt-6-sol</option>
+          <option value="gpt-6-luna">gpt-6-luna</option>
+        </optgroup>
         <optgroup label="GPT-5.x">
           <option value="gpt-5.6-luna">gpt-5.6-luna</option>
           <option value="gpt-5.6-sol">gpt-5.6-sol</option>
@@ -4026,6 +4035,15 @@ const PROXY_ORIGIN = RUNTIME_ORIGIN;
 // discount (the "pro" tier and o1-pro) use their input price as the cached
 // rate too, since the pricing page lists no separate cached figure for them.
 const MODEL_PRICING = {
+  // GPT-6 prices are the short-context tier (<=272K input tokens, checked
+  // 2026-11-30); longer prompts bill higher, so cost shown for those is low.
+  "gpt-6.2-astra":        { input: 8.00,  cachedInput: 0.40,  output: 40.00 },
+  "gpt-6.2-sol":          { input: 2.00,  cachedInput: 0.10,  output: 10.00 },
+  "gpt-6.1-sol":          { input: 2.00,  cachedInput: 0.10,  output: 10.00 },
+  "gpt-6.1-terra":        { input: 1.00,  cachedInput: 0.05,  output: 5.00 },
+  "gpt-6-astra":          { input: 10.00, cachedInput: 1.00,  output: 50.00 },
+  "gpt-6-sol":            { input: 2.00,  cachedInput: 0.20,  output: 10.00 },
+  "gpt-6-luna":           { input: 0.10,  cachedInput: 0.01,  output: 0.50 },
   "gpt-5.6-sol":          { input: 4.00,  cachedInput: 0.40,  output: 20.00 },
   "gpt-5.6-terra":        { input: 2.00,  cachedInput: 0.20,  output: 12.00 },
   "gpt-5.6-luna":         { input: 0.20,  cachedInput: 0.02,  output: 1.20 },
@@ -4199,7 +4217,7 @@ function providerDisplayName(){
   // Reflects whichever model is actually selected right now, not just the
   // server's default -- once OpenRouter users can pick among several
   // models, the default alone would misdescribe what's about to be sent.
-  if (modelSelect.value === CLAUDE_CODE_MODEL_ID) return "Claude Code";
+  if (isClaudeCodeModel(modelSelect.value)) return claudeCodeModelLabel(modelSelect.value);
   return chatProvider.provider === "openrouter"
     ? `${modelSelect.value || chatProvider.openrouterModel} (via OpenRouter)`
     : "OpenAI";
@@ -4213,7 +4231,38 @@ function providerDisplayName(){
 // see isAdminUser below). Picking it routes Notes generation, the Notes
 // follow-up chat, and the Chat tab all through the same /api/chat model
 // check server-side.
-const CLAUDE_CODE_MODEL_ID = "claude-code";
+//
+// Each Claude option is a real model from Claude Code's /model menu; the
+// server spawns the CLI with --model <id>. The list comes from
+// /api/provider-status (claudeCodeModels) so the server's allowlist is the
+// one source of truth -- FALLBACK_CLAUDE_CODE_MODELS only covers the
+// moment before that fetch lands. Fable is left out on purpose: Claude Code
+// bills it against separately purchased usage credits.
+const CLAUDE_CODE_DEFAULT_MODEL = "claude-opus-5-5";
+const LEGACY_CLAUDE_CODE_MODEL_ID = "claude-code";
+const FALLBACK_CLAUDE_CODE_MODELS = [
+  { id: "claude-opus-5-5", label: "Opus 5.5" },
+  { id: "claude-sonnet-5-5", label: "Sonnet 5.5" },
+  { id: "claude-haiku-5-5", label: "Haiku 5.5" },
+  { id: "claude-sonnet-5", label: "Sonnet 5" },
+  { id: "claude-opus-5", label: "Opus 5" },
+  { id: "claude-opus-4-8", label: "Opus 4.8" },
+  { id: "claude-opus-4-7", label: "Opus 4.7" },
+  { id: "claude-opus-4-6", label: "Opus 4.6" },
+  { id: "claude-sonnet-4-6", label: "Sonnet 4.6" }
+];
+function claudeCodeModels(){
+  return (chatProvider.claudeCodeModels && chatProvider.claudeCodeModels.length)
+    ? chatProvider.claudeCodeModels
+    : FALLBACK_CLAUDE_CODE_MODELS;
+}
+function isClaudeCodeModel(id){
+  return id === LEGACY_CLAUDE_CODE_MODEL_ID || claudeCodeModels().some(m => m.id === id);
+}
+function claudeCodeModelLabel(id){
+  const m = claudeCodeModels().find(m => m.id === id);
+  return m ? m.label : "Claude";
+}
 
 function applyChatProviderToModelSelect(){
   const previousValue = modelSelect.value;
@@ -4241,11 +4290,13 @@ function applyChatProviderToModelSelect(){
   // afterward, so the option list stays in sync with whoever's signed in.
   if (isAdminUser){
     const claudeGroup = document.createElement("optgroup");
-    claudeGroup.label = "Claude Code";
-    const claudeOpt = document.createElement("option");
-    claudeOpt.value = CLAUDE_CODE_MODEL_ID;
-    claudeOpt.textContent = "Claude Code (agent)";
-    claudeGroup.appendChild(claudeOpt);
+    claudeGroup.label = "Claude";
+    claudeCodeModels().forEach(m => {
+      const claudeOpt = document.createElement("option");
+      claudeOpt.value = m.id;
+      claudeOpt.textContent = m.label;
+      claudeGroup.appendChild(claudeOpt);
+    });
     modelSelect.appendChild(claudeGroup);
   }
 
@@ -4261,7 +4312,11 @@ function applyChatProviderToModelSelect(){
   // (modelPickedByUser, set by the "change" listener below), so signing in
   // as admin selects it without overriding a deliberate choice.
   if (isAdminUser && !modelPickedByUser) {
-    modelSelect.value = CLAUDE_CODE_MODEL_ID;
+    modelSelect.value = isClaudeCodeModel(previousValue) && previousValue !== LEGACY_CLAUDE_CODE_MODEL_ID
+      ? previousValue
+      : CLAUDE_CODE_DEFAULT_MODEL;
+  } else if (previousValue === LEGACY_CLAUDE_CODE_MODEL_ID && isAdminUser) {
+    modelSelect.value = CLAUDE_CODE_DEFAULT_MODEL;
   } else if (previousValue && Array.from(modelSelect.options).some(o => o.value === previousValue)) {
     modelSelect.value = previousValue;
   }
@@ -7956,7 +8011,7 @@ async function sendNotesChatMessage(){
   // frontend can't tell OpenAI from OpenRouter (the server picks by whether
   // the account has an OpenAI key), so any non-Claude-Code model tries the
   // OpenAI id and the server answers session_unavailable if it can't use it.
-  const useClaudeCode = model === CLAUDE_CODE_MODEL_ID;
+  const useClaudeCode = isClaudeCodeModel(model);
   try{
     // Resume this report's own conversation whenever it has one for the
     // selected provider (set by an earlier generation or follow-up -- see
