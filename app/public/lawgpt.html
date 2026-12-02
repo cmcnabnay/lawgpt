@@ -1499,7 +1499,6 @@ pre code {
 .qz-count input[type=range]{ flex:1; accent-color:var(--brass); }
 .qz-count output{ font:600 26px 'Fraunces',serif; color:var(--parchment); min-width:2ch; text-align:right; }
 .qz-row{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:20px; }
-.qz-row select{ background:var(--ink); color:var(--text-light); border:1px solid var(--hairline); border-radius:var(--radius); padding:8px 10px; font-size:12.5px; max-width:260px; }
 .qz-btn{ background:var(--brass); color:var(--ink); border:1px solid var(--brass); font:700 13px 'Inter',sans-serif; padding:10px 20px; border-radius:var(--radius); cursor:pointer; }
 .qz-btn:disabled{ opacity:.5; cursor:wait; }
 .qz-btn.ghost{ background:none; color:var(--text-light); border-color:var(--hairline); }
@@ -3729,7 +3728,6 @@ pre code {
           <div class="qz-row">
             <button type="button" class="qz-btn" id="qzGenerate">Generate quiz</button>
             <button type="button" class="qz-btn ghost" id="qzStop" hidden>Stop</button>
-            <select id="qzModel" aria-label="Model" title="Model used to write the questions"></select>
             <span class="qz-status" id="qzStatus" aria-live="polite"></span>
           </div>
           <div class="qz-status" id="qzCoverage" style="margin-top:12px;"></div>
@@ -5780,7 +5778,7 @@ function setView(view){
 
   // The Notes and Database tabs show their own left banner (Reading Reports
   // / Tables) in place of the standard docket sidebar.
-  document.querySelector(".app").classList.toggle("hide-app-sidebar", view === "notes" || view === "database" || view === "agent" || view === "quiz");
+  document.querySelector(".app").classList.toggle("hide-app-sidebar", view === "notes" || view === "database" || view === "agent");
 
   if (view === "editor"){
     editorView.style.display = "flex";
@@ -16854,15 +16852,6 @@ function qzCoverageText(){
   return `${corpus.filter(x => seen.has(x.id)).length} of ${corpus.length} ${QUIZ_SUBJECTS[quizState.subject].name} study-guide sections quizzed so far`;
 }
 
-function qzSyncModelSelect(){
-  const src = document.getElementById("modelSelect");
-  const dst = qz("qzModel");
-  const prev = dst.value || localStorage.getItem("lawgpt_quiz_model") || src.value;
-  dst.innerHTML = src.innerHTML;
-  dst.value = prev;
-  if (dst.value !== prev) dst.value = src.value;
-}
-
 function qzRenderSetup(){
   qz("qzSubject").innerHTML = Object.entries(QUIZ_SUBJECTS).map(([k, v]) =>
     `<button type="button" data-k="${k}" aria-pressed="${k === quizState.subject}">${v.name}</button>`).join("");
@@ -16888,7 +16877,6 @@ function qzLoadAndRender(){
 }
 
 function showQuizView(){
-  qzSyncModelSelect();
   qzLoadAndRender();
 }
 
@@ -16913,7 +16901,6 @@ qz("qzUnits").addEventListener("click", e => {
   qzRenderSetup();
 });
 qz("qzCount").addEventListener("input", e => { quizState.n = +e.target.value; qz("qzCountOut").textContent = quizState.n; qzSaveSettings(); });
-qz("qzModel").addEventListener("change", e => { try { localStorage.setItem("lawgpt_quiz_model", e.target.value); } catch (err) {} });
 
 function qzPrompt(secs, avoid){
   const subj = QUIZ_SUBJECTS[quizState.subject];
@@ -16992,7 +16979,8 @@ qz("qzList").addEventListener("click", e => {
 });
 
 async function qzAsk(prompt, signal){
-  const model = qz("qzModel").value || document.getElementById("modelSelect").value;
+  // Same model picker as the Chat tab -- the docket sidebar stays visible on the Quiz tab.
+  const model = document.getElementById("modelSelect").value;
   const res = await fetch(API_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
