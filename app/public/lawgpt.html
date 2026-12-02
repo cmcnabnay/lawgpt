@@ -16913,7 +16913,7 @@ function qzPrompt(secs, avoid){
     "pick the correct procedural move, element, or test", "test the limit or exception of the rule", "compare this doctrine to a neighboring one"];
   const offset = Math.floor(Math.random() * forms.length);
   return `You are a 1L ${subj.name} professor writing a multiple-choice quiz for a first-year US law student, grounded in the student's own course study guide.
-Below are ${secs.length} SOURCE sections from the study guide. Write exactly ${secs.length} questions, ONE per source, in source order. Each question must test what that source covers (its rule, test, holding, element, or distinction). You may change facts and names; do not just ask "what did case X hold". If two sources are identical, test a different aspect of it each time. Difficulty: ${level}.
+Below are ${secs.length} SOURCE sections from the study guide. Write exactly ${secs.length} questions, ONE per source, in source order. Each question must test what that source covers (its rule, test, holding, element, or distinction). You may change facts and names; do not just ask "what did case X hold". If two sources are identical, test a different aspect of it each time. When a fact pattern includes a married or romantic couple, make them a husband and wife. Difficulty: ${level}.
 Apply ${subj.law} where the source doesn't settle a point.
 Vary the question form; suggested forms in order: ${secs.map((_, i) => forms[(i + offset) % forms.length]).join("; ")}.
 Each question has exactly 4 choices, exactly one best. Put the correct choice FIRST (index 0); the page shuffles them.
