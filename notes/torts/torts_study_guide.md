@@ -1294,7 +1294,8 @@
 - Punitive: punish and deter malicious, outrageous, or highly reckless conduct. Not available just by proving a tort; the plaintiff must make an additional showing (often clear and convincing evidence).
 
 **Rule: Personal injury compensatory damages.** Past and future medical and rehabilitative expenses, lost earning capacity, physical pain and suffering, mental anguish, impairment or disfigurement, and loss of enjoyment of life.
-- **Special damages:** out-of-pocket losses with a market value (medical bills, lost wages). **General damages:** inherently subjective losses (pain and suffering).
+- **Special damages:** out-of-pocket losses with a market value (medical bills, lost wages). 
+- **General damages:** inherently subjective losses (pain and suffering).
 
 ### Reviewing Pain and Suffering Awards
 **Rule: Reviewing damages awards.** An appellate court may set aside a damages award as excessive only if it is so large that it shocks the conscience and suggests passion, prejudice, or corruption. The trial judge, ruling on a new-trial motion, acts as a thirteenth juror and can reduce the award (remittitur) or increase it (additur, where allowed).
@@ -1748,7 +1749,7 @@
 **Rule:** Define the negligence elements: duty, breach, causation, damages.
 
 **Analysis:**
-- **Duty:** RPP; misfeasance (firing the cannons)
+- **Duty:** Reasonably Prudent Person; misfeasance (firing the cannons)
 - **Breach:** they "aimed both of their cannons towards Isabeau." A reasonable person knows shooting objects at a person risks injury
 - **Causation, but-for:** "One of their snowballs hit Isabeau," but "neither is sure which did it"
 - Define alternative liability (Summers v. Tice: both negligent, one caused an indivisible harm → burden shifts to each D)
@@ -1846,8 +1847,6 @@ One line: intentional tort → other associate.
 ---
 
 ## SCENARIO 4: NUISANCE AND DAMAGES
-
-No practice problem tested these. They'll likely appear as one extra claim in a fact pattern with smoke, noise, or dust between neighbors (like the Saturday Market soot), or as the damages paragraph at the end of a claim.
 
 **Issues:** Private Nuisance, Public Nuisance, Remedies, Damages
 
