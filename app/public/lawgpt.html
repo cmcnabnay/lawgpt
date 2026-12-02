@@ -1480,6 +1480,55 @@ pre code {
 }
 
 /* ---------- DOCUMENTS ---------- */
+/* ====== QUIZ TAB ======
+   Multiple-choice quizzes generated from the study guides (see
+   app/src/quiz-corpus.js and the QUIZ TAB script section). */
+.quiz-wrap{ max-width:780px; margin:0 auto; }
+.qz-setup{ background:var(--ink-2); border:1px solid var(--hairline); border-radius:6px; padding:20px 22px; margin-bottom:22px; }
+.qz-lab{ display:block; font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--text-muted); margin:16px 0 8px; }
+.qz-lab:first-child{ margin-top:0; }
+.qz-lab small{ text-transform:none; letter-spacing:0; font-weight:400; }
+.qz-seg{ display:flex; flex-wrap:wrap; gap:8px; }
+.qz-seg button, .qz-chip{ background:none; border:1px solid var(--hairline); color:var(--text-light); font:600 13px 'Inter',sans-serif; padding:9px 16px; border-radius:999px; cursor:pointer; }
+.qz-seg button:hover, .qz-chip:hover{ border-color:var(--brass-dim); color:var(--brass); }
+.qz-seg button[aria-pressed="true"]{ background:var(--brass); border-color:var(--brass); color:var(--ink); }
+.qz-chips{ display:flex; flex-wrap:wrap; gap:6px; max-height:150px; overflow:auto; }
+.qz-chip{ font-weight:500; font-size:12px; padding:6px 12px; }
+.qz-chip[aria-pressed="true"]{ background:rgba(198,161,91,.16); border-color:var(--brass); color:var(--brass); }
+.qz-count{ display:flex; align-items:center; gap:14px; }
+.qz-count input[type=range]{ flex:1; accent-color:var(--brass); }
+.qz-count output{ font:600 26px 'Fraunces',serif; color:var(--parchment); min-width:2ch; text-align:right; }
+.qz-row{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:20px; }
+.qz-row select{ background:var(--ink); color:var(--text-light); border:1px solid var(--hairline); border-radius:var(--radius); padding:8px 10px; font-size:12.5px; max-width:260px; }
+.qz-btn{ background:var(--brass); color:var(--ink); border:1px solid var(--brass); font:700 13px 'Inter',sans-serif; padding:10px 20px; border-radius:var(--radius); cursor:pointer; }
+.qz-btn:disabled{ opacity:.5; cursor:wait; }
+.qz-btn.ghost{ background:none; color:var(--text-light); border-color:var(--hairline); }
+.qz-btn.ghost:hover{ border-color:var(--brass-dim); color:var(--brass); }
+.qz-status{ font-size:12.5px; color:var(--text-muted); }
+.qz-meter{ height:4px; background:var(--hairline); border-radius:99px; overflow:hidden; margin-top:16px; }
+.qz-meter i{ display:block; height:100%; width:0; background:var(--brass); transition:width .3s; }
+.qz-score{ display:flex; justify-content:space-between; align-items:baseline; margin:0 0 14px; font-size:13px; color:var(--text-muted); }
+.qz-score b{ font:600 24px 'Fraunces',serif; color:var(--parchment); margin-right:6px; }
+.qz-err{ color:#e58a8a; font-size:13px; margin:0 0 14px; }
+.qz-empty{ color:var(--text-muted); text-align:center; padding:36px 0; font-size:14px; }
+.qz-q{ background:var(--ink-2); border:1px solid var(--hairline); border-radius:6px; padding:18px 20px; margin-bottom:14px; }
+.qz-q h3{ margin:0 0 2px; font:600 11px 'Inter',sans-serif; letter-spacing:.08em; text-transform:uppercase; color:var(--brass); }
+.qz-src{ margin:0 0 10px; font-size:11.5px; color:var(--text-muted); }
+.qz-stem{ font:400 15px/1.6 'Fraunces',serif; color:var(--parchment); margin:0 0 14px; white-space:pre-wrap; }
+.qz-opts{ display:grid; gap:8px; }
+.qz-opt{ display:flex; gap:12px; align-items:flex-start; text-align:left; width:100%; background:none; border:1px solid var(--hairline); border-radius:var(--radius); color:var(--text-light); font:14px/1.5 'Inter',sans-serif; padding:10px 14px; cursor:pointer; }
+.qz-opt:hover:not(:disabled){ border-color:var(--brass-dim); }
+.qz-opt:disabled{ cursor:default; }
+.qz-opt .k{ font-weight:700; color:var(--brass); flex:none; width:1.2em; }
+.qz-opt.ok{ border-color:#4f9d6e; background:rgba(79,157,110,.14); }
+.qz-opt.bad{ border-color:#b8535f; background:rgba(184,83,95,.14); }
+.qz-exp{ margin-top:12px; padding:10px 14px; border-left:3px solid var(--brass); background:rgba(198,161,91,.07); font-size:13.5px; line-height:1.55; }
+.qz-exp .v{ font-weight:700; margin-bottom:4px; }
+.qz-exp .v.ok{ color:#6cc08d; } .qz-exp .v.bad{ color:#e58a8a; }
+.qz-exp .rule{ margin-top:6px; font-style:italic; color:var(--text-muted); }
+.qz-foot{ display:flex; gap:10px; flex-wrap:wrap; margin-top:6px; }
+.qz-note{ font-size:11.5px; color:var(--text-muted); margin-top:20px; }
+
 .documents-view{
   flex:1;
   min-height:0;
@@ -3407,6 +3456,7 @@ pre code {
       <button class="view-tab" id="tabSchedule" data-view="schedule">Schedule</button>
       <button class="view-tab" id="tabDocuments" data-view="documents">Documents</button>
       <button class="view-tab" id="tabNotes" data-view="notes">Notes</button>
+      <button class="view-tab" id="tabQuiz" data-view="quiz">Quiz</button>
       <button class="view-tab" id="tabDatabase" data-view="database">Database</button>
       <button class="view-tab" id="tabEmail" data-view="email">Email</button>
       <button class="view-tab" id="tabCalendar" data-view="calendar">Calendar</button>
@@ -3657,6 +3707,43 @@ pre code {
     <div class="table-ctx-menu" id="emailCourseCtxMenu"></div>
     <div class="table-ctx-menu" id="dbResultsCtxMenu">
       <button type="button" id="dbResultsCtxDelete">Delete row</button>
+    </div>
+
+    <div class="documents-view" id="quizView" style="display:none;">
+      <div class="quiz-wrap">
+        <div class="documents-head">
+          <div>
+            <div class="documents-title">Quiz</div>
+            <div class="documents-subtitle">Multiple-choice questions written from your study guides. Each quiz samples sections from across the whole outline, favoring ones you haven't been quizzed on yet.</div>
+          </div>
+        </div>
+        <div class="qz-setup">
+          <span class="qz-lab" id="qzSubjL">Class</span>
+          <div class="qz-seg" id="qzSubject" role="group" aria-labelledby="qzSubjL"></div>
+          <label class="qz-lab" for="qzCount">Number of questions</label>
+          <div class="qz-count"><input type="range" id="qzCount" min="1" max="30" value="10"><output id="qzCountOut" for="qzCount">10</output></div>
+          <span class="qz-lab" id="qzDiffL">Difficulty</span>
+          <div class="qz-seg" id="qzDiff" role="group" aria-labelledby="qzDiffL"></div>
+          <span class="qz-lab" id="qzUnitsL">Topics</span>
+          <div class="qz-chips" id="qzUnits" role="group" aria-labelledby="qzUnitsL"></div>
+          <div class="qz-row">
+            <button type="button" class="qz-btn" id="qzGenerate">Generate quiz</button>
+            <button type="button" class="qz-btn ghost" id="qzStop" hidden>Stop</button>
+            <select id="qzModel" aria-label="Model" title="Model used to write the questions"></select>
+            <span class="qz-status" id="qzStatus" aria-live="polite"></span>
+          </div>
+          <div class="qz-status" id="qzCoverage" style="margin-top:12px;"></div>
+          <div class="qz-meter" aria-hidden="true"><i id="qzBar"></i></div>
+        </div>
+        <div class="qz-score" id="qzScore" hidden><span><b id="qzScoreNum">0 / 0</b>correct</span><span id="qzProgress"></span></div>
+        <div class="qz-err" id="qzErr" hidden></div>
+        <div id="qzList"><p class="qz-empty">Your quiz will appear here.</p></div>
+        <div class="qz-foot" id="qzFoot" hidden>
+          <button type="button" class="qz-btn" id="qzAgain">New quiz, same settings</button>
+          <button type="button" class="qz-btn ghost" id="qzRetry">Retry missed questions</button>
+        </div>
+        <p class="qz-note">Questions are model-generated and can contain mistakes; check anything surprising against your study guide.</p>
+      </div>
     </div>
 
     <div class="documents-view" id="documentsView" style="display:none;">
@@ -5658,6 +5745,7 @@ function setView(view){
   const agentView = document.getElementById("agentView");
   const notesView = document.getElementById("notesView");
   const databaseView = document.getElementById("databaseView");
+  const quizView = document.getElementById("quizView");
   const tabChat = document.getElementById("tabChat");
   const tabEditor = document.getElementById("tabEditor");
   const tabSchedule = document.getElementById("tabSchedule");
@@ -5667,8 +5755,10 @@ function setView(view){
   const tabAgent = document.getElementById("tabAgent");
   const tabNotes = document.getElementById("tabNotes");
   const tabDatabase = document.getElementById("tabDatabase");
+  const tabQuiz = document.getElementById("tabQuiz");
 
   chatView.style.display = "none";
+  quizView.style.display = "none";
   editorView.style.display = "none";
   scheduleView.style.display = "none";
   documentsView.style.display = "none";
@@ -5686,10 +5776,11 @@ function setView(view){
   tabAgent.classList.remove("active");
   tabNotes.classList.remove("active");
   tabDatabase.classList.remove("active");
+  tabQuiz.classList.remove("active");
 
   // The Notes and Database tabs show their own left banner (Reading Reports
   // / Tables) in place of the standard docket sidebar.
-  document.querySelector(".app").classList.toggle("hide-app-sidebar", view === "notes" || view === "database" || view === "agent");
+  document.querySelector(".app").classList.toggle("hide-app-sidebar", view === "notes" || view === "database" || view === "agent" || view === "quiz");
 
   if (view === "editor"){
     editorView.style.display = "flex";
@@ -5733,6 +5824,10 @@ function setView(view){
     tabNotes.classList.add("active");
     renderNotes();
     loadDbTables();
+  } else if (view === "quiz"){
+    quizView.style.display = "block";
+    tabQuiz.classList.add("active");
+    showQuizView();
   } else if (view === "database"){
     databaseView.style.display = "flex";
     tabDatabase.classList.add("active");
@@ -5755,6 +5850,7 @@ document.getElementById("tabCalendar").addEventListener("click", () => setView("
 document.getElementById("tabAgent").addEventListener("click", () => setView("agent"));
 document.getElementById("tabNotes").addEventListener("click", () => setView("notes"));
 document.getElementById("tabDatabase").addEventListener("click", () => setView("database"));
+document.getElementById("tabQuiz").addEventListener("click", () => setView("quiz"));
 
 // With the cursor over the tab titles, a normal (vertical) mouse wheel
 // scrolls the tab strip sideways when it's too narrow to show every tab.
@@ -16669,6 +16765,296 @@ async function openDocumentFile(file, handle){
     openBtn.disabled = false;
   }
 }
+
+// ====== QUIZ TAB ======
+// Port of the "1L Quiz Generator" artifact. The server splits each class's
+// study guide into sections (GET /api/quiz/corpus, see quiz-corpus.js); each
+// quiz samples N of them -- unseen ones first, spread round-robin across the
+// guide's units -- and asks the model for one multiple-choice question per
+// section, 5 per request, through the same passthrough /api/chat call the
+// Chat tab uses. Which sections have been quizzed is kept per subject in
+// localStorage, so successive quizzes walk the whole outline before repeating.
+const QUIZ_SUBJECTS = {
+  civpro:    { name: "Civil Procedure", law: "the Federal Rules of Civil Procedure, Title 28 of the U.S. Code, and U.S. Supreme Court doctrine" },
+  contracts: { name: "Contracts",       law: "U.S. majority common-law rules, the Restatement (Second) of Contracts, and UCC Article 2" },
+  torts:     { name: "Torts",           law: "U.S. majority rules and the Restatements of Torts" }
+};
+const QUIZ_DIFFS = { intro: "Easy", exam: "Medium", hard: "Hard" };
+const QUIZ_BATCH = 5;
+const quizCorpora = {};
+let quizState = { subject: "civpro", n: 10, diff: "exam", units: {} };
+try { Object.assign(quizState, JSON.parse(localStorage.getItem("lawgpt_quiz_settings") || "{}")); } catch (e) {}
+if (!QUIZ_SUBJECTS[quizState.subject]) quizState.subject = "civpro";
+if (!quizState.units || typeof quizState.units !== "object") quizState.units = {};
+let quizQuestions = [];
+let quizCtrl = null;
+
+const qz = id => document.getElementById(id);
+const qzEsc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const qzUnitName = u => u.replace(/^UNIT [IVXL]+ — /, "").replace(/ \((Class|Week).*$/, "");
+function qzShuffle(a){ for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function qzSaveSettings(){ try { localStorage.setItem("lawgpt_quiz_settings", JSON.stringify(quizState)); } catch (e) {} }
+function qzSelectedUnits(){ return quizState.units[quizState.subject] || []; }
+function qzSeenKey(){ return "lawgpt_quiz_seen_" + quizState.subject; }
+function qzSeenGet(){ try { return new Set(JSON.parse(localStorage.getItem(qzSeenKey()) || "[]")); } catch (e) { return new Set(); } }
+function qzSeenPut(set){ try { localStorage.setItem(qzSeenKey(), JSON.stringify([...set])); } catch (e) {} }
+
+async function qzLoadCorpus(subject){
+  if (quizCorpora[subject]) return quizCorpora[subject];
+  const res = await fetch(RUNTIME_ORIGIN + "/api/quiz/corpus?subject=" + encodeURIComponent(subject));
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error((data.error && data.error.message) || "Couldn't load the study guide.");
+  quizCorpora[subject] = data.sections;
+  return data.sections;
+}
+
+// Picks n sections: ones not yet quizzed first (resetting once the pool is
+// used up), dealt round-robin across units in random order so every quiz
+// samples the breadth of the guide instead of clustering in one unit.
+function qzPickSections(all, n){
+  const chosen = qzSelectedUnits();
+  const pool = chosen.length ? all.filter(x => chosen.includes(x.unit)) : all;
+  const seen = qzSeenGet();
+  const roundRobin = (list, k) => {
+    const byUnit = {};
+    for (const x of qzShuffle(list.slice())) (byUnit[x.unit] = byUnit[x.unit] || []).push(x);
+    const units = qzShuffle(Object.keys(byUnit));
+    const picked = [];
+    while (picked.length < k && units.some(u => byUnit[u].length)){
+      for (const u of units){
+        if (picked.length >= k) break;
+        if (byUnit[u].length) picked.push(byUnit[u].pop());
+      }
+    }
+    return picked;
+  };
+  const fresh = pool.filter(x => !seen.has(x.id));
+  let out;
+  if (fresh.length >= n){
+    out = roundRobin(fresh, n);
+  } else {
+    // Finish off the last unseen sections, then start a new pass over the
+    // guide for the rest of this quiz.
+    for (const x of pool) seen.delete(x.id);
+    const rest = pool.filter(x => !fresh.includes(x));
+    out = fresh.concat(roundRobin(rest, n - fresh.length));
+  }
+  // Fewer sections than questions asked for (small unit selection): reuse
+  // sections, asking for a different angle on each repeat.
+  for (let i = 0; out.length < n && pool.length; i++) out.push(pool[i % pool.length]);
+  for (const x of out) seen.add(x.id);
+  qzSeenPut(seen);
+  return qzShuffle(out);
+}
+
+function qzCoverageText(){
+  const corpus = quizCorpora[quizState.subject];
+  if (!corpus) return "";
+  const seen = qzSeenGet();
+  return `${corpus.filter(x => seen.has(x.id)).length} of ${corpus.length} ${QUIZ_SUBJECTS[quizState.subject].name} study-guide sections quizzed so far`;
+}
+
+function qzSyncModelSelect(){
+  const src = document.getElementById("modelSelect");
+  const dst = qz("qzModel");
+  const prev = dst.value || localStorage.getItem("lawgpt_quiz_model") || src.value;
+  dst.innerHTML = src.innerHTML;
+  dst.value = prev;
+  if (dst.value !== prev) dst.value = src.value;
+}
+
+function qzRenderSetup(){
+  qz("qzSubject").innerHTML = Object.entries(QUIZ_SUBJECTS).map(([k, v]) =>
+    `<button type="button" data-k="${k}" aria-pressed="${k === quizState.subject}">${v.name}</button>`).join("");
+  qz("qzDiff").innerHTML = Object.entries(QUIZ_DIFFS).map(([k, v]) =>
+    `<button type="button" data-k="${k}" aria-pressed="${k === quizState.diff}">${v}</button>`).join("");
+  const corpus = quizCorpora[quizState.subject];
+  const chosen = qzSelectedUnits();
+  qz("qzUnits").innerHTML = corpus
+    ? `<button type="button" class="qz-chip" data-all="1" aria-pressed="${!chosen.length}">All</button>` +
+      [...new Set(corpus.map(x => x.unit))].map(u =>
+        `<button type="button" class="qz-chip" data-u="${qzEsc(u)}" aria-pressed="${chosen.includes(u)}" title="${qzEsc(u)}">${qzEsc(qzUnitName(u))}</button>`).join("")
+    : `<span class="qz-status">Loading study guide…</span>`;
+  qz("qzCount").value = quizState.n;
+  qz("qzCountOut").textContent = quizState.n;
+  qz("qzCoverage").textContent = qzCoverageText();
+}
+
+function qzLoadAndRender(){
+  qzRenderSetup();
+  const subject = quizState.subject;
+  qzLoadCorpus(subject).then(() => { if (quizState.subject === subject) qzRenderSetup(); })
+    .catch(e => { qz("qzErr").hidden = false; qz("qzErr").textContent = e.message; });
+}
+
+function showQuizView(){
+  qzSyncModelSelect();
+  qzLoadAndRender();
+}
+
+qz("qzSubject").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b || quizCtrl) return;
+  quizState.subject = b.dataset.k; qzSaveSettings(); qz("qzErr").hidden = true; qzLoadAndRender();
+});
+qz("qzDiff").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  quizState.diff = b.dataset.k; qzSaveSettings(); qzRenderSetup();
+});
+qz("qzUnits").addEventListener("click", e => {
+  const b = e.target.closest("button[data-u], button[data-all]"); if (!b) return;
+  if (b.dataset.all){
+    // "All" = the whole study guide; it clears any individual topic picks.
+    quizState.units[quizState.subject] = [];
+  } else {
+    const u = b.dataset.u, cur = qzSelectedUnits();
+    quizState.units[quizState.subject] = cur.includes(u) ? cur.filter(x => x !== u) : [...cur, u];
+  }
+  qzSaveSettings();
+  qzRenderSetup();
+});
+qz("qzCount").addEventListener("input", e => { quizState.n = +e.target.value; qz("qzCountOut").textContent = quizState.n; qzSaveSettings(); });
+qz("qzModel").addEventListener("change", e => { try { localStorage.setItem("lawgpt_quiz_model", e.target.value); } catch (err) {} });
+
+function qzPrompt(secs, avoid){
+  const subj = QUIZ_SUBJECTS[quizState.subject];
+  const level = {
+    intro: "review level: tests the rule directly with a short fact pattern",
+    exam: "law school final exam level: a realistic fact pattern where the best answer turns on applying the rule",
+    hard: "hard, MBE-style: a dense fact pattern with close distractors that are each partly right, testing exceptions and limits"
+  }[quizState.diff];
+  const forms = ["apply the rule to a new fact pattern", "identify which party wins and why", "spot which answer misstates the rule",
+    "pick the correct procedural move, element, or test", "test the limit or exception of the rule", "compare this doctrine to a neighboring one"];
+  const offset = Math.floor(Math.random() * forms.length);
+  return `You are a 1L ${subj.name} professor writing a multiple-choice quiz for a first-year US law student, grounded in the student's own course study guide.
+Below are ${secs.length} SOURCE sections from the study guide. Write exactly ${secs.length} questions, ONE per source, in source order. Each question must test what that source covers (its rule, test, holding, element, or distinction). You may change facts and names; do not just ask "what did case X hold". If two sources are identical, test a different aspect of it each time. Difficulty: ${level}.
+Apply ${subj.law} where the source doesn't settle a point.
+Vary the question form; suggested forms in order: ${secs.map((_, i) => forms[(i + offset) % forms.length]).join("; ")}.
+Each question has exactly 4 choices, exactly one best. Put the correct choice FIRST (index 0); the page shuffles them.
+"explanation": 2-4 sentences on why the answer is right and why the strongest distractor is wrong. "rule": one short black-letter rule statement, no case names.
+Do not repeat these existing questions: ${avoid.length ? avoid.map(x => "\"" + x.slice(0, 80) + "\"").join(" | ") : "(none)"}.
+
+${secs.map((x, i) => `=== SOURCE ${i + 1}: ${x.cls} / ${x.title} ===\n${x.text}`).join("\n\n")}
+
+Return ONLY JSON, no prose and no code fences: {"questions":[{"source":1,"topic":"short topic label","stem":"...","choices":["correct","...","...","..."],"answer":0,"explanation":"...","rule":"..."}]}`;
+}
+
+function qzMix(q){
+  const order = qzShuffle(q.choices.map((_, i) => i));
+  return { ...q, choices: order.map(i => q.choices[i]), answer: order.indexOf(q.answer) };
+}
+function qzParse(text){
+  const m = String(text).match(/\{[\s\S]*\}/);
+  let v = null;
+  try { v = m ? JSON.parse(m[0]) : null; } catch (e) {}
+  const arr = Array.isArray(v) ? v : v && v.questions;
+  if (!Array.isArray(arr)) throw new Error("The model didn't return questions in the expected format. Try again or pick a different model.");
+  return arr.filter(q => q && q.stem && Array.isArray(q.choices) && q.choices.length >= 2 && Number.isInteger(+q.answer) && +q.answer >= 0 && +q.answer < q.choices.length)
+    .map(q => qzMix({ source: +q.source || 0, topic: String(q.topic || ""), stem: String(q.stem), choices: q.choices.map(String),
+      answer: +q.answer, explanation: String(q.explanation || ""), rule: String(q.rule || ""), pick: null }));
+}
+
+function qzRenderQuiz(){
+  if (!quizQuestions.length){
+    qz("qzList").innerHTML = `<p class="qz-empty">Your quiz will appear here.</p>`;
+    qz("qzScore").hidden = true; qz("qzFoot").hidden = true; qz("qzBar").style.width = "0";
+    return;
+  }
+  qz("qzList").innerHTML = quizQuestions.map((q, i) => {
+    const done = q.pick !== null;
+    const right = q.pick === q.answer;
+    return `<article class="qz-q"><h3>Question ${i + 1}${q.topic ? " · " + qzEsc(q.topic) : ""}</h3>${q.src ? `<p class="qz-src">From your study guide: ${qzEsc(q.src)}</p>` : ""}<p class="qz-stem">${qzEsc(q.stem)}</p>
+      <div class="qz-opts">${q.choices.map((c, j) => {
+        let cls = "";
+        if (done){ if (j === q.answer) cls = "ok"; else if (j === q.pick) cls = "bad"; }
+        return `<button type="button" class="qz-opt ${cls}" data-q="${i}" data-c="${j}" ${done ? "disabled" : ""}><span class="k">${"ABCDEF"[j]}</span><span>${qzEsc(c)}</span></button>`;
+      }).join("")}</div>
+      ${done ? `<div class="qz-exp"><div class="v ${right ? "ok" : "bad"}">${right ? "Correct" : "Not quite. The answer is " + "ABCDEF"[q.answer] + "."}</div>${qzEsc(q.explanation)}${q.rule ? `<div class="rule">Rule: ${qzEsc(q.rule)}</div>` : ""}</div>` : ""}
+    </article>`;
+  }).join("");
+  qzUpdateScore();
+}
+function qzUpdateScore(){
+  const done = quizQuestions.filter(q => q.pick !== null);
+  const right = done.filter(q => q.pick === q.answer).length;
+  qz("qzScore").hidden = false;
+  qz("qzScoreNum").textContent = `${right} / ${done.length}`;
+  qz("qzProgress").textContent = `${done.length} of ${quizQuestions.length} answered`;
+  qz("qzBar").style.width = quizQuestions.length ? (done.length / quizQuestions.length * 100) + "%" : "0";
+  qz("qzFoot").hidden = !(done.length === quizQuestions.length && !quizCtrl);
+  qz("qzRetry").hidden = right === done.length;
+}
+qz("qzList").addEventListener("click", e => {
+  const b = e.target.closest(".qz-opt"); if (!b || b.disabled) return;
+  quizQuestions[+b.dataset.q].pick = +b.dataset.c;
+  const scroller = qz("quizView"), y = scroller.scrollTop;
+  qzRenderQuiz();
+  scroller.scrollTop = y;
+});
+
+async function qzAsk(prompt, signal){
+  const model = qz("qzModel").value || document.getElementById("modelSelect").value;
+  const res = await fetch(API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    signal,
+    body: JSON.stringify({ model, input: [{ role: "user", content: prompt }], passthrough: true })
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error((data.error && data.error.message) || "Request failed.");
+  return extractText(data);
+}
+
+async function qzGenerate(reuse){
+  qz("qzErr").hidden = true;
+  if (reuse){
+    quizQuestions = reuse.map(q => qzMix({ ...q, pick: null }));
+    qzRenderQuiz();
+    return;
+  }
+  quizQuestions = [];
+  qzRenderQuiz();
+  const subject = quizState.subject, total = quizState.n;
+  quizCtrl = new AbortController();
+  qz("qzGenerate").disabled = true; qz("qzStop").hidden = false;
+  try {
+    qz("qzStatus").textContent = "Loading study guide…";
+    const secs = qzPickSections(await qzLoadCorpus(subject), total);
+    qz("qzCoverage").textContent = qzCoverageText();
+    while (quizQuestions.length < total && !quizCtrl.signal.aborted){
+      const k = Math.min(QUIZ_BATCH, total - quizQuestions.length);
+      const part = secs.slice(quizQuestions.length, quizQuestions.length + k);
+      qz("qzStatus").textContent = `Writing questions ${quizQuestions.length + 1}–${quizQuestions.length + k} of ${total}…`;
+      let got;
+      try {
+        got = qzParse(await qzAsk(qzPrompt(part, quizQuestions.map(q => q.stem)), quizCtrl.signal));
+      } catch (e){
+        if (quizCtrl.signal.aborted) break;
+        throw e;
+      }
+      if (!got.length) throw new Error("The model returned no usable questions. Try again.");
+      got = got.slice(0, k);
+      got.forEach((q, i) => {
+        const sx = part[(q.source >= 1 && q.source <= part.length) ? q.source - 1 : i] || part[i];
+        if (sx) q.src = `${qzUnitName(sx.unit)} · ${sx.cls.replace(/ \(.*?\)/, "")} · ${sx.title}`;
+      });
+      quizQuestions.push(...got);
+      qzRenderQuiz();
+    }
+    qz("qzStatus").textContent = quizCtrl.signal.aborted ? `Stopped at ${quizQuestions.length} questions.` : `${quizQuestions.length} questions ready.`;
+  } catch (e){
+    qz("qzErr").hidden = false;
+    qz("qzErr").textContent = (e && e.message) || "Something went wrong generating the quiz.";
+    qz("qzStatus").textContent = quizQuestions.length ? `Got ${quizQuestions.length} of ${total}.` : "";
+  } finally {
+    quizCtrl = null;
+    qz("qzGenerate").disabled = false; qz("qzStop").hidden = true;
+    if (quizQuestions.length) qzUpdateScore();
+  }
+}
+qz("qzGenerate").addEventListener("click", () => qzGenerate());
+qz("qzAgain").addEventListener("click", () => { qz("quizView").scrollTop = 0; qzGenerate(); });
+qz("qzRetry").addEventListener("click", () => { qzGenerate(quizQuestions.filter(q => q.pick !== q.answer)); qz("quizView").scrollTop = 0; });
+qz("qzStop").addEventListener("click", () => quizCtrl && quizCtrl.abort());
 </script>
 </body>
 </html>
