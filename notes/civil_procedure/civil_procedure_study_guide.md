@@ -302,7 +302,6 @@
 **Rule 11(c)(4):** The sanction is limited to what **suffices to deter** repetition. It can be nonmonetary, a penalty paid into court, or the opponent's fees.
 
 **Rule 11(d):** Rule 11 does **not** apply to discovery (Rules 26–37). **Discovery has its own certification in Rule 26(g).**
-- A legally baseless complaint calls for a **12(b)(6)** motion, not sanctions "under Rule 37."
 
 ### Reading: *Brown v. Ameriprise Financial Services* (CB 262–70)
 **Rule:** Rule 11(b)(3) requires a reasonable pre-filing inquiry. "**A plaintiff must adequately plead a claim before obtaining discovery**"; a party can't "assert first and discover later."
@@ -332,7 +331,6 @@
 - **8(b)(6):** An allegation (other than the amount of damages) is **admitted if not denied** when a response is required.
 
 **Rule 8(c): Affirmative defenses** must be stated in the answer. Examples: **statute of limitations**, **res judicata**, **estoppel**, release, payment, waiver, fraud, contributory negligence.
-- An affirmative defense says "even if everything alleged is true, the plaintiff still loses because of X." **The defendant bears the burden** of pleading and proving it.
 
 ### Reading: Rule 12 (CB 283–86)
 **Rule 12(a): Timing.**
