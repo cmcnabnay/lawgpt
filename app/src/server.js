@@ -34,6 +34,7 @@ const documentStore = require("./document-store");
 const userDocumentStore = require("./user-document-store");
 const { isPdfDocument, streamJsonUserMessage } = require("./pdf-documents");
 const savedReportStore = require("./saved-report-store");
+const quizCorpus = require("./quiz-corpus");
 const { scanLocalDocuments } = require("./local-scan");
 
 app.use(cors());
@@ -1801,6 +1802,20 @@ async function queryPublicTable(res, table, searchColumn, req) {
     res.status(500).json({ error: { message: err.message } });
   }
 }
+
+// Quiz tab: the study guide for one subject (civpro | contracts | torts),
+// split into sections the page samples from -- see quiz-corpus.js.
+app.get("/api/quiz/corpus", publicReadLimiter, (req, res) => {
+  const subject = String(req.query.subject || "");
+  try {
+    const sections = quizCorpus.getCorpus(subject);
+    if (!sections) return res.status(400).json({ error: { message: "Unknown subject." } });
+    res.json({ subject, name: quizCorpus.SUBJECTS[subject].name, sections });
+  } catch (err) {
+    console.error("quiz corpus:", err);
+    res.status(500).json({ error: { message: "Couldn't load that study guide." } });
+  }
+});
 
 app.get("/api/cases", publicReadLimiter, (req, res) => queryPublicTable(res, "cases", "case", req));
 app.get("/api/rules", publicReadLimiter, (req, res) => queryPublicTable(res, "rules", "rule_name", req));
