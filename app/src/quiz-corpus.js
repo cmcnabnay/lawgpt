@@ -101,4 +101,39 @@ function getCorpus(subject){
   return sections;
 }
 
-module.exports = { SUBJECTS, getCorpus, parseGuide };
+// "Name that case" mode: Supabase's cases."case" column often carries more than
+// the caption -- citations, court, year, judge ("Hamer v. Sidway, New York
+// Court of Appeals, 1891"), a part label ("Palsgraf ... — Part I") or an
+// alternate caption in parentheses ("Lee v. Hansberry (reported ... as
+// Hansberry v. Lee)"). Returns the bare caption plus any alternate captions,
+// which the page also accepts as right answers.
+const CASE_TAIL = /\d|\b(Court|Supreme|Circuit|District|Division|Judge|Justice|Commissioner|Exchequer|Common Pleas|House of Lords|En Banc|authored|opinion|D\. ?Minn|C\.J|P\.J|J\.A\.D|J\.?)\b|U\.S\. (Supreme|Court)/;
+// Names students actually use for a case that aren't in its caption.
+const CASE_NICKNAMES = [
+  [/^Overseas Tankship.*Mort'?s Dock/i, "Wagon Mound No. 1"],
+  [/^Overseas Tankship.*Miller Steamship/i, "Wagon Mound No. 2"]
+];
+function cleanCaseName(raw){
+  let s = String(raw || "").trim();
+  const aka = [];
+  s = s.replace(/\s*\(([^()]*)\)/g, (m, inner) => {
+    const alt = inner.match(/\b(?:captioned|reported)\b.*?\bas\s+(.+)$/i);
+    if (alt) aka.push(alt[1].trim());
+    else if (/^In re /i.test(inner)) aka.push(inner.trim());
+    return "";
+  });
+  s = s.split(/\s+[—–]\s+/)[0];
+  const parts = s.split(/[,;]\s+/);
+  const keep = [parts[0]];
+  for (const part of parts.slice(1)){
+    // A segment still inside the caption ("..., LLC v. Does 1–188") is kept
+    // even though it has a digit; anything after the caption is citation.
+    if (CASE_TAIL.test(part) && !/\sv\.?\s/.test(part) && (/\sv\.?\s/.test(keep.join(", ")) || /\d/.test(part))) break;
+    keep.push(part);
+  }
+  const name = keep.join(", ").replace(/\s+/g, " ").replace(/[,;]\s*$/, "").trim();
+  for (const [re, nick] of CASE_NICKNAMES) if (re.test(name)) aka.push(nick);
+  return { name, aka };
+}
+
+module.exports = { SUBJECTS, getCorpus, parseGuide, cleanCaseName };

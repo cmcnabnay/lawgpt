@@ -1817,6 +1817,29 @@ app.get("/api/quiz/corpus", publicReadLimiter, (req, res) => {
   }
 });
 
+// Quiz tab, "Name that case" mode: every brief for one class from the cases
+// table, captions cleaned (see cleanCaseName in quiz-corpus.js). Not paged
+// like /api/cases -- the page samples from the whole list (~100 rows max).
+const QUIZ_CASE_COURSES = { civpro: "Civil Procedure", contracts: "Contracts", torts: "Torts" };
+app.get("/api/quiz/cases", publicReadLimiter, async (req, res) => {
+  const course = QUIZ_CASE_COURSES[String(req.query.subject || "")];
+  if (!course) return res.status(400).json({ error: { message: "Unknown subject." } });
+  if (!readonlyPool) return res.status(500).json({ error: { message: "SUPABASE_READONLY_DB_URL isn't configured." } });
+  try {
+    const result = await readonlyPool.query(
+      `SELECT "case", facts, procedural_posture, issue, holding, rule, importance FROM cases WHERE course = $1 ORDER BY "case"`, [course]);
+    const cases = result.rows.map(r => {
+      const { name, aka } = quizCorpus.cleanCaseName(r.case);
+      return { id: r.case, name, aka, facts: r.facts || "", posture: r.procedural_posture || "", issue: r.issue || "",
+        holding: r.holding || "", rule: r.rule || "", importance: r.importance || "" };
+    });
+    res.json({ subject: req.query.subject, course, cases });
+  } catch (err) {
+    console.error("quiz cases:", err);
+    res.status(500).json({ error: { message: "Couldn't load the case briefs." } });
+  }
+});
+
 app.get("/api/cases", publicReadLimiter, (req, res) => queryPublicTable(res, "cases", "case", req));
 app.get("/api/rules", publicReadLimiter, (req, res) => queryPublicTable(res, "rules", "rule_name", req));
 app.get("/api/definitions", publicReadLimiter, (req, res) => queryPublicTable(res, "definitions", "term", req));

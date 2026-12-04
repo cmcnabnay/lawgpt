@@ -1200,7 +1200,14 @@
 - **Takeaway:** Design defect is measured by one of two tests: consumer expectations (§ 402A) and risk-utility (Restatement (Third), which requires a reasonable alternative design). Defect is judged at the time of sale, not with hindsight.
 
 ### Risk-Utility Applied
-**Rule: Risk-utility factors (Wade factors).** (1) usefulness of the product; (2) likelihood and seriousness of injury; (3) availability of a safer substitute; (4) ability to eliminate the danger without impairing usefulness or making it too expensive; (5) the user's ability to avoid the danger; (6) users' awareness of the danger; (7) feasibility of spreading the loss through pricing or insurance. In Pennsylvania (at the time), the judge decided "initially and as a matter of law" whether the product was unreasonably dangerous.
+**Rule: Risk-utility factors (Wade factors).** 
+- (1) usefulness of the product; 
+- (2) likelihood and seriousness of injury; 
+- (3) availability of a safer substitute; 
+- (4) ability to eliminate the danger without impairing usefulness or making it too expensive; 
+- (5) the user's ability to avoid the danger; 
+- (6) users' awareness of the danger; 
+- (7) feasibility of spreading the loss through pricing or insurance. In Pennsylvania (at the time), the judge decided "initially and as a matter of law" whether the product was unreasonably dangerous.
 
 **Case: Riley v. Becton Dickinson Vascular Access, Inc.** (E.D. Pa. 1995)
 - **Facts:** Riley, a 23-year-old ICU nurse, contracted HIV from a stick by the exposed, blood-contaminated needle of an IV catheter. Retractable-sheath designs existed. The court calculated roughly 1–2 infections a year from this kind of stick, about 17 per billion catheters. The safer design cost much more, couldn't eliminate sticks, and created other problems (blood backflow, extensive training).

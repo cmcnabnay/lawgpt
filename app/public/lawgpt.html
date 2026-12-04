@@ -1527,6 +1527,13 @@ pre code {
 .qz-exp .rule{ margin-top:6px; font-style:italic; color:var(--text-muted); }
 .qz-foot{ display:flex; gap:10px; flex-wrap:wrap; margin-top:6px; }
 .qz-note{ font-size:11.5px; color:var(--text-muted); margin-top:20px; }
+/* "Name that case" mode: typed answers instead of choices. */
+.qz-case-form{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.qz-case-form input{ flex:1; min-width:220px; background:var(--ink); border:1px solid var(--hairline); border-radius:var(--radius); color:var(--parchment); font:15px 'Fraunces',serif; padding:10px 14px; }
+.qz-case-form input:focus{ outline:none; border-color:var(--brass); }
+.qz-link{ background:none; border:0; color:var(--text-muted); font:500 12.5px 'Inter',sans-serif; text-decoration:underline; cursor:pointer; padding:8px 4px; }
+.qz-link:hover{ color:var(--brass); }
+.qz-casename{ font:italic 600 16px 'Fraunces',serif; color:var(--parchment); margin:2px 0 6px; }
 
 .documents-view{
   flex:1;
@@ -3713,13 +3720,15 @@ pre code {
         <div class="documents-head">
           <div>
             <div class="documents-title">Quiz</div>
-            <div class="documents-subtitle">Multiple-choice questions written from your study guides. Each quiz samples sections from across the whole outline, favoring ones you haven't been quizzed on yet.</div>
+            <div class="documents-subtitle" id="qzIntro">Multiple-choice questions written from your study guides. Each quiz samples sections from across the whole outline, favoring ones you haven't been quizzed on yet.</div>
           </div>
         </div>
         <div class="qz-setup">
+          <span class="qz-lab" id="qzModeL">Mode</span>
+          <div class="qz-seg" id="qzMode" role="group" aria-labelledby="qzModeL"></div>
           <span class="qz-lab" id="qzSubjL">Class</span>
           <div class="qz-seg" id="qzSubject" role="group" aria-labelledby="qzSubjL"></div>
-          <label class="qz-lab" for="qzCount">Number of questions</label>
+          <label class="qz-lab" for="qzCount" id="qzCountL">Number of questions</label>
           <div class="qz-count"><input type="range" id="qzCount" min="1" max="30" value="10"><output id="qzCountOut" for="qzCount">10</output></div>
           <span class="qz-lab" id="qzDiffL">Difficulty</span>
           <div class="qz-seg" id="qzDiff" role="group" aria-labelledby="qzDiffL"></div>
@@ -16784,8 +16793,127 @@ let quizState = { subject: "civpro", n: 10, diff: "exam", units: {} };
 try { Object.assign(quizState, JSON.parse(localStorage.getItem("lawgpt_quiz_settings") || "{}")); } catch (e) {}
 if (!QUIZ_SUBJECTS[quizState.subject]) quizState.subject = "civpro";
 if (!quizState.units || typeof quizState.units !== "object") quizState.units = {};
+if (quizState.mode !== "cases") quizState.mode = "mc";
 let quizQuestions = [];
 let quizCtrl = null;
+
+// ---- "Name that case" mode ----
+// The page shows a model-written description of one brief from the cases
+// table (GET /api/quiz/cases) and the student types the case name. Naming
+// either party is enough, small typos are forgiven, and the full caption,
+// the reversed caption, or a nickname ("Wagon Mound") all count.
+const QUIZ_MODES = { mc: "Multiple choice", cases: "Name that case" };
+const QUIZ_CASE_BATCH = 6;
+const quizCaseLists = {};
+async function qzLoadCases(subject){
+  if (quizCaseLists[subject]) return quizCaseLists[subject];
+  const res = await fetch(RUNTIME_ORIGIN + "/api/quiz/cases?subject=" + encodeURIComponent(subject));
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error((data.error && data.error.message) || "Couldn't load the case briefs.");
+  quizCaseLists[subject] = data.cases;
+  return data.cases;
+}
+
+// Words too generic to identify a party on their own ("Co.", "United
+// States", "Insurance"). Typing only these still counts when it is a whole
+// party ("United States" for Upjohn Co. v. United States).
+const QZ_CASE_STOP = new Set(("the of and intl in re ex parte petition inc co corp corporation company llc ltd lp pc sa na ag gmbh pty usa us united states " +
+  "city county board state commissioners trustees regents university services service insurance mutual fire life automobile railroad railway " +
+  "manufacturing products international bank financial group systems superior court local registration electronic limited partnership " +
+  "development construction contracting enterprises sales industries operations management transportation engineering laboratories motor " +
+  "motors power bottling repair dock national american general assn association trust savings stores department authority litigation liability").split(" "));
+const QZ_CASE_PREFIX = /^(in re|petition of|ex parte)\s+/i;
+const QZ_CASE_VS = /\s+(?:v|vs|versus)\.?\s+/i;
+const qzNorm = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[’']/g, "").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
+const qzSig = s => qzNorm(s).split(" ").filter(t => t.length >= 3 && !QZ_CASE_STOP.has(t));
+function qzParties(caption){
+  return caption.replace(QZ_CASE_PREFIX, "").split(QZ_CASE_VS).map(raw => ({ raw, full: qzNorm(raw).replace(/ /g, ""), sig: qzSig(raw) }));
+}
+function qzLev(a, b){
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++){
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[b.length];
+}
+// Typo allowance grows with word length: none under 5 letters, 1 under 8, else 2.
+function qzNear(a, b){
+  const m = Math.max(a.length, b.length), tol = m >= 8 ? 2 : m >= 5 ? 1 : 0;
+  return Math.abs(a.length - b.length) <= tol && qzLev(a, b) <= tol;
+}
+function qzCaseMatches(input, c){
+  const parties = [c.name, ...(c.aka || [])].flatMap(qzParties);
+  for (const part of String(input).replace(QZ_CASE_PREFIX, "").split(QZ_CASE_VS)){
+    const full = qzNorm(part).replace(/ /g, "");
+    if (!full) continue;
+    // The whole party, spaced or not ("Wal-Mart Stores", "walmart").
+    if (parties.some(p => qzNear(full, p.full) || (p.sig.length && qzNear(full, p.sig.join(""))))) return true;
+    // Every distinctive word typed belongs to one party ("Twombly", "Bell Atlantic", "Duff-Gordon").
+    const words = qzSig(part);
+    if (words.length && parties.some(p => words.every(w => p.sig.some(t => qzNear(w, t))))) return true;
+  }
+  return false;
+}
+// Blanks party names the model lets slip into a description. Only
+// capitalized uses are blanked, so "tires" stays when "Goodyear Dunlop
+// Tires" is the party.
+function qzRedact(text, c){
+  const words = new Set();
+  for (const p of [c.name, ...(c.aka || [])].flatMap(qzParties))
+    for (const w of p.raw.split(/[^A-Za-z0-9]+/)) if (w.length >= 3 && !QZ_CASE_STOP.has(w.toLowerCase())) words.add(w.toLowerCase());
+  return String(text).replace(/[A-Za-z0-9]+(?:['’]s)?/g, m => {
+    const base = m.replace(/['’]s$/, "");
+    return /^[A-Z]/.test(base) && words.has(base.toLowerCase()) ? "▬▬" : m;
+  });
+}
+
+function qzCasePrompt(list){
+  const subj = QUIZ_SUBJECTS[quizState.subject];
+  const level = {
+    intro: "Easy: lead with the case's most memorable, distinctive facts -- the details a student remembers it by.",
+    exam: "Medium: give the key facts and what the court held, with one or two memorable details.",
+    hard: "Hard: lead with the legal question and the holding; keep the facts generic and leave out the signature details."
+  }[quizState.diff];
+  const field = (label, v) => v ? `${label}: ${String(v).slice(0, 700)}\n` : "";
+  return `You are a 1L ${subj.name} professor running a "name that case" drill for a first-year US law student. For each CASE below, write a description the student must use to name the case: what happened and what the court decided.
+${level}
+Strict rules:
+- NEVER write any party's name, any word from the case name, the citation, the court, or the year. Refer to people and companies by role (a farmer, the buyer, a ladder manufacturer, the plaintiff's employer).
+- 3-5 sentences, plain prose.
+- Ground each description in that case's BRIEF below; use what you know about the case only to fill gaps, and do not invent facts.
+
+${list.map((c, i) => `=== CASE ${i + 1}: ${c.name} ===\n${field("Facts", c.facts)}${field("Procedural posture", c.posture)}${field("Issue", c.issue)}${field("Holding", c.holding)}${field("Rule", c.rule)}`).join("\n")}
+Return ONLY JSON, no prose and no code fences: {"items":[{"case":1,"desc":"..."}]}`;
+}
+function qzCaseParse(text, list){
+  const m = String(text).match(/\{[\s\S]*\}/);
+  let v = null;
+  try { v = m ? JSON.parse(m[0]) : null; } catch (e) {}
+  const arr = Array.isArray(v) ? v : v && v.items;
+  if (!Array.isArray(arr)) throw new Error("The model didn't return case descriptions in the expected format. Try again or pick a different model.");
+  const out = [];
+  arr.forEach((it, i) => {
+    const c = list[(it && it.case >= 1 && it.case <= list.length) ? it.case - 1 : i];
+    if (!c || !it || !it.desc || out.some(o => o.c.id === c.id)) return;
+    out.push({ kind: "case", c, stem: qzRedact(it.desc, c), pick: null, ok: false, draft: "" });
+  });
+  return out;
+}
+const qzBriefLine = s => String(s || "").replace(/^\s*-\s*/gm, "").replace(/\s*\n\s*/g, " ").trim();
+function qzCaseCard(q, i){
+  const done = q.pick !== null;
+  const verdict = q.ok ? "Correct" : q.pick ? "Not quite" : "Revealed";
+  return `<article class="qz-q"><h3>Case ${i + 1}</h3><p class="qz-stem">${qzEsc(q.stem)}</p>
+    ${done
+      ? `<div class="qz-exp"><div class="v ${q.ok ? "ok" : "bad"}">${verdict}${q.pick ? ` · you wrote “${qzEsc(q.pick)}”` : ""}</div>
+          <div class="qz-casename">${qzEsc(q.c.name)}</div>${q.c.holding ? qzEsc(qzBriefLine(q.c.holding)) : ""}${q.c.rule ? `<div class="rule">Rule: ${qzEsc(qzBriefLine(q.c.rule))}</div>` : ""}
+          ${!q.ok && q.pick ? `<div><button type="button" class="qz-link" data-over="${i}">I had it right, count it</button></div>` : ""}</div>`
+      : `<form class="qz-case-form" data-q="${i}"><input type="text" name="a" value="${qzEsc(q.draft)}" autocomplete="off" spellcheck="false" placeholder="Case name, or just one party" aria-label="Case ${i + 1} name"><button type="submit" class="qz-btn">Check</button><button type="button" class="qz-link" data-reveal="${i}">Reveal</button></form>`}
+  </article>`;
+}
+const qzIsRight = q => q.kind === "case" ? q.ok : q.pick === q.answer;
 
 const qz = id => document.getElementById(id);
 const qzEsc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -16793,7 +16921,7 @@ const qzUnitName = u => u.replace(/^UNIT [IVXL]+ — /, "").replace(/ \((Class|W
 function qzShuffle(a){ for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function qzSaveSettings(){ try { localStorage.setItem("lawgpt_quiz_settings", JSON.stringify(quizState)); } catch (e) {} }
 function qzSelectedUnits(){ return quizState.units[quizState.subject] || []; }
-function qzSeenKey(){ return "lawgpt_quiz_seen_" + quizState.subject; }
+function qzSeenKey(){ return (quizState.mode === "cases" ? "lawgpt_quiz_seen_cases_" : "lawgpt_quiz_seen_") + quizState.subject; }
 function qzSeenGet(){ try { return new Set(JSON.parse(localStorage.getItem(qzSeenKey()) || "[]")); } catch (e) { return new Set(); } }
 function qzSeenPut(set){ try { localStorage.setItem(qzSeenKey(), JSON.stringify([...set])); } catch (e) {} }
 
@@ -16810,7 +16938,7 @@ async function qzLoadCorpus(subject){
 // used up), dealt round-robin across units in random order so every quiz
 // samples the breadth of the guide instead of clustering in one unit.
 function qzPickSections(all, n){
-  const chosen = qzSelectedUnits();
+  const chosen = quizState.mode === "cases" ? [] : qzSelectedUnits();
   const pool = chosen.length ? all.filter(x => chosen.includes(x.unit)) : all;
   const seen = qzSeenGet();
   const roundRobin = (list, k) => {
@@ -16846,6 +16974,12 @@ function qzPickSections(all, n){
 }
 
 function qzCoverageText(){
+  if (quizState.mode === "cases"){
+    const list = quizCaseLists[quizState.subject];
+    if (!list) return "";
+    const seen = qzSeenGet();
+    return `${list.filter(c => seen.has(c.id)).length} of ${list.length} ${QUIZ_SUBJECTS[quizState.subject].name} cases quizzed so far`;
+  }
   const corpus = quizCorpora[quizState.subject];
   if (!corpus) return "";
   const seen = qzSeenGet();
@@ -16853,6 +16987,15 @@ function qzCoverageText(){
 }
 
 function qzRenderSetup(){
+  const caseMode = quizState.mode === "cases";
+  qz("qzMode").innerHTML = Object.entries(QUIZ_MODES).map(([k, v]) =>
+    `<button type="button" data-k="${k}" aria-pressed="${k === quizState.mode}">${v}</button>`).join("");
+  qz("qzIntro").textContent = caseMode
+    ? "Each card describes a case from your briefs; type its name. One party is enough, and small typos are fine. Cases you haven't been quizzed on come first."
+    : "Multiple-choice questions written from your study guides. Each quiz samples sections from across the whole outline, favoring ones you haven't been quizzed on yet.";
+  qz("qzCountL").textContent = caseMode ? "Number of cases" : "Number of questions";
+  // Case briefs carry no unit to filter by, so the topic chips are hidden in case mode.
+  qz("qzUnitsL").style.display = qz("qzUnits").style.display = caseMode ? "none" : "";
   qz("qzSubject").innerHTML = Object.entries(QUIZ_SUBJECTS).map(([k, v]) =>
     `<button type="button" data-k="${k}" aria-pressed="${k === quizState.subject}">${v.name}</button>`).join("");
   qz("qzDiff").innerHTML = Object.entries(QUIZ_DIFFS).map(([k, v]) =>
@@ -16872,7 +17015,7 @@ function qzRenderSetup(){
 function qzLoadAndRender(){
   qzRenderSetup();
   const subject = quizState.subject;
-  qzLoadCorpus(subject).then(() => { if (quizState.subject === subject) qzRenderSetup(); })
+  (quizState.mode === "cases" ? qzLoadCases(subject) : qzLoadCorpus(subject)).then(() => { if (quizState.subject === subject) qzRenderSetup(); })
     .catch(e => { qz("qzErr").hidden = false; qz("qzErr").textContent = e.message; });
 }
 
@@ -16883,6 +17026,10 @@ function showQuizView(){
 qz("qzSubject").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b || quizCtrl) return;
   quizState.subject = b.dataset.k; qzSaveSettings(); qz("qzErr").hidden = true; qzLoadAndRender();
+});
+qz("qzMode").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b || quizCtrl) return;
+  quizState.mode = b.dataset.k; qzSaveSettings(); qz("qzErr").hidden = true; qzLoadAndRender();
 });
 qz("qzDiff").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
@@ -16946,7 +17093,12 @@ function qzRenderQuiz(){
     qz("qzScore").hidden = true; qz("qzFoot").hidden = true; qz("qzBar").style.width = "0";
     return;
   }
+  // Keep focus (and the cursor) in a case answer box across re-renders --
+  // new batches arrive while the student is typing.
+  const active = document.activeElement && document.activeElement.closest && document.activeElement.closest(".qz-case-form");
+  const activeIdx = active ? active.dataset.q : null;
   qz("qzList").innerHTML = quizQuestions.map((q, i) => {
+    if (q.kind === "case") return qzCaseCard(q, i);
     const done = q.pick !== null;
     const right = q.pick === q.answer;
     return `<article class="qz-q"><h3>Question ${i + 1}${q.topic ? " · " + qzEsc(q.topic) : ""}</h3>${q.src ? `<p class="qz-src">From your study guide: ${qzEsc(q.src)}</p>` : ""}<p class="qz-stem">${qzEsc(q.stem)}</p>
@@ -16958,11 +17110,15 @@ function qzRenderQuiz(){
       ${done ? `<div class="qz-exp"><div class="v ${right ? "ok" : "bad"}">${right ? "Correct" : "Not quite. The answer is " + "ABCDEF"[q.answer] + "."}</div>${qzEsc(q.explanation)}${q.rule ? `<div class="rule">Rule: ${qzEsc(q.rule)}</div>` : ""}</div>` : ""}
     </article>`;
   }).join("");
+  if (activeIdx !== null){
+    const input = qz("qzList").querySelector(`.qz-case-form[data-q="${activeIdx}"] input`);
+    if (input){ input.focus({ preventScroll: true }); input.setSelectionRange(input.value.length, input.value.length); }
+  }
   qzUpdateScore();
 }
 function qzUpdateScore(){
   const done = quizQuestions.filter(q => q.pick !== null);
-  const right = done.filter(q => q.pick === q.answer).length;
+  const right = done.filter(qzIsRight).length;
   qz("qzScore").hidden = false;
   qz("qzScoreNum").textContent = `${right} / ${done.length}`;
   qz("qzProgress").textContent = `${done.length} of ${quizQuestions.length} answered`;
@@ -16970,12 +17126,34 @@ function qzUpdateScore(){
   qz("qzFoot").hidden = !(done.length === quizQuestions.length && !quizCtrl);
   qz("qzRetry").hidden = right === done.length;
 }
-qz("qzList").addEventListener("click", e => {
-  const b = e.target.closest(".qz-opt"); if (!b || b.disabled) return;
-  quizQuestions[+b.dataset.q].pick = +b.dataset.c;
+function qzRerenderInPlace(){
   const scroller = qz("quizView"), y = scroller.scrollTop;
   qzRenderQuiz();
   scroller.scrollTop = y;
+}
+qz("qzList").addEventListener("click", e => {
+  const reveal = e.target.closest("[data-reveal]"), over = e.target.closest("[data-over]");
+  if (reveal){ const q = quizQuestions[+reveal.dataset.reveal]; q.pick = ""; q.ok = false; qzRerenderInPlace(); return; }
+  if (over){ quizQuestions[+over.dataset.over].ok = true; qzRerenderInPlace(); return; }
+  const b = e.target.closest(".qz-opt"); if (!b || b.disabled) return;
+  quizQuestions[+b.dataset.q].pick = +b.dataset.c;
+  qzRerenderInPlace();
+});
+qz("qzList").addEventListener("input", e => {
+  const f = e.target.closest(".qz-case-form"); if (f) quizQuestions[+f.dataset.q].draft = e.target.value;
+});
+qz("qzList").addEventListener("submit", e => {
+  const f = e.target.closest(".qz-case-form"); if (!f) return;
+  e.preventDefault();
+  const i = +f.dataset.q, q = quizQuestions[i], typed = f.elements.a.value.trim();
+  if (!typed) return;
+  q.pick = typed;
+  q.ok = qzCaseMatches(typed, q.c);
+  qzRerenderInPlace();
+  // Straight on to the next unanswered case, without scrolling past this one's answer.
+  const next = quizQuestions.findIndex((x, j) => j > i && x.kind === "case" && x.pick === null);
+  const input = next >= 0 && qz("qzList").querySelector(`.qz-case-form[data-q="${next}"] input`);
+  if (input) input.focus({ preventScroll: true });
 });
 
 async function qzAsk(prompt, signal){
@@ -16995,7 +17173,7 @@ async function qzAsk(prompt, signal){
 async function qzGenerate(reuse){
   qz("qzErr").hidden = true;
   if (reuse){
-    quizQuestions = reuse.map(q => qzMix({ ...q, pick: null }));
+    quizQuestions = reuse.map(q => q.kind === "case" ? { ...q, pick: null, ok: false, draft: "" } : qzMix({ ...q, pick: null }));
     qzRenderQuiz();
     return;
   }
@@ -17005,6 +17183,7 @@ async function qzGenerate(reuse){
   quizCtrl = new AbortController();
   qz("qzGenerate").disabled = true; qz("qzStop").hidden = false;
   try {
+    if (quizState.mode === "cases"){ await qzGenerateCases(subject, total); return; }
     qz("qzStatus").textContent = "Loading study guide…";
     const secs = qzPickSections(await qzLoadCorpus(subject), total);
     qz("qzCoverage").textContent = qzCoverageText();
@@ -17039,9 +17218,34 @@ async function qzGenerate(reuse){
     if (quizQuestions.length) qzUpdateScore();
   }
 }
+// Called from qzGenerate's try block, so errors and the finally cleanup are shared.
+async function qzGenerateCases(subject, total){
+  qz("qzStatus").textContent = "Loading case briefs…";
+  const all = await qzLoadCases(subject);
+  if (!all.length) throw new Error("No case briefs found for this class.");
+  const picks = qzPickSections(all, Math.min(total, all.length));
+  qz("qzCoverage").textContent = qzCoverageText();
+  let pos = 0;
+  while (pos < picks.length && !quizCtrl.signal.aborted){
+    const part = picks.slice(pos, pos + QUIZ_CASE_BATCH);
+    pos += part.length;
+    qz("qzStatus").textContent = `Describing cases ${quizQuestions.length + 1}–${quizQuestions.length + part.length} of ${picks.length}…`;
+    let got;
+    try {
+      got = qzCaseParse(await qzAsk(qzCasePrompt(part), quizCtrl.signal), part);
+    } catch (e){
+      if (quizCtrl.signal.aborted) break;
+      throw e;
+    }
+    if (!got.length) throw new Error("The model returned no usable case descriptions. Try again.");
+    quizQuestions.push(...got);
+    qzRenderQuiz();
+  }
+  qz("qzStatus").textContent = quizCtrl.signal.aborted ? `Stopped at ${quizQuestions.length} cases.` : `${quizQuestions.length} cases ready.`;
+}
 qz("qzGenerate").addEventListener("click", () => qzGenerate());
 qz("qzAgain").addEventListener("click", () => { qz("quizView").scrollTop = 0; qzGenerate(); });
-qz("qzRetry").addEventListener("click", () => { qzGenerate(quizQuestions.filter(q => q.pick !== q.answer)); qz("quizView").scrollTop = 0; });
+qz("qzRetry").addEventListener("click", () => { qzGenerate(quizQuestions.filter(q => !qzIsRight(q))); qz("quizView").scrollTop = 0; });
 qz("qzStop").addEventListener("click", () => quizCtrl && quizCtrl.abort());
 </script>
 </body>
