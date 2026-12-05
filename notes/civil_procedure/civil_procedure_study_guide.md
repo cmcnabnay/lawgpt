@@ -29,7 +29,7 @@
 ## Class 2 (8/26) — Preliminary Relief; Notice
 
 ### Reading: *Winter v. NRDC* (CB 29–44)
-**Rule: Preliminary injunction (four-factor test).** The plaintiff must show **(1)** likely success on the merits, **(2)** **likely** irreparable harm without relief, **(3)** the balance of equities tips in their favor, and **(4)** an injunction is in the public interest.
+**Rule: Preliminary injunction (four-factor test).** The plaintiff must show **(1)** likely success on the merits, **(2)** **likely** irreparable harm without relief, **(3)** the balance of equities tips in the favor of the party seeking the injunction, and **(4)** an injunction is in the public interest.
 
 **Case: Winter v. NRDC** (U.S. 2008)
 - **Facts:** The Navy's sonar training exercises allegedly harmed marine mammals (NEPA claim). The Ninth Circuit upheld a preliminary injunction using a "**possibility**" of irreparable harm standard.
@@ -1441,6 +1441,20 @@ Under **20(b)** the court may order **separate trials** to prevent prejudice.
   - **Individualized damages don't defeat** a liability-only class.
   - **Superiority:** individual suits are unlikely when "the cost of litigation would dwarf any potential recovery," and anyone who wants control can opt out. If Whirlpool wins, it gets a judgment binding everyone who stays in.
 - **Takeaway:** A class can be certified when a common question (like a common design defect) predominates over individual damages issues, and individual suits would cost more than they could recover.
+
+### Reading: *Wal-Mart Stores, Inc. v. Dukes* (CB 830–50)
+**Rule: Commonality (23(a)(2)).** Members must have "suffered the **same injury**," not merely a violation of the same law. Their claims must depend on a **common contention** whose "truth or falsity will resolve an issue that is central to the validity of each one of the claims **in one stroke**."
+
+**Case: Wal-Mart Stores, Inc. v. Dukes** (U.S. 2011)
+- **Facts:**
+  - The plaintiffs sought certification of a **(b)(2)** class of about **1.5 million** female Wal-Mart employees (3,400 stores) alleging Title VII sex discrimination in pay and promotions. They sought an injunction, declaratory relief, and **backpay**.
+  - There was no express discriminatory policy. Pay and promotions were left to local managers' **subjective discretion**, and the plaintiffs claimed a uniform "**corporate culture**" let bias infect every manager's decisions.
+  - Evidence: a sociologist (Bielby) said Wal-Mart was "vulnerable" to bias, regional pay and promotion statistics, and about **120 anecdotal affidavits**.
+- **Issue:** Does the class satisfy commonality under 23(a)(2), and can backpay claims be certified under 23(b)(2)?
+- **Holding:** No on both. **Reversed.**
+  - **Commonality (5–4):** Without "some **glue**" holding millions of employment decisions together, there's no common answer to "**why was I disfavored**." Bielby couldn't say whether **0.5% or 95%** of decisions involved stereotyping. Regional statistics don't show store-by-store bias, and 120 anecdotes is about **1 per 12,500** members.
+  - **(b)(2) (unanimous):** Backpay is individualized, and Wal-Mart is entitled to individual determinations of eligibility, so it can't be certified under (b)(2).
+- **Takeaway:** Commonality requires a common contention answerable "in one stroke," which delegated discretion across a huge company doesn't provide. Individualized money claims belong in (b)(3), not (b)(2).
 
 ---
 

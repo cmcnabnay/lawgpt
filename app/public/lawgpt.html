@@ -16902,13 +16902,16 @@ function qzCaseParse(text, list){
   return out;
 }
 const qzBriefLine = s => String(s || "").replace(/^\s*-\s*/gm, "").replace(/\s*\n\s*/g, " ").trim();
+// A correct answer gets just the case's takeaway: the first point of the
+// brief's "importance" field (falling back to the holding if it's empty).
+const qzTakeaway = c => qzBriefLine(String(c.importance || "").split(/\n\s*-\s*/)[0]) || qzBriefLine(c.holding);
 function qzCaseCard(q, i){
   const done = q.pick !== null;
   const verdict = q.ok ? "Correct" : q.pick ? "Not quite" : "Revealed";
   return `<article class="qz-q"><h3>Case ${i + 1}</h3><p class="qz-stem">${qzEsc(q.stem)}</p>
     ${done
       ? `<div class="qz-exp"><div class="v ${q.ok ? "ok" : "bad"}">${verdict}${q.pick ? ` · you wrote “${qzEsc(q.pick)}”` : ""}</div>
-          <div class="qz-casename">${qzEsc(q.c.name)}</div>${q.ok ? "" : `${q.c.holding ? qzEsc(qzBriefLine(q.c.holding)) : ""}${q.c.rule ? `<div class="rule">Rule: ${qzEsc(qzBriefLine(q.c.rule))}</div>` : ""}`}
+          <div class="qz-casename">${qzEsc(q.c.name)}</div>${q.ok ? `<div class="rule">Takeaway: ${qzEsc(qzTakeaway(q.c))}</div>` : `${q.c.holding ? qzEsc(qzBriefLine(q.c.holding)) : ""}${q.c.rule ? `<div class="rule">Rule: ${qzEsc(qzBriefLine(q.c.rule))}</div>` : ""}`}
           ${!q.ok && q.pick ? `<div><button type="button" class="qz-link" data-over="${i}">I had it right, count it</button></div>` : ""}</div>`
       : `<form class="qz-case-form" data-q="${i}"><input type="text" name="a" value="${qzEsc(q.draft)}" autocomplete="off" spellcheck="false" placeholder="Case name, or just one party" aria-label="Case ${i + 1} name"><button type="submit" class="qz-btn">Check</button><button type="button" class="qz-link" data-reveal="${i}">Reveal</button></form>`}
   </article>`;
