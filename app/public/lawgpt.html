@@ -1494,6 +1494,15 @@ pre code {
 .qz-seg button[aria-pressed="true"]{ background:var(--brass); border-color:var(--brass); color:var(--ink); }
 .qz-chips{ display:flex; flex-wrap:wrap; gap:6px; max-height:150px; overflow:auto; }
 .qz-chip{ font-weight:500; font-size:12px; padding:6px 12px; }
+.qz-dd{ position:relative; max-width:420px; }
+.qz-dd > summary{ list-style:none; cursor:pointer; border:1px solid var(--hairline); border-radius:8px; padding:9px 34px 9px 14px; font:500 13px 'Inter',sans-serif; color:var(--text-light); position:relative; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.qz-dd > summary::-webkit-details-marker{ display:none; }
+.qz-dd > summary::after{ content:"\25BE"; position:absolute; right:12px; top:50%; transform:translateY(-50%); color:var(--text-muted); }
+.qz-dd > summary:hover, .qz-dd[open] > summary{ border-color:var(--brass-dim); color:var(--brass); }
+.qz-dd-menu{ position:absolute; z-index:20; left:0; right:0; top:calc(100% + 4px); background:var(--ink-2); border:1px solid var(--hairline); border-radius:8px; padding:6px; max-height:280px; overflow:auto; box-shadow:0 8px 24px rgba(0,0,0,.35); }
+.qz-dd-opt{ display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:6px; font:500 12.5px 'Inter',sans-serif; color:var(--text-light); cursor:pointer; }
+.qz-dd-opt:hover{ background:rgba(198,161,91,.10); color:var(--brass); }
+.qz-dd-opt input{ accent-color:var(--brass); margin:0; }
 .qz-chip[aria-pressed="true"]{ background:rgba(198,161,91,.16); border-color:var(--brass); color:var(--brass); }
 .qz-count{ display:flex; align-items:center; gap:14px; }
 .qz-count input[type=range]{ flex:1; accent-color:var(--brass); }
@@ -3733,16 +3742,18 @@ pre code {
           <span class="qz-lab" id="qzDiffL">Difficulty</span>
           <div class="qz-seg" id="qzDiff" role="group" aria-labelledby="qzDiffL"></div>
           <span class="qz-lab" id="qzUnitsL">Topics</span>
-          <div class="qz-chips" id="qzUnits" role="group" aria-labelledby="qzUnitsL"></div>
+          <details class="qz-dd" id="qzUnitsDd">
+            <summary id="qzUnitsSum">All topics</summary>
+            <div class="qz-dd-menu" id="qzUnits" role="group" aria-labelledby="qzUnitsL"></div>
+          </details>
           <div class="qz-row">
             <button type="button" class="qz-btn" id="qzGenerate">Generate quiz</button>
             <button type="button" class="qz-btn ghost" id="qzStop" hidden>Stop</button>
             <span class="qz-status" id="qzStatus" aria-live="polite"></span>
           </div>
-          <div class="qz-status" id="qzCoverage" style="margin-top:12px;"></div>
           <div class="qz-meter" aria-hidden="true"><i id="qzBar"></i></div>
         </div>
-        <div class="qz-score" id="qzScore" hidden><span><b id="qzScoreNum">0 / 0</b>correct</span><span id="qzProgress"></span></div>
+        <div class="qz-score" id="qzScore" hidden><span><b id="qzScoreNum">0 / 0</b>correct</span></div>
         <div class="qz-err" id="qzErr" hidden></div>
         <div id="qzList"><p class="qz-empty">Your quiz will appear here.</p></div>
         <div class="qz-foot" id="qzFoot" hidden>
@@ -16976,19 +16987,6 @@ function qzPickSections(all, n){
   return qzShuffle(out);
 }
 
-function qzCoverageText(){
-  if (quizState.mode === "cases"){
-    const list = quizCaseLists[quizState.subject];
-    if (!list) return "";
-    const seen = qzSeenGet();
-    return `${list.filter(c => seen.has(c.id)).length} of ${list.length} ${QUIZ_SUBJECTS[quizState.subject].name} cases quizzed so far`;
-  }
-  const corpus = quizCorpora[quizState.subject];
-  if (!corpus) return "";
-  const seen = qzSeenGet();
-  return `${corpus.filter(x => seen.has(x.id)).length} of ${corpus.length} ${QUIZ_SUBJECTS[quizState.subject].name} study-guide sections quizzed so far`;
-}
-
 function qzRenderSetup(){
   const caseMode = quizState.mode === "cases";
   qz("qzMode").innerHTML = Object.entries(QUIZ_MODES).map(([k, v]) =>
@@ -16997,8 +16995,8 @@ function qzRenderSetup(){
     ? "Each card describes a case from your briefs; type its name. One party is enough, and small typos are fine. Cases you haven't been quizzed on come first."
     : "Multiple-choice questions written from your study guides. Each quiz samples sections from across the whole outline, favoring ones you haven't been quizzed on yet.";
   qz("qzCountL").textContent = caseMode ? "Number of cases" : "Number of questions";
-  // Case briefs carry no unit to filter by, so the topic chips are hidden in case mode.
-  qz("qzUnitsL").style.display = qz("qzUnits").style.display = caseMode ? "none" : "";
+  // Case briefs carry no unit to filter by, so the topic dropdown is hidden in case mode.
+  qz("qzUnitsL").style.display = qz("qzUnitsDd").style.display = caseMode ? "none" : "";
   qz("qzSubject").innerHTML = Object.entries(QUIZ_SUBJECTS).map(([k, v]) =>
     `<button type="button" data-k="${k}" aria-pressed="${k === quizState.subject}">${v.name}</button>`).join("");
   qz("qzDiff").innerHTML = Object.entries(QUIZ_DIFFS).map(([k, v]) =>
@@ -17006,13 +17004,14 @@ function qzRenderSetup(){
   const corpus = quizCorpora[quizState.subject];
   const chosen = qzSelectedUnits();
   qz("qzUnits").innerHTML = corpus
-    ? `<button type="button" class="qz-chip" data-all="1" aria-pressed="${!chosen.length}">All</button>` +
+    ? `<label class="qz-dd-opt"><input type="checkbox" data-all="1"${chosen.length ? "" : " checked"}> All topics</label>` +
       [...new Set(corpus.map(x => x.unit))].map(u =>
-        `<button type="button" class="qz-chip" data-u="${qzEsc(u)}" aria-pressed="${chosen.includes(u)}" title="${qzEsc(u)}">${qzEsc(qzUnitName(u))}</button>`).join("")
+        `<label class="qz-dd-opt" title="${qzEsc(u)}"><input type="checkbox" data-u="${qzEsc(u)}"${chosen.includes(u) ? " checked" : ""}> ${qzEsc(qzUnitName(u))}</label>`).join("")
     : `<span class="qz-status">Loading study guide…</span>`;
+  qz("qzUnitsSum").textContent = !chosen.length ? "All topics"
+    : chosen.length === 1 ? qzUnitName(chosen[0]) : `${chosen.length} topics selected`;
   qz("qzCount").value = quizState.n;
   qz("qzCountOut").textContent = quizState.n;
-  qz("qzCoverage").textContent = qzCoverageText();
 }
 
 function qzLoadAndRender(){
@@ -17038,8 +17037,8 @@ qz("qzDiff").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   quizState.diff = b.dataset.k; qzSaveSettings(); qzRenderSetup();
 });
-qz("qzUnits").addEventListener("click", e => {
-  const b = e.target.closest("button[data-u], button[data-all]"); if (!b) return;
+qz("qzUnits").addEventListener("change", e => {
+  const b = e.target.closest("input[data-u], input[data-all]"); if (!b) return;
   if (b.dataset.all){
     // "All" = the whole study guide; it clears any individual topic picks.
     quizState.units[quizState.subject] = [];
@@ -17049,6 +17048,11 @@ qz("qzUnits").addEventListener("click", e => {
   }
   qzSaveSettings();
   qzRenderSetup();
+});
+// Close the topics dropdown on any click outside it.
+document.addEventListener("click", e => {
+  const dd = qz("qzUnitsDd");
+  if (dd.open && !dd.contains(e.target)) dd.open = false;
 });
 qz("qzCount").addEventListener("input", e => { quizState.n = +e.target.value; qz("qzCountOut").textContent = quizState.n; qzSaveSettings(); });
 
@@ -17125,7 +17129,6 @@ function qzUpdateScore(){
   const right = done.filter(qzIsRight).length;
   qz("qzScore").hidden = false;
   qz("qzScoreNum").textContent = `${right} / ${done.length}`;
-  qz("qzProgress").textContent = `${done.length} of ${quizQuestions.length} answered`;
   qz("qzBar").style.width = quizQuestions.length ? (done.length / quizQuestions.length * 100) + "%" : "0";
   qz("qzFoot").hidden = !(done.length === quizQuestions.length && !quizCtrl);
   qz("qzRetry").hidden = right === done.length;
@@ -17190,7 +17193,6 @@ async function qzGenerate(reuse){
     if (quizState.mode === "cases"){ await qzGenerateCases(subject, total); return; }
     qz("qzStatus").textContent = "Loading study guide…";
     const secs = qzPickSections(await qzLoadCorpus(subject), total);
-    qz("qzCoverage").textContent = qzCoverageText();
     while (quizQuestions.length < total && !quizCtrl.signal.aborted){
       const k = Math.min(QUIZ_BATCH, total - quizQuestions.length);
       const part = secs.slice(quizQuestions.length, quizQuestions.length + k);
@@ -17228,7 +17230,6 @@ async function qzGenerateCases(subject, total){
   const all = await qzLoadCases(subject);
   if (!all.length) throw new Error("No case briefs found for this class.");
   const picks = qzPickSections(all, Math.min(total, all.length));
-  qz("qzCoverage").textContent = qzCoverageText();
   let pos = 0;
   while (pos < picks.length && !quizCtrl.signal.aborted){
     const part = picks.slice(pos, pos + QUIZ_CASE_BATCH);

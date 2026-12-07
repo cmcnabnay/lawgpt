@@ -93,7 +93,7 @@
 ### Reading: Rule 4 (CB 154–55)
 **Rule 4(a): Summons contents.** Names the court and parties, is directed to the defendant, gives the plaintiff's attorney's name and address, states the time to appear, warns of **default judgment**, and bears the clerk's **signature** and the court's **seal**.
 
-**Rule 4(c): Service.** The plaintiff is responsible for serving the summons **with the complaint**. Any person **at least 18 and not a party** may serve (a 27-year-old second cousin is fine).
+**Rule 4(c): Service.** The plaintiff is responsible for serving the summons **with the complaint**. Any person **at least 18 and not a party** may serve.
 
 **Rule 4(e): Serving an individual** in the U.S.:
 - (1) follow **state law** of the forum state or the state where service is made, **or**
