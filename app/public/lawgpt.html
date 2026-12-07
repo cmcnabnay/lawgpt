@@ -17067,6 +17067,7 @@ Below are ${secs.length} SOURCE sections from the study guide. Write exactly ${s
 Apply ${subj.law} where the source doesn't settle a point.
 Vary the question form; suggested forms in order: ${secs.map((_, i) => forms[(i + offset) % forms.length]).join("; ")}.
 Each question has exactly 4 choices, exactly one best. Put the correct choice FIRST (index 0); the page shuffles them.
+Choice length and detail must NOT give away the answer. All 4 choices in a question should be about the same length (within a few words of each other), with the same grammatical form and the same level of specificity. Write each distractor as a full, plausible, confident answer that has its own reasoning ("because..." clauses, named elements or tests) whenever the correct choice has them. Do not add hedges, qualifiers, or extra precision only to the correct choice. In about half the questions, make a distractor the longest choice, not the correct one. Before returning, check every question: if the correct choice is clearly the longest or most detailed, rewrite the choices.
 "explanation": 2-4 sentences on why the answer is right and why the strongest distractor is wrong. "rule": one short black-letter rule statement, no case names.
 Do not repeat these existing questions: ${avoid.length ? avoid.map(x => "\"" + x.slice(0, 80) + "\"").join(" | ") : "(none)"}.
 

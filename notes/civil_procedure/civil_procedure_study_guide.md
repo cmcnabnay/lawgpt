@@ -1213,7 +1213,6 @@ It bars a losing plaintiff's **second shot** and a losing defendant's **new defe
   - **Why offensive use is different:** Defensive use encourages joining all defendants up front. Offensive use encourages potential plaintiffs to "**wait and see**" ("everything to gain, nothing to lose"), which can **increase** litigation.
   - **Applied:** Shore **couldn't easily have joined** the SEC suit; the stakes were serious and follow-on suits **foreseeable**, so Parklane had every incentive to fight; there were **no inconsistent judgments**; the only new procedural feature was a **jury**, which isn't likely to cause a different result.
   - **Seventh Amendment:** Precluding relitigation of facts found in a prior **equitable nonjury** proceeding **doesn't violate** the jury right. Common-law preclusion doctrine has evolved since 1791. Connects to Unit V.
-  - **Rehnquist (dissent):** It denies a jury and coerces defendants.
 - **Takeaway:** Offensive nonmutual issue preclusion is permitted at the trial court's discretion, subject to fairness factors (for example, whether the plaintiff could easily have joined the first suit), and doesn't violate the Seventh Amendment.
 
 **Nonmutual issue preclusion framework:**
@@ -1341,6 +1340,22 @@ Under **20(b)** the court may order **separate trials** to prevent prejudice.
   - **Legacy:** The **constitutional foundation of adequate representation** in class actions (Rule 23(a)(4)), cited by Taylor as exception #3's minimum requirements. Leads into **Rule 23** (Unit VIII).
 - **Takeaway:** Due process forbids binding absent parties to a judgment in a class-style suit unless their interests were adequately represented.
 
+## Unit VII Summary: Preclusion Cases Classified
+
+| Case | Claim or issue preclusion | Mutuality | Offensive or defensive | Invoked by | Against | Why |
+|---|---|---|---|---|---|---|
+| **Cromwell v. County of Sac** (U.S. 1876) | **Issue** | Mutual | **Defensive** | The **county** (defendant) | **Cromwell** (plaintiff) | Same county, and Cromwell was in privity with Smith as the real party in interest. Suit 2 involved *different* bonds, so it was a different claim. Only the issue actually decided (the bonds are void except for a bona fide holder for value) was precluded. |
+| **Rose v. Board of Election Comm'rs** (7th Cir. 2016) | **Claim** | Mutual | **Defensive** | The **Board** (defendant) | **Rose** (plaintiff) | Same parties in state and federal court. The new § 1983 theory came from the same group of operative facts and could have been raised the first time. |
+| **Rush v. City of Maple Heights** (Ohio 1958) | **Claim** (the holding) | Mutual | **Both.** Rush raised **offensive** issue preclusion; the city raised **defensive** claim preclusion, and the city won | **Offensive:** **Rush** (plaintiff). **Defensive:** the **city** (defendant) | **Offensive:** the **city**. **Defensive:** **Rush** | Same parties. The court barred Suit 2 entirely under claim preclusion, because you can't split property damage and personal injury from one accident. |
+| **Bernhard v. Bank of America** (Cal. 1942) | **Issue** | Non-mutual | **Defensive** | **Bank of America** (defendant) | **Bernhard** (plaintiff) | The bank was a stranger to the probate case. It used the gift finding against Bernhard, who lost that issue in probate. |
+| **Parklane Hosiery Co. v. Shore** (U.S. 1979) | **Issue** | Non-mutual | **Offensive** | **Shore** (plaintiff) | **Parklane** (defendant) | Shore was not in the SEC suit. Shore used the "misleading proxy" finding against Parklane, which had lost that issue to the SEC. It's allowed at the court's discretion under the Parklane factors. |
+| **Taylor v. Sturgell** (U.S. 2008) | **Claim** | Doesn't fit the scheme (binding a nonparty) | **Defensive** | The **FAA** (defendant) | **Taylor** (plaintiff), a **nonparty** to Herrick's suit | The FAA tried to bind a nonparty through Herrick's earlier loss, using "virtual representation." That's a question of who can be bound, not who can invoke. The Court rejected virtual representation and limited nonparty preclusion to six exceptions. |
+| **Hansberry v. Lee** (U.S. 1940) | Res judicata from the *Burke* class-type judgment. In substance it's **issue** preclusion on whether the covenant was valid | Doesn't fit the scheme (binding a nonparty) | **Offensive** | **Lee** (plaintiff, suing to enforce the covenant) | The **Hansberrys** and their seller (defendants), **nonparties** to *Burke* | Same problem as Taylor. Lee tried to bind people who weren't parties. Due process forbids that without adequate representation. |
+
+- **Mutuality labels belong to issue preclusion.** Claim preclusion already requires the same parties or their privies, so the claim cases are mutual by definition.
+- **Offensive vs. defensive** asks who is *invoking* it: a plaintiff using it as a sword, or a defendant using it as a shield.
+- **Taylor and Hansberry** ask a different question: who can be **bound**. Due process limits who can be bound, not who can assert.
+
 ---
 
 # UNIT VIII — Settlement, ADR & Class Actions (Classes 22–23)
@@ -1383,8 +1398,9 @@ Under **20(b)** the court may order **separate trials** to prevent prejudice.
 4. **Adequacy:** the representatives "will **fairly and adequately protect** the interests of the class" (the Hansberry requirement).
 
 **Rule 23(b): Types of class actions.** Rule 23(a) **plus** one of:
-- **(b)(1)(A) Incompatible standards:** separate actions risk "inconsistent or varying adjudications" that would establish **incompatible standards of conduct** for the party opposing the class.
-- **(b)(1)(B) Impairment of interests:** separate actions would, as a practical matter, be dispositive of or **impair** the interests of absent members (e.g., there's only one **limited fund** to divide up).
+- **(b)(1) Prejudice Class:** Risk of prejudice from separate suits
+  - **(b)(1)(A) Incompatible standards:** separate actions risk "inconsistent or varying adjudications" that would establish **incompatible standards of conduct** for the party opposing the class.
+  - **(b)(1)(B) Impairment of interests:** separate actions would, as a practical matter, be dispositive of or **impair** the interests of absent members (e.g., there's only one **limited fund** to divide up).
 - **(b)(2) Injunctive or declaratory relief:** the opposing party "has acted or refused to act on grounds that apply generally to the class," so **injunctive or declaratory relief** for the class as a whole is appropriate.
 - **(b)(3) Damages:** common questions **predominate** over individual ones, **and** a class action is **superior** to other methods for fairly and efficiently adjudicating the controversy. Members can **opt out**.
 
