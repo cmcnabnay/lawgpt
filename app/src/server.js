@@ -106,10 +106,10 @@ const OPENROUTER_MODELS = [
   { id: "nvidia/nemotron-3.5-super-vl:free", note: "untested" },
   { id: "liquid/lfm-3-1.7b:free", note: "untested" },
   { id: "scaledown/toolcall:free", note: "untested" },
-  { id: "stealth/tinsel-alpha", note: "untested" },
   { id: "~recursive/flint-latest:free", note: "untested" },
   { id: "recursive/flint-v1.1:free", note: "untested" },
-  { id: "particle-ai/particle-1:free", note: "untested" }
+  { id: "particle-ai/particle-1:free", note: "untested" },
+  { id: "meta/muse-ember-1.1:free", note: "untested" }
 ];
 const OPENROUTER_MODEL_IDS = new Set(OPENROUTER_MODELS.map(m => m.id));
 
