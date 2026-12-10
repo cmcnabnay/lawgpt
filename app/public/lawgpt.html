@@ -17056,6 +17056,22 @@ document.addEventListener("click", e => {
 });
 qz("qzCount").addEventListener("input", e => { quizState.n = +e.target.value; qz("qzCountOut").textContent = quizState.n; qzSaveSettings(); });
 
+// Left to pick names itself, the model reuses the same few in every quiz, so each
+// batch gets a random set to draw from. Banned names are swapped out in qzParse.
+const QUIZ_NAMES = ["Walter", "Denise", "Hector", "Joanne", "Curtis", "Ingrid", "Terrence", "Bonnie", "Rafael", "Colleen",
+  "Dmitri", "Yolanda", "Gordon", "Mei", "Leonard", "Fatima", "Wesley", "Carla", "Kofi", "Margaret", "Stuart", "Noor",
+  "Vincent", "Tamika", "Russell", "Greta", "Andre", "Paula", "Hiroshi", "Lucille", "Grant", "Rosa", "Desmond", "Helen",
+  "Patrick", "Simone", "Roy", "Beatriz", "Clifford", "Naomi"];
+const QUIZ_BANNED_NAMES = /\bPriya\b/gi;
+function qzUnbanNames(q){
+  const all = [q.stem, ...q.choices, q.explanation, q.rule, q.topic].join(" ");
+  if (all.search(QUIZ_BANNED_NAMES) < 0) return q;
+  // One replacement for the whole question, and never a name it already uses.
+  const name = qzShuffle(QUIZ_NAMES.slice()).find(n => !new RegExp("\\b" + n + "\\b", "i").test(all)) || "Walter";
+  const fix = t => t.replace(QUIZ_BANNED_NAMES, name);
+  return { ...q, topic: fix(q.topic), stem: fix(q.stem), choices: q.choices.map(fix), explanation: fix(q.explanation), rule: fix(q.rule) };
+}
+
 function qzPrompt(secs, avoid){
   const subj = QUIZ_SUBJECTS[quizState.subject];
   const level = {
@@ -17067,7 +17083,7 @@ function qzPrompt(secs, avoid){
     "pick the correct procedural move, element, or test", "test the limit or exception of the rule", "compare this doctrine to a neighboring one"];
   const offset = Math.floor(Math.random() * forms.length);
   return `You are a 1L ${subj.name} professor writing a multiple-choice quiz for a first-year US law student, grounded in the student's own course study guide.
-Below are ${secs.length} SOURCE sections from the study guide. Write exactly ${secs.length} questions, ONE per source, in source order. Each question must test what that source covers (its rule, test, holding, element, or distinction). You may change facts and names; do not just ask "what did case X hold". If two sources are identical, test a different aspect of it each time. When a fact pattern includes a married or romantic couple, make them a husband and wife. Difficulty: ${level}.
+Below are ${secs.length} SOURCE sections from the study guide. Write exactly ${secs.length} questions, ONE per source, in source order. Each question must test what that source covers (its rule, test, holding, element, or distinction). You may change facts and names; do not just ask "what did case X hold". If two sources are identical, test a different aspect of it each time. When a fact pattern includes a married or romantic couple, make them a husband and wife. When you invent people, take their first names from this list and use different ones in each question: ${qzShuffle(QUIZ_NAMES.slice()).slice(0, 16).join(", ")}. Difficulty: ${level}.
 Apply ${subj.law} where the source doesn't settle a point.
 Vary the question form; suggested forms in order: ${secs.map((_, i) => forms[(i + offset) % forms.length]).join("; ")}.
 Each question has exactly 4 choices, exactly one best. Put the correct choice FIRST (index 0); the page shuffles them.
@@ -17091,8 +17107,8 @@ function qzParse(text){
   const arr = Array.isArray(v) ? v : v && v.questions;
   if (!Array.isArray(arr)) throw new Error("The model didn't return questions in the expected format. Try again or pick a different model.");
   return arr.filter(q => q && q.stem && Array.isArray(q.choices) && q.choices.length >= 2 && Number.isInteger(+q.answer) && +q.answer >= 0 && +q.answer < q.choices.length)
-    .map(q => qzMix({ source: +q.source || 0, topic: String(q.topic || ""), stem: String(q.stem), choices: q.choices.map(String),
-      answer: +q.answer, explanation: String(q.explanation || ""), rule: String(q.rule || ""), pick: null }));
+    .map(q => qzMix(qzUnbanNames({ source: +q.source || 0, topic: String(q.topic || ""), stem: String(q.stem), choices: q.choices.map(String),
+      answer: +q.answer, explanation: String(q.explanation || ""), rule: String(q.rule || ""), pick: null })));
 }
 
 function qzRenderQuiz(){

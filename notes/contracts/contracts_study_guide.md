@@ -1,4 +1,4 @@
-# Contracts — Study Guide (Classes 1–35)
+# Contracts — Study Guide (Classes 1–36)
 
 ---
 
@@ -16,7 +16,7 @@
 **Case: Ray v. William G. Eurice & Bros.** (Md. 1952)
 - **Facts:** The Rays and a builder signed a contract that incorporated the Rays' own detailed specifications. The builder later claimed it thought it was signing on its own, cheaper specs, and refused to build.
 - **Issue:** Is a party bound by a signed contract when it was mistaken about which specifications the writing incorporated?
-- **Holding:** A valid contract existed. A party who has the capacity to understand a writing, reads it, and signs it is bound by the signature, absent fraud, duress, or mutual mistake. The builder's unilateral mistake about what it was signing did not prevent formation.
+- **Holding:** Yes. A valid contract existed. A party who has the capacity to understand a writing, reads it, and signs it is bound by the signature, absent fraud, duress, or mutual mistake. The builder's unilateral mistake about what it was signing did not prevent formation.
 - **Takeaway:** A party who reads and signs a writing is bound by its terms, and a unilateral mistake about what was signed doesn't prevent formation.
 
 ### Reading: R2 §§ 1, 2, 4, 17(1), 20, 153
@@ -45,7 +45,7 @@
 **Case: Lucy v. Zehmer** (Va. 1954)
 - **Facts:** Over drinks in Zehmer's restaurant, Lucy offered $50,000 for the Ferguson farm. Zehmer wrote "We hereby agree to sell to W. O. Lucy the Ferguson Farm complete for $50,000.00, title satisfactory to buyer." Zehmer and his wife both signed. Zehmer later said it was all a joke and that he was "high as a Georgia pine."
 - **Issue:** Is a party bound by a signed agreement to sell land when he claims he was only joking and had been drinking?
-- **Holding:** There was a binding contract. The court ordered specific performance. The court relied on about 40 minutes of discussion, the writing was redrafted (first "I agree," then "We agree" so the wife would sign), Zehmer insisted his wife sign, they discussed title, and Lucy treated it as serious (he hired a lawyer and arranged financing). Zehmer wasn't so drunk that he couldn't understand the transaction.
+- **Holding:** Yes. There was a binding contract. The court ordered specific performance. The court relied on about 40 minutes of discussion, the writing was redrafted (first "I agree," then "We agree" so the wife would sign), Zehmer insisted his wife sign, they discussed title, and Lucy treated it as serious (he hired a lawyer and arranged financing). Zehmer wasn't so drunk that he couldn't understand the transaction.
 - **Takeaway:** Assent is judged objectively, so a party whose words and acts reasonably appear serious is bound, whatever their secret intent.
 
 ---
@@ -61,7 +61,7 @@
 **Case: Lonergan v. Scolnick** (Cal. Ct. App. 1954)
 - **Facts:** Scolnick advertised land. Lonergan asked about it. Scolnick replied with a description and a "rock-bottom" price of $2,500, said Lonergan should "act fast" because another buyer was interested, and told him to have an escrow opened. Before Lonergan's acceptance arrived, Scolnick sold to someone else.
 - **Issue:** Was a seller's letter quoting a price and urging the buyer to "act fast" an offer, or only preliminary negotiation?
-- **Holding:** No contract. Read as a whole, the correspondence was preliminary negotiation. It was not an offer. The "act fast" language signaled that Scolnick meant to sell to the first buyer who closed, so he was reserving the final word (R2 § 26).
+- **Holding:** Preliminary negotiation. Read as a whole, the correspondence was not an offer, so there was no contract. The "act fast" language signaled that Scolnick meant to sell to the first buyer who closed, so he was reserving the final word (R2 § 26).
 - **Takeaway:** A communication is not an offer if a reasonable person would understand that the sender reserved the final word, as with first-come, first-served sales language.
 
 **Rule: Termination of the power of acceptance (R2 § 36).** It ends by (a) rejection or counteroffer, (b) lapse of time, (c) revocation, or (d) the death or incapacity of either party. It also ends if a condition stated in the offer fails.
@@ -76,7 +76,7 @@
 **Case: Normile v. Miller** (N.C. 1985)
 - **Facts:** Normile offered to buy Miller's house. Miller's agent changed the terms (a counteroffer) with a deadline. Normile didn't accept. The agent then told Normile the property was sold to Segal, and Normile tried to accept anyway.
 - **Issue:** Could the buyers accept a counteroffer after learning from the seller's agent that the property had been sold to someone else?
-- **Holding:** No contract. (1) Normile's own offer was rejected by Miller's counteroffer. (2) The counteroffer was revoked before acceptance, indirectly, when Normile learned from a reliable source (the agent) that the house had been sold. The deadline in the counteroffer did not create an option, because Normile gave no consideration to hold it open.
+- **Holding:** No, so no contract was formed. (1) Normile's own offer was rejected by Miller's counteroffer. (2) The counteroffer was revoked before acceptance, indirectly, when Normile learned from a reliable source (the agent) that the house had been sold. The deadline in the counteroffer did not create an option, because Normile gave no consideration to hold it open.
 - **Takeaway:** A counteroffer rejects the original offer, and an offeror can revoke and offer wthout telling the offeree
 
 ---
@@ -98,7 +98,7 @@
 **Case: Cook v. Coldwell Banker / Frank Laiben Realty** (Mo. Ct. App. 1997)
 - **Facts:** The broker announced a year-end bonus program for agents who hit commission targets, then added a requirement that agents still be employed in March of the next year to collect. Cook earned the bonus, then left for another firm. She was refused payment.
 - **Issue:** Can an employer change the terms of a bonus offer after the employee has substantially performed?
-- **Holding:** This was a unilateral contract offer. Once Cook substantially performed, the offer became irrevocable and the employer could not change the terms. She recovered the bonus.
+- **Holding:** No. This was a unilateral contract offer. Once Cook substantially performed, the offer became irrevocable and the employer could not change the terms. She recovered the bonus.
 - **Takeaway:** Once the offeree substantially begins the performance a unilateral offer invites, the offer becomes irrevocable (R2 § 45).
 
 **Rule: Advertisements as offers.** An advertisement or promotion is usually an invitation to deal. It is an offer when it is clear, definite, and explicit and leaves nothing open for negotiation, as with reward offers.
@@ -106,7 +106,7 @@
 **Case: Sateriale v. R.J. Reynolds Tobacco** (9th Cir. 2012)
 - **Facts:** RJR's "Camel Cash" program let smokers collect certificates and redeem them for merchandise. After years of honoring redemptions, RJR ended the program, leaving smokers holding certificates they could no longer redeem.
 - **Issue:** Can a customer-rewards promotion be an offer for a unilateral contract?
-- **Holding:** The program could be an offer for a unilateral contract (the plaintiffs stated a claim). Unlike ordinary ads, it invited a specific performance (buy, save, redeem) and promised a specific reward.
+- **Holding:** Yes. The program could be an offer for a unilateral contract (the plaintiffs stated a claim). Unlike ordinary ads, it invited a specific performance (buy, save, redeem) and promised a specific reward.
 - **Takeaway:** A promotion can be an offer for a unilateral contract when it is clear, definite, and explicit and leaves nothing open for negotiation.
 
 ### Reading: *Izadi v. Machado (Gus) Ford* (Fla. Dist. Ct. App. 1989)
@@ -116,7 +116,7 @@
 **Case: Izadi v. Machado Ford** (Fla. Dist. Ct. App. 1989)
 - **Facts:** A newspaper ad for a Ford Ranger prominently showed $3,595 alongside a "$3,000 minimum trade-in" for any trade-in vehicle. The fine print limited the trade-in to two specific older models. Izadi showed up with a trade-in and the cash. The dealer refused.
 - **Issue:** Can a newspaper ad be an offer, and can the advertiser rely on fine print to avoid the terms the ad's large print conveys?
-- **Holding:** The breach-of-contract claim (and the deceptive-practices claim) survived dismissal. The fraud claim was dismissed. Even if the ad was a "bait and switch," the dealer is bound by the offer it actually made.
+- **Holding:** Yes, the ad can be an offer, and no, the dealer can't rely on the fine print to escape it. The breach-of-contract claim (and the deceptive-practices claim) survived dismissal. The fraud claim was dismissed. Even if the ad was a "bait and switch," the dealer is bound by the offer it actually made.
 - **Takeaway:** An advertisement can be a binding offer, and an advertiser can't use confusing fine print in a bait-and-switch to escape the offer its ad reasonably conveys.
 
 ---
@@ -137,7 +137,7 @@
 **Case: Harlow & Jones v. Advance Steel** (E.D. Mich. 1976)
 - **Facts:** Advance (buyer) and Harlow (seller) agreed by phone through a broker on about 1,000 tons of imported steel. Harlow's sales confirmation and Advance's purchase order differed on delivery terms. The steel was shipped in installments. Advance rejected a later shipment as late.
 - **Issue:** Was a contract formed when the parties' forms conflicted, and if so, what supplied the delivery terms?
-- **Holding:** A contract existed on the parties' agreement and conduct. Where the forms conflicted, the UCC gap fillers supplied the terms. Under § 2-504, the seller in a shipment contract performs by putting the goods with a carrier, so the shipment was timely. Advance's rejection was wrongful.
+- **Holding:** Yes, and the UCC gap fillers supplied the delivery terms. A contract existed on the parties' agreement and conduct. Where the forms conflicted, the UCC gap fillers supplied the terms. Under § 2-504, the seller in a shipment contract performs by putting the goods with a carrier, so the shipment was timely. Advance's rejection was wrongful.
 - **Takeaway:** Under UCC Article 2 a contract can be formed by conduct even when the forms don't match, and the Code's gap fillers supply the missing or conflicting terms.
 
 ### Reading: Indefiniteness (CB 68–85)
@@ -147,7 +147,7 @@
 **Case: Walker v. Keith** (Ky. 1964)
 - **Facts:** A 10-year lease gave the tenant an option to renew for another 10 years, at a rent "to be agreed upon by the parties… in the light of subsequent competitive business conditions."
 - **Issue:** Is a lease renewal option enforceable when the rent is "to be agreed upon" by the parties?
-- **Holding:** The renewal option was too indefinite to enforce. The court would not set the rent itself. An "agreement to agree" on a material term is unenforceable unless the contract supplies a mechanism or objective standard (a formula, an index, or an arbitrator) to fix it.
+- **Holding:** No. The renewal option was too indefinite to enforce. The court would not set the rent itself. An "agreement to agree" on a material term is unenforceable unless the contract supplies a mechanism or objective standard (a formula, an index, or an arbitrator) to fix it.
 - **Takeaway:** An agreement to agree on a material term like rent is too indefinite to enforce unless the contract supplies an objective standard or mechanism to fix it.
 
 ---
@@ -165,13 +165,13 @@
 **Case: Hamer v. Sidway** (N.Y. 1891)
 - **Facts:** An uncle promised his nephew $5,000 if the nephew refrained from drinking, using tobacco, swearing, and gambling until age 21. The nephew complied.
 - **Issue:** Is refraining from drinking, smoking, swearing, and gambling consideration for a promise of money?
-- **Holding:** Consideration existed. Giving up a legal right to do something is a legal detriment, whether or not it benefited the uncle, and even if it was good for the nephew.
+- **Holding:** Yes, consideration existed. Giving up a legal right to do something is a legal detriment, whether or not it benefited the uncle, and even if it was good for the nephew.
 - **Takeaway:** Giving up a legal right is a legal detriment that counts as consideration, even if it benefits the promisee.
 
 **Case: Kirksey v. Kirksey** (Ala. 1845)
 - **Facts:** A man wrote to his widowed sister-in-law: "If you will come down and see me, I will let you have a place to raise your family." She gave up her land and moved about 60 miles. He later evicted her.
 - **Issue:** Was the sister-in-law's move consideration for the promise of a place to live, or only a condition of a gift?
-- **Holding:** No consideration. This was a gratuitous promise. Moving was a condition she had to meet to receive the gift. It wasn't the price of the promise.
+- **Holding:** Only a condition of a gift, so there was no consideration. This was a gratuitous promise. Moving was a condition she had to meet to receive the gift. It wasn't the price of the promise.
 - **Takeaway:** Meeting a condition of a gift is not consideration, so a gratuitous promise is unenforceable.
 
 **Rule: False recitals.** A false recital of consideration doesn't satisfy the requirement (R2 § 71 cmt. b and § 87 cmt. b; compare option contracts, Class 13).
@@ -179,7 +179,7 @@
 **Case: Dougherty v. Salt** (N.Y. 1919)
 - **Facts:** An aunt gave her 8-year-old nephew a $3,000 promissory note "for value received." It was a gift motivated by affection.
 - **Issue:** Is a promissory note given as a gift enforceable because it recites "value received"?
-- **Holding:** Unenforceable. A promise to make a gift is not enforceable. The recital "value received" doesn't create consideration where none existed.
+- **Holding:** No, it's unenforceable. A promise to make a gift is not enforceable. The recital "value received" doesn't create consideration where none existed.
 - **Takeaway:** A promise to make a gift is unenforceable, and a false recital of consideration doesn't change that.
 
 ---
@@ -193,7 +193,7 @@
 **Case: Plowman v. Indian Refining Co.** (E.D. Ill. 1937)
 - **Facts:** A company promised older employees half pay for life after a layoff. Recipients had to come to the office to collect the checks. The company stopped paying.
 - **Issue:** Was there consideration for the company's promise of lifetime half pay to laid-off employees?
-- **Holding:** No consideration. (1) Past service isn't consideration for a later promise. (2) Picking up the checks was a condition of a gift. The company didn't bargain for it. (3) Giving up any right to sue wasn't bargained for either. (The court also held that the officers who made the promise lacked authority.)
+- **Holding:** No. (1) Past service isn't consideration for a later promise. (2) Picking up the checks was a condition of a gift. The company didn't bargain for it. (3) Giving up any right to sue wasn't bargained for either. (The court also held that the officers who made the promise lacked authority.)
 - **Takeaway:** Past service and conditions of a gift aren't consideration because the promisor didn't bargain for them.
 
 ### Reading: *Dohrmann v. Swaney* (Ill. App. Ct. 2014)
@@ -203,7 +203,7 @@
 **Case: Dohrmann v. Swaney** (Ill. App. Ct. 2014)
 - **Facts:** An 89-year-old woman (Rogers) signed an agreement to leave a young friend, Dohrmann, her Manhattan apartment and $4 million in exchange for his promise to change his children's names to include the Rogers name. She didn't consult her lawyer, and the agreement wasn't reflected in her estate plan. Her estate refused to perform.
 - **Issue:** Will a court enforce a promise of an apartment and $4 million in exchange for renaming the promisee's children?
-- **Holding:** Unenforceable. Courts usually don't weigh adequacy of consideration, but they will refuse enforcement when consideration is so grossly inadequate that it shocks the conscience, especially when combined with unfairness in how the deal was made (her age, no independent advice, the relationship of trust).
+- **Holding:** No, it's unenforceable. Courts usually don't weigh adequacy of consideration, but they will refuse enforcement when consideration is so grossly inadequate that it shocks the conscience, especially when combined with unfairness in how the deal was made (her age, no independent advice, the relationship of trust).
 - **Takeaway:** Courts don't weigh adequacy of consideration, but they may refuse enforcement when consideration is grossly inadequate and the deal was made under unfair circumstances.
 
 ---
@@ -219,7 +219,7 @@
 **Case: Batsakis v. Demotsis** (Tex. Civ. App. 1949)
 - **Facts:** On April 2, 1942, in Greece during WWII, Batsakis lent Demotsis 500,000 drachmae (then worth about $25). She signed an instrument promising to repay $2,000 in U.S. money with 8% interest. When sued, she pleaded want of consideration: she had received only about $25 in value. The trial court awarded Batsakis only $750 principal plus interest, apparently the value it placed on what he gave her. Batsakis appealed.
 - **Issue:** Can a borrower avoid a promise to repay $2,000 because the drachmae she received were worth only about $25?
-- **Holding:** Judgment reformed to the full $2,000 plus 8% interest from April 2, 1942, and affirmed as reformed. The transaction was a sale of the drachmae in exchange for her signing the instrument. The drachmae had some value, so the plea of want of consideration failed. That plea means the instrument never became a valid obligation in the first place. "Mere inadequacy of consideration will not void a contract." Failure of consideration failed too: by her own testimony, she "got exactly what she contracted for."
+- **Holding:** No. Judgment reformed to the full $2,000 plus 8% interest from April 2, 1942, and affirmed as reformed. The transaction was a sale of the drachmae in exchange for her signing the instrument. The drachmae had some value, so the plea of want of consideration failed. That plea means the instrument never became a valid obligation in the first place. "Mere inadequacy of consideration will not void a contract." Failure of consideration failed too: by her own testimony, she "got exactly what she contracted for."
 - **Takeaway:** If there is a bargain, courts won't inquire into the adequacy or equivalence of the consideration (R2 § 79).
 
 ---
@@ -244,7 +244,7 @@
 **Case: Wright v. Newman** (Ga. 1996)
 - **Facts:** Newman wasn't the biological father of Wright's son. He agreed to be listed as the father on the birth certificate, gave the child his surname, and held himself out as the father for years. Wright alleged she relied by not trying to find the biological father. Newman stopped paying support. Newman was the promisor, Wright was the promisee, the son was the third person.
 - **Issue:** Can a man who held himself out as a child's father be required to pay child support through promissory estoppel?
-- **Holding:** Newman could be held to a child-support obligation through promissory estoppel (Georgia's version of § 90). By voluntarily assuming the role of father, he made a promise he should have expected to induce reliance by the child (a third person, per § 90) and the mother. Enforcement was needed to avoid injustice.
+- **Holding:** Yes. Newman could be held to a child-support obligation through promissory estoppel (Georgia's version of § 90). By voluntarily assuming the role of father, he made a promise he should have expected to induce reliance by the child (a third person, per § 90) and the mother. Enforcement was needed to avoid injustice.
 - **Takeaway:** Promissory estoppel can enforce a promise relied on by a third person, here a man's assumption of a father's role creating a child-support duty.
 
 ### Reading: *Greiner v. Greiner* (Kan. 1930)
@@ -254,7 +254,7 @@
 **Case: Greiner v. Greiner** (Kan. 1930)
 - **Facts:** A mother promised her son Frank 80 acres if he moved back with his family. He moved, gave up his home and job, and made improvements on the land. She then refused to deed it.
 - **Issue:** Is a mother's promise of land to her son enforceable when he moved and improved the land in reliance on it?
-- **Holding:** Enforced under Restatement (First) § 90. The promise was one she should reasonably have expected to induce substantial action, it did, and injustice could be avoided only by enforcement.
+- **Holding:** Yes, it was enforced under Restatement (First) § 90. The promise was one she should reasonably have expected to induce substantial action, it did, and injustice could be avoided only by enforcement.
 - **Takeaway:** Promissory estoppel enforces a family promise of land when the promisee reasonably and substantially relies on it and injustice can be avoided only by enforcement.
 
 ### Reading: CB 216–225 (Harvey)
@@ -266,7 +266,7 @@
 **Case: Harvey v. Dow** (Me. 2008)
 - **Facts:** Parents told their daughter they'd give her land. She built a house on it, spending substantial money with her parents' knowledge and help. When the relationship broke down, they refused to deed her the land.
 - **Issue:** Must a promise be specific to support promissory estoppel, or can a general promise to give land be enough?
-- **Holding:** The trial court erred in requiring a specific promise. A general promise to give land, combined with conduct and the surrounding circumstances (her parents helped plan and build the house), can be a promise for § 90 purposes. The court remanded.
+- **Holding:** A general promise can be enough; it need not be specific. The trial court erred in requiring a specific promise. A general promise to give land, combined with conduct and the surrounding circumstances (her parents helped plan and build the house), can be a promise for § 90 purposes. The court remanded.
 - **Takeaway:** A general promise, combined with conduct and the circumstances, can support promissory estoppel without a specific promise.
 
 ---
@@ -280,7 +280,7 @@
 **Case: Katz v. Danny Dare, Inc.** (Mo. Ct. App. 1980)
 - **Facts:** After 25 years, an injured employee (Katz) was urged by the company's president to retire, in exchange for a pension of $13,000 a year for life. He retired in reliance. The company stopped paying after a few years.
 - **Issue:** Is an employer's promise of a lifetime pension enforceable when the employee retired in reliance on it?
-- **Holding:** Enforceable under promissory estoppel. Retirement was a detrimental change in position that the employer expected and intended. It didn't matter that Katz's job was uncertain, or that he was induced to give up a job rather than a legal right.
+- **Holding:** Yes, it's enforceable under promissory estoppel. Retirement was a detrimental change in position that the employer expected and intended. It didn't matter that Katz's job was uncertain, or that he was induced to give up a job rather than a legal right.
 - **Takeaway:** An employee who retires in reasonable reliance on an employer's pension promise can enforce it through promissory estoppel.
 
 **Rule: Charitable subscriptions (R2 § 90(2)).** In many jurisdictions charitable subscriptions are binding without reliance.
@@ -288,7 +288,7 @@
 **Case: King v. Trustees of Boston University** (Mass. 1995)
 - **Facts:** In 1964, Dr. Martin Luther King, Jr. wrote BU a letter saying he was depositing his papers there and that "in the event of my death, all such materials deposited with the University shall become from that date the absolute property" of BU. Coretta Scott King later sued to recover the papers.
 - **Issue:** Was Dr. King's letter an enforceable promise to give his papers to Boston University?
-- **Holding:** The jury reasonably found an enforceable charitable pledge. The letter was a promise to make a gift, not just a statement of intent. It was supported by consideration (BU's promise to care for the papers, which it did) or by reliance.
+- **Holding:** Yes. The jury reasonably found an enforceable charitable pledge. The letter was a promise to make a gift, not just a statement of intent. It was supported by consideration (BU's promise to care for the papers, which it did) or by reliance.
 - **Takeaway:** A charitable pledge is enforceable when it is a promise rather than a statement of intention and is supported by consideration or reliance.
 
 ---
@@ -302,7 +302,7 @@
 **Case: Aceves v. U.S. Bank, N.A.** (Cal. Ct. App. 2011)
 - **Facts:** Aceves filed Chapter 7 bankruptcy. She planned to convert to Chapter 13, which would have let her keep her house. The bank promised to work with her on a loan modification if she didn't. She gave up the Chapter 13 option. The bank never negotiated and foreclosed.
 - **Issue:** Can a bank's promise to work with a borrower on a loan modification support a promissory estoppel claim?
-- **Holding:** She stated a claim for promissory estoppel (and for promissory fraud). The promise was clear and unambiguous: a promise to negotiate a modification, not a promise to make one. Her reliance (giving up Chapter 13) was reasonable and foreseeable. Her detriment was real. She lost her chance to save her home through Chapter 13.
+- **Holding:** Yes. She stated a claim for promissory estoppel (and for promissory fraud). The promise was clear and unambiguous: a promise to negotiate a modification, not a promise to make one. Her reliance (giving up Chapter 13) was reasonable and foreseeable. Her detriment was real. She lost her chance to save her home through Chapter 13.
 - **Takeaway:** A promise to negotiate can be enforced through promissory estoppel, with damages measured by the reliance loss.
 
 ---
@@ -316,7 +316,7 @@
 **Case: James Baird Co. v. Gimbel Bros.** (2d Cir. 1933)
 - **Facts:** Gimbel sent general contractors a bid for linoleum on a public building. The bid had a big mistake (about half the right quantity). Baird used it in its general bid. Gimbel revoked before Baird accepted. Baird then won the job.
 - **Issue:** Does promissory estoppel make a subcontractor's bid irrevocable once the general contractor relies on it?
-- **Holding:** No contract. Gimbel's bid was an offer for an exchange (a bilateral contract) that Baird hadn't accepted. Promissory estoppel doesn't apply to offers made for an exchange, because the offeror is bargaining, not making a promise to give.
+- **Holding:** No, so there was no contract. Gimbel's bid was an offer for an exchange (a bilateral contract) that Baird hadn't accepted. Promissory estoppel doesn't apply to offers made for an exchange, because the offeror is bargaining, not making a promise to give.
 - **Takeaway:** Promissory estoppel doesn't make an offer for a bargained-for exchange irrevocable, so a sub's bid may be revoked before acceptance.
 
 **Rule: Reliance option (R2 § 87(2)).** An offer that the offeror should reasonably expect to induce substantial action or forbearance before acceptance, and that does so, is binding as an option to the extent necessary to avoid injustice. This codifies *Drennan*. § 45 (Class 4) protects an offeree who begins performance. § 87(2) protects one who relies before accepting.
@@ -326,7 +326,7 @@
 **Case: Drennan v. Star Paving Co.** (Cal. 1958)
 - **Facts:** Star Paving phoned in a $7,131 paving bid. Drennan used it in his general bid, which won. Star then said its bid was a mistake and refused to perform. Drennan hired another paver for $10,948.
 - **Issue:** Can a subcontractor revoke its bid after the general contractor relied on it in winning the job?
-- **Holding:** Drennan recovers the difference. Under § 90, Star's offer contained a subsidiary promise not to revoke for a reasonable time once its bid was used. Star should have expected Drennan to rely, because subcontractors know general contractors use their bids. Drennan's reliance was reasonable. Drennan had no reason to know of Star's error. The loss falls on the party who made the mistake.
+- **Holding:** No. Drennan recovers the difference. Under § 90, Star's offer contained a subsidiary promise not to revoke for a reasonable time once its bid was used. Star should have expected Drennan to rely, because subcontractors know general contractors use their bids. Drennan's reliance was reasonable. Drennan had no reason to know of Star's error. The loss falls on the party who made the mistake.
 - **Takeaway:** A subcontractor's bid carries an implied promise not to revoke once the general contractor reasonably relies on it in making its own bid (R2 § 87(2)).
 
 ---
@@ -340,7 +340,7 @@
 **Case: Berryman v. Kmoch** (Kan. 1977)
 - **Facts:** Kmoch signed an option giving Berryman 120 days to buy farmland. It recited "$10 and other valuable consideration," but the $10 was never paid. Berryman spent effort lining up financing and buyers. Kmoch sold to someone else, and Berryman learned of it.
 - **Issue:** Is a written option enforceable when the recited $10 consideration was never paid?
-- **Holding:** No enforceable option. (1) Because the recited $10 was never paid, there was no consideration, so the "option" was only a revocable offer. (2) Berryman's own efforts weren't bargained for. (3) No promissory estoppel, because Kmoch didn't expect or induce Berryman's actions in reliance on the offer staying open. (4) The offer was revoked when Kmoch sold the land and Berryman learned of the sale (indirect revocation). The Restatement would enforce a signed written option that recites consideration, even if it wasn't paid. *Berryman* rejects that approach.
+- **Holding:** No, there was no enforceable option. (1) Because the recited $10 was never paid, there was no consideration, so the "option" was only a revocable offer. (2) Berryman's own efforts weren't bargained for. (3) No promissory estoppel, because Kmoch didn't expect or induce Berryman's actions in reliance on the offer staying open. (4) The offer was revoked when Kmoch sold the land and Berryman learned of the sale (indirect revocation). The Restatement would enforce a signed written option that recites consideration, even if it wasn't paid. *Berryman* rejects that approach.
 - **Takeaway:** An option whose recited nominal consideration was never paid is only a revocable offer.
 
 **Rule: Definiteness in negotiations (New Jersey).** The degree of definiteness required for a promise under promissory estoppel depends on the circumstances, and courts are less strict when the claimant seeks only reliance damages.
@@ -348,7 +348,7 @@
 **Case: Pop's Cones, Inc. v. Resorts International Hotel** (N.J. Super. Ct. App. Div. 1998)
 - **Facts:** Pop's, a TCBY franchise, was negotiating to move into Resorts' Atlantic City space. Resorts' executive told Pop's it was "95% there" and to give up its existing lease. Pop's did so and moved its equipment into storage. Resorts then withdrew its offer.
 - **Issue:** Can a party recover through promissory estoppel for reliance on assurances made during lease negotiations?
-- **Holding:** Summary judgment for Resorts reversed. Pop's could recover under promissory estoppel. New Jersey relaxed the requirement of a "clear and definite promise." The degree of definiteness required depends on the circumstances. Courts are less strict when the claimant seeks only reliance damages. Pop's was limited to reliance damages (the costs of giving up its lease and moving), not the profits of a lease it never had.
+- **Holding:** Yes. Summary judgment for Resorts reversed. Pop's could recover under promissory estoppel. New Jersey relaxed the requirement of a "clear and definite promise." The degree of definiteness required depends on the circumstances. Courts are less strict when the claimant seeks only reliance damages. Pop's was limited to reliance damages (the costs of giving up its lease and moving), not the profits of a lease it never had.
 - **Takeaway:** Promissory estoppel can compensate reliance on promises made during negotiations, before any contract is formed.
 
 ---
@@ -374,7 +374,7 @@
 **Case: Long v. Provide Commerce, Inc.** (Cal. Ct. App. 2016)
 - **Facts:** Long bought flowers through ProFlowers' website and later sued. Provide moved to compel arbitration based on its Terms of Use, which were reachable only through hyperlinks on the checkout pages.
 - **Issue:** Did a website user assent to Terms of Use that were reachable only through hyperlinks on the checkout pages?
-- **Holding:** No assent; arbitration denied. The site was a browsewrap. The links were not conspicuous enough (small text, not near the buttons the user clicked, and no notice that buying meant agreeing). Long had no actual or constructive notice.
+- **Holding:** No. There was no assent, so arbitration was denied. The site was a browsewrap. The links were not conspicuous enough (small text, not near the buttons the user clicked, and no notice that buying meant agreeing). Long had no actual or constructive notice.
 - **Takeaway:** Browsewrap terms bind a user only if the user had actual or constructive notice of them.
 
 **Rule: Rolling contracts.** Under the UCC a contract may form in any manner sufficient to show agreement (§ 2-204) and may be accepted in any reasonable manner (§ 2-206), but the offeree must still have notice of the terms and of how to reject them.
@@ -382,7 +382,7 @@
 **Case: DeFontes v. Dell, Inc.** (R.I. 2009)
 - **Facts:** Dell shipped computers with "Terms and Conditions" (including an arbitration clause) inside the box. Dell argued that customers accepted them by keeping the computers.
 - **Issue:** Did buyers accept the terms shipped inside the box by keeping their computers?
-- **Holding:** No agreement to arbitrate. Even under a "rolling contract" (*ProCD* / *Hill*) approach, the seller must give reasonable notice that the buyer can reject the terms by returning the product. Dell's materials did not make that clear. Its return policy was even ambiguous about whether returns were allowed.
+- **Holding:** No, so there was no agreement to arbitrate. Even under a "rolling contract" (*ProCD* / *Hill*) approach, the seller must give reasonable notice that the buyer can reject the terms by returning the product. Dell's materials did not make that clear. Its return policy was even ambiguous about whether returns were allowed.
 - **Takeaway:** Shrinkwrap or rolling-contract terms bind a buyer only if the seller gave reasonable notice of the terms and of the right to reject them by returning the product.
 
 ---
@@ -404,18 +404,20 @@
 **Case: Commerce Partnership 8098 v. Equity Contracting Co.** (Fla. Dist. Ct. App. 1997)
 - **Facts:** A subcontractor (Equity) did work on a building and wasn't paid by the general contractor. It sued the owner directly for unjust enrichment.
 - **Issue:** Is a property owner unjustly enriched by a subcontractor's work when the general contractor didn't pay the subcontractor?
-- **Holding:** Reversed and remanded. An owner isn't unjustly enriched just because the sub wasn't paid. The sub has to show the owner hasn't paid anyone for the work, meaning the owner got the benefit free. If the owner paid the general contractor, it gave value and isn't enriched unjustly. The sub's remedy is against the general contractor (and any mechanic's lien).
+- **Holding:** No, not for that reason alone. Reversed and remanded. An owner isn't unjustly enriched just because the sub wasn't paid. The sub has to show the owner hasn't paid anyone for the work, meaning the owner got the benefit free. If the owner paid the general contractor, it gave value and isn't enriched unjustly. The sub's remedy is against the general contractor (and any mechanic's lien).
 - **Takeaway:** An owner who paid the general contractor isn't unjustly enriched by an unpaid subcontractor's work.
 
 **Case: Credit Bureau Enterprises v. Pelo** (Iowa 2000)
 - **Facts:** Pelo was involuntarily committed to a hospital after a suicide threat. He refused to sign financial-responsibility forms. The hospital sued for the cost of his care.
 - **Issue:** Must an involuntarily committed patient pay for hospital care he never agreed to?
-- **Holding:** Pelo was liable on an implied-in-law contract for the reasonable value of the services. He received necessary emergency medical care, and it would be unjust for him to keep the benefit without paying. His lack of consent didn't matter because the duty is imposed by law.
+- **Holding:** Yes. Pelo was liable on an implied-in-law contract for the reasonable value of the services. He received necessary emergency medical care, and it would be unjust for him to keep the benefit without paying. His lack of consent didn't matter because the duty is imposed by law.
 - **Takeaway:** A person who receives necessary emergency services owes their reasonable value under an implied-in-law contract, even without consent.
 
 ---
 
 ## Class 16 — Promissory Restitution
+
+**Promissory Restitution**: Doctrine that makes a promise enforceable when it is made in recognition of a benefit the promisor already received. 
 
 ### Reading: CB 316–329 (Mills; Webb)
 **Rule: Past consideration is no consideration.** A promise made because of a benefit already received wasn't bargained for.
@@ -423,7 +425,7 @@
 **Case: Mills v. Wyman** (Mass. 1825)
 - **Facts:** Mills cared for Levi Wyman, the 25-year-old son of the defendant, who fell ill returning from sea. The father later promised to pay Mills's expenses, then refused.
 - **Issue:** Is a father's promise to pay for care already given to his adult son enforceable?
-- **Holding:** Unenforceable. The father got no benefit (the son was an adult), and a moral obligation alone is not consideration. The promise was made after the services, so they weren't bargained for. The court noted the father's conduct was morally wrong, but ruled the law could not enforce it.
+- **Holding:** No, it's unenforceable. The father got no benefit (the son was an adult), and a moral obligation alone is not consideration. The promise was made after the services, so they weren't bargained for. The court noted the father's conduct was morally wrong, but ruled the law could not enforce it.
 - **Takeaway:** A moral obligation alone is not consideration for a promise made after the benefit was received.
 
 **Rule: Material benefit rule (R2 § 86).** A promise made in recognition of a benefit previously received by the promisor is binding to the extent necessary to prevent injustice. It is not binding if (a) the promisee conferred the benefit as a gift or the promisor otherwise isn't unjustly enriched, or (b) the promised value is disproportionate to the benefit.
@@ -431,7 +433,7 @@
 **Case: Webb v. McGowin** (Ala. Ct. App. 1935)
 - **Facts:** Webb, a mill worker, was dropping a 75-pound pine block when he saw McGowin below. He diverted it, saving McGowin, but was permanently crippled. McGowin then promised to pay Webb $15 every two weeks for life. He paid until his death. His estate stopped.
 - **Issue:** Is a promise to pay a man who was crippled saving the promisor's life enforceable?
-- **Holding:** Enforceable. McGowin received a material benefit (his life and health), and his later promise affirmed that benefit. That makes a moral obligation sufficient consideration.
+- **Holding:** Yes, it's enforceable. McGowin received a material benefit (his life and health), and his later promise affirmed that benefit. That makes a moral obligation sufficient consideration.
 - **Takeaway:** A promise made in recognition of a material benefit already received is enforceable (R2 § 86).
 
 ---
@@ -474,7 +476,7 @@
 **Case: Crabtree v. Elizabeth Arden Sales Corp.** (N.Y. 1953)
 - **Facts:** Crabtree wanted a 3-year deal and agreed orally to a two-year contract as sales manager, with pay rising over time. The terms were recorded on payroll change cards, some signed by Arden's officers, plus an unsigned memo that said "2 years to make good." Arden refused the second raise.
 - **Issue:** Can several writings, some of them unsigned, together satisfy the Statute of Frauds?
-- **Holding:** Enforceable. A memorandum can be pieced together from several writings, only some of them signed, if the signed writing establishes the contractual relationship and the unsigned writings clearly refer to the same transaction. Oral testimony may show the connection.
+- **Holding:** Yes, and the contract was enforceable. A memorandum can be pieced together from several writings, only some of them signed, if the signed writing establishes the contractual relationship and the unsigned writings clearly refer to the same transaction. Oral testimony may show the connection.
 - **Takeaway:** The Statute of Frauds memorandum can be pieced together from signed and unsigned writings that clearly refer to the same transaction.
 
 **Rule: Part performance (R2 § 129).** A land contract can be specifically enforced if the party seeking enforcement reasonably relied on the contract and the other party's continuing assent, and changed position so that injustice can be avoided only by specific enforcement.
@@ -482,7 +484,7 @@
 **Case: Beaver v. Brumlow** (N.M. Ct. App. 2010)
 - **Facts:** Landowners orally agreed to sell the Brumlows land and let them put a house on it. The Brumlows moved in, built the house, and made improvements. No price or closing date was ever set. The landowners later tried to evict them.
 - **Issue:** Can an oral agreement to sell land be enforced despite the Statute of Frauds when the buyers took possession and built a house?
-- **Holding:** Specific performance granted under the part performance doctrine. The buyers' possession plus substantial improvements, done in reliance on the oral agreement and unequivocally referable to it, take the contract outside the statute. The missing price could be supplied by fair market value.
+- **Holding:** Yes. Specific performance granted under the part performance doctrine. The buyers' possession plus substantial improvements, done in reliance on the oral agreement and unequivocally referable to it, take the contract outside the statute. The missing price could be supplied by fair market value.
 - **Takeaway:** Possession plus substantial improvements made in reliance on an oral land contract take it out of the Statute of Frauds under the part performance doctrine.
 
 **Rule: Reliance exception to the Statute of Frauds (R2 § 139).** A promise that induces foreseeable reliance is enforceable despite the statute if injustice can be avoided only by enforcement. Factors: (a) whether other remedies like restitution are available and adequate; (b) the definite and substantial character of the reliance; (c) how far the reliance corroborates the promise, or the promise is shown by clear and convincing evidence; (d) the reasonableness of the reliance; (e) its foreseeability.
@@ -490,7 +492,7 @@
 **Case: Alaska Democratic Party v. Rice** (Alaska 1997)
 - **Facts:** Rice was promised orally a two-year job as executive director of the Alaska Democratic Party. She quit her Maryland job and moved to Alaska. The party's executive committee refused to hire her.
 - **Issue:** Can an oral two-year employment promise be enforced despite the Statute of Frauds when the employee relied on it?
-- **Holding:** The oral two-year contract was within the one-year provision, but Rice could recover under promissory estoppel (R2 § 139).
+- **Holding:** Yes, through promissory estoppel. The oral two-year contract was within the one-year provision, but Rice could recover under promissory estoppel (R2 § 139).
 - **Takeaway:** Reasonable reliance on an oral promise can make it enforceable despite the Statute of Frauds (R2 § 139).
 
 ---
@@ -511,7 +513,7 @@
 **Case: Buffaloe v. Hart** (N.C. Ct. App. 1994)
 - **Facts:** Buffaloe orally agreed to buy five tobacco barns from Hart. He gave Hart a check for a down payment, and Hart held it for several days before returning it. Buffaloe had also arranged to resell the barns. Hart sold to someone else.
 - **Issue:** Was the buyer's check a sufficient writing under UCC § 2-201, and if not, was the oral contract enforceable anyway?
-- **Holding:** Jury verdict for Buffaloe ($21,000) affirmed. (1) The check was not a sufficient writing. It stated a quantity, but it was signed only by Buffaloe, not by the Harts, the parties to be charged. (2) The contract was still enforceable under the part-performance exception, § 2-201(3)(c). There was evidence that Buffaloe accepted the barns (he treated them as his and arranged to resell them) and that the Harts accepted payment by holding the check for days. Acceptance is a jury question.
+- **Holding:** No, the check wasn't a sufficient writing, but yes, the oral contract was enforceable anyway. Jury verdict for Buffaloe ($21,000) affirmed. (1) The check was not a sufficient writing. It stated a quantity, but it was signed only by Buffaloe, not by the Harts, the parties to be charged. (2) The contract was still enforceable under the part-performance exception, § 2-201(3)(c). There was evidence that Buffaloe accepted the barns (he treated them as his and arranged to resell them) and that the Harts accepted payment by holding the check for days. Acceptance is a jury question.
 - **Takeaway:** A writing must be signed by the party to be charged, but a goods contract is enforceable to the extent payment was made and accepted (UCC § 2-201(3)(c)).
 
 ---
@@ -525,9 +527,9 @@
 **Rule: Best efforts under the UCC (§ 2-306).** UCC § 2-306(2): an exclusive dealing agreement imposes a duty of best efforts on both sides. § 2-306(1) does the same for output and requirements contracts, measured in good faith.
 
 **Case: Wood v. Lucy, Lady Duff-Gordon** (N.Y. 1917)
-- **Facts:** Lady Duff-Gordon, a fashion designer, gave Wood an exclusive right to place her endorsements and market her designs, in exchange for half the profits. She then endorsed products behind his back. She argued the deal lacked consideration because Wood never promised to do anything.
+- **Facts:** Lady Duff-Gordon, a fashion designer, gave Wood the exclusive right, for at least a year, to (1) place her endorsement on other companies' products and (2) sell or license her own designs. The two would split the profits equally. She then endorsed other companies' fabrics, dresses, and hats without telling him and kept the profits. Wood sued for damages. She argued the deal lacked consideration because Wood never promised to do anything.
 - **Issue:** Is an exclusive agency agreement supported by consideration when the agent made no express promise to do anything?
-- **Holding:** Enforceable. A promise by Wood to use reasonable efforts is fairly implied from the whole writing. The law has outgrown the "primitive formalism" of requiring precise words: "A promise may be lacking, and yet the whole writing may be 'instinct with an obligation,' imperfectly expressed." The exclusive grant would make no business sense unless Wood was obligated to try, since her income depended entirely on his efforts.
+- **Holding:** Yes, it's enforceable. A promise by Wood to use reasonable efforts is fairly implied from the whole writing. The law has outgrown the "primitive formalism" of requiring precise words: "A promise may be lacking, and yet the whole writing may be 'instinct with an obligation,' imperfectly expressed." The exclusive grant would make no business sense unless Wood was obligated to try, since her income depended entirely on his efforts.
 - **Takeaway:** A promise to use reasonable efforts can be implied in an exclusive dealing arrangement, making it enforceable.
 
 **Rule: Termination of indefinite contracts (UCC § 2-309(3)).** Ending a contract of indefinite duration governed by Article 2 requires reasonable notification. A distributorship falls under Article 2 when its predominant purpose is the sale of goods.
@@ -535,7 +537,7 @@
 **Case: Leibel v. Raynor Manufacturing Co.** (Ky. Ct. App. 1978)
 - **Facts:** Raynor (a garage-door manufacturer) and Leibel had an oral exclusive dealership of indefinite duration. Raynor ended it with no advance notice.
 - **Issue:** Does terminating an exclusive dealership of indefinite duration require reasonable notice?
-- **Holding:** The distributorship was governed by UCC Article 2, since its predominant purpose was the sale of goods. Under UCC § 2-309(3), ending an indefinite contract requires reasonable notification. Summary judgment was improper. Reasonableness of notice is a fact question.
+- **Holding:** Yes. The distributorship was governed by UCC Article 2, since its predominant purpose was the sale of goods. Under UCC § 2-309(3), ending an indefinite contract requires reasonable notification. Summary judgment was improper. Reasonableness of notice is a fact question.
 - **Takeaway:** Terminating an indefinite-term distributorship governed by UCC Article 2 requires reasonable notice (§ 2-309(3)).
 
 ### Reading: CB 496–517 (Morin)
@@ -549,7 +551,7 @@
 **Case: Morin Building Products Co. v. Baystone Construction** (7th Cir. 1983)
 - **Facts:** Morin supplied aluminum siding for a GM plant. The contract required the work to meet GM's "complete satisfaction." GM rejected the siding because it looked uneven in certain light, even though it met the specifications.
 - **Issue:** Is a "complete satisfaction" clause measured by the buyer's actual satisfaction or by a reasonable person's?
-- **Holding:** The objective standard applied. The question was whether a reasonable person would be satisfied, not whether GM actually was. The siding was a functional wall for a factory, so the objective standard applied, even though it involved some appearance.
+- **Holding:** By a reasonable person's satisfaction, not the buyer's actual satisfaction. The objective standard applied. The question was whether a reasonable person would be satisfied, not whether GM actually was. The siding was a functional wall for a factory, so the objective standard applied, even though it involved some appearance.
 - **Takeaway:** When a satisfaction clause concerns commercial quality or fitness rather than personal taste, the objective reasonable-person standard applies.
 
 ### Reading: Warranties (CB 551–552)
@@ -574,7 +576,7 @@
 **Case: Locke v. Warner Bros.** (Cal. Ct. App. 1997)
 - **Facts:** After her split from Clint Eastwood, Sondra Locke got a $1.5 million "development deal" with Warner. Warner paid the money but had discretion to reject her projects. Evidence showed Warner never intended to use her. Eastwood had secretly reimbursed Warner for the deal.
 - **Issue:** Does a studio with discretion to reject a party's projects breach the implied covenant of good faith by refusing to consider them at all?
-- **Holding:** Summary judgment for Warner reversed. Even a contract that gives a party subjective creative discretion requires that discretion to be exercised honestly and in good faith. A categorical refusal to consider her proposals on their merits, while just going through the motions, would breach the implied covenant. Paying the guaranteed money didn't fully perform the contract. Locke also bargained for the opportunity to develop projects and advance her career.
+- **Holding:** Yes, it can. Summary judgment for Warner reversed. Even a contract that gives a party subjective creative discretion requires that discretion to be exercised honestly and in good faith. A categorical refusal to consider her proposals on their merits, while just going through the motions, would breach the implied covenant. Paying the guaranteed money didn't fully perform the contract. Locke also bargained for the opportunity to develop projects and advance her career.
 - **Takeaway:** Even subjective discretion must be exercised honestly and in good faith, so refusing to consider a party's proposals on their merits can breach the implied covenant.
 
 **Rule: Bad-faith termination.** An employer may fire an at-will employee for any reason, but firing an employee in bad faith to avoid paying commissions for work already done breaches the implied covenant of good faith.
@@ -582,7 +584,7 @@
 **Case: Geysen v. Securitas Security Services** (Conn. 2016)
 - **Facts:** Geysen, an at-will salesperson, was fired shortly before large commissions would have been paid. His contract said commissions were paid only on amounts invoiced before termination.
 - **Issue:** Is a commission cutoff at termination enforceable, and can firing an at-will employee to avoid paying commissions breach the implied covenant?
-- **Holding:** The commission cutoff was enforceable. It didn't violate the wage statute (§ 31-72) or public policy, because under the contract's express terms he hadn't earned the unpaid commissions. He could pursue a claim for breach of the implied covenant. An employer may fire an at-will employee, but it may not fire someone in bad faith to avoid paying commissions the employee reasonably expected for work already done (following *Fortune v. NCR*, Mass. 1977).
+- **Holding:** Yes to both. The commission cutoff was enforceable. It didn't violate the wage statute (§ 31-72) or public policy, because under the contract's express terms he hadn't earned the unpaid commissions. He could pursue a claim for breach of the implied covenant. An employer may fire an at-will employee, but it may not fire someone in bad faith to avoid paying commissions the employee reasonably expected for work already done (following *Fortune v. NCR*, Mass. 1977).
 - **Takeaway:** An employer may fire an at-will employee but breaches the implied covenant of good faith if it fires the employee to avoid paying earned commissions.
 
 ---
@@ -614,9 +616,9 @@
 - Dictionaries are not extrinsic evidence. Textualist courts use them.
 
 **Case: Prochazka v. Bee-Three Development, LLC** (Ark. Ct. App. 2015)
-- **Facts:** A land purchase agreement let the buyer terminate "in its sole and absolute discretion" if the property was "not suitable for Buyer's intended use." The clause sat inside the article on inspecting the property. The buyer (Bee-Three) terminated during the inspection period because its undisclosed prospective tenant backed out, not because of anything wrong with the property. It sued to recover its $7,000 earnest money. The trial court granted it summary judgment, reading the clause as an absolute right to terminate.
+- **Facts:** A land purchase agreement let the buyer terminate "in its sole and absolute discretion" if the property was "not suitable for Buyer's intended use." The clause sat inside the article on inspecting the property. The buyer (Bee-Three) terminated during the inspection period because its undisclosed prospective tenant backed out, not because of anything wrong with the property. Bee-Three sued to recover its $7,000 earnest money. The trial court granted Bee-Three summary judgment, reading the clause as an absolute right to terminate.
 - **Issue:** Was a clause letting the buyer terminate "in its sole and absolute discretion" unambiguous?
-- **Holding:** Reversed. The clause was ambiguous, so summary judgment was improper. Read as a whole, its placement in the inspection article, the contract's other termination clauses (each tied to the subject of its own section), and the undefined term "intended use" made it reasonable to read the discretion as limited to inspection-related grounds. By contrast, *Harris Corp. v. Giesting* held a standalone "termination for convenience" clause unambiguous.
+- **Holding:** No. The clause was ambiguous, so summary judgment was improper, and the court reversed. Read as a whole, its placement in the inspection article, the contract's other termination clauses (each tied to the subject of its own section), and the undefined term "intended use" made it reasonable to read the discretion as limited to inspection-related grounds. By contrast, *Harris Corp. v. Giesting* held a standalone "termination for convenience" clause unambiguous.
 - **Takeaway:** A clause's placement and the contract's structure can make an apparently absolute term ambiguous.
 
 ---
@@ -635,9 +637,9 @@
 - The parties' later conduct is evidence of what they meant.
 
 **Case: Taylor v. State Farm Mutual Automobile Insurance Co.** (Ariz. 1993)
-- **Facts:** Taylor caused an accident and was hit with a judgment above his policy limits. He signed a release with State Farm settling his claims under the policy. He later sued State Farm for bad faith (failing to settle within limits). State Farm said the release covered the bad-faith claim. Taylor offered evidence from the negotiations that it didn't.
+- **Facts:** Taylor caused an accident and was hit with a judgment above his policy limits. He signed a release with State Farm settling his claims with the insurer, under the policy. He later sued State Farm for bad faith (failing to settle within limits in the claim against him by another party in the accident). State Farm said the release meant that Taylor gave up the ability to make the bad-faith claim. Taylor offered evidence from the negotiations that it didn't.
 - **Issue:** May a court consider extrinsic evidence of the parties' negotiations to interpret a release that seems clear on its face?
-- **Holding:** Arizona follows Corbin. The judge first considers the offered evidence and asks whether the language is "reasonably susceptible" to the proposed meaning. If it is, the evidence comes in. Here the release language seemed broad on its face, but read in light of the evidence it was reasonably susceptible to Taylor's reading that it did not release the bad-faith claim. The trial court properly admitted the evidence, and the jury's finding for Taylor on the release issue stood.
+- **Holding:** Yes. Arizona follows Corbin. The judge first considers the offered evidence and asks whether the language is "reasonably susceptible" to the proposed meaning. If it is, the evidence comes in. Here the release language seemed broad on its face, but read in light of the evidence it was reasonably susceptible to Taylor's reading that it did not release the bad-faith claim. The trial court properly admitted the evidence, and the jury's finding for Taylor on the release issue stood.
 - **Takeaway:** The judge considers the offered extrinsic evidence first and admits it if the language is reasonably susceptible to the proposed meaning, without a preliminary finding of ambiguity.
 
 ### Reading: Contextualist Methodology (CB 406–418) (Frigaliment)
@@ -647,7 +649,7 @@
 **Case: Frigaliment Importing Co. v. B.N.S. International Sales** (S.D.N.Y. 1960)
 - **Facts:** A Swiss buyer ordered "U.S. Fresh Frozen Chicken, Grade A" in two sizes (1½–2 lb and 2½–3 lb). The buyer meant young broilers and fryers. The seller, new to the poultry trade, shipped stewing chickens ("fowl") in the larger size. "Chicken" can mean either.
 - **Issue:** Does "chicken" in the contract mean only young broilers and fryers, or does it include stewing chickens?
-- **Holding:** For the seller. The plaintiff bears the burden of proving that "chicken" was used in its narrower sense, and it failed to carry it. The seller's meaning matched the dictionary, the regulations, and market realities. The court weighed, in order: (1) The contract itself: Two weight classes, but nothing in the text forced both to be young chickens. "A contract for 'apples' of two different sizes could be filled with different kinds of apples."; (2) Negotiations: The cables were in German and English. The buyer used the English word "chicken" because it was supposedly more precise. That proved little; (3) Trade usage: It binds a party new to the trade only if they actually knew it, or the usage was so notorious that knowledge can be presumed (*Walls v. Bailey*). The evidence was conflicting, and the buyer's own witnesses protected themselves by saying "broiler."; (4) Regulations: The contract referred to USDA grading, and the USDA definition of chicken included stewing chickens; (5) Market price: The price was below the market price for broilers, so the seller could reasonably think it was selling fowl; (6) Course of performance: The buyer accepted the first shipment and then ordered more.
+- **Holding:** It includes stewing chickens. The buyer didn't prove the narrower meaning, so the term covered stewing chickens and the court ruled for the seller. The plaintiff bears the burden of proving that "chicken" was used in its narrower sense, and it failed to carry it. The seller's meaning matched the dictionary, the regulations, and market realities. The court weighed, in order: (1) The contract itself: Two weight classes, but nothing in the text forced both to be young chickens. "A contract for 'apples' of two different sizes could be filled with different kinds of apples."; (2) Negotiations: The cables were in German and English. The buyer used the English word "chicken" because it was supposedly more precise. That proved little; (3) Trade usage: It binds a party new to the trade only if they actually knew it, or the usage was so notorious that knowledge can be presumed (*Walls v. Bailey*). The evidence was conflicting, and the buyer's own witnesses protected themselves by saying "broiler."; (4) Regulations: The contract referred to USDA grading, and the USDA definition of chicken included stewing chickens; (5) Market price: The price was below the market price for broilers, so the seller could reasonably think it was selling fowl; (6) Course of performance: The buyer accepted the first shipment and then ordered more.
 - **Takeaway:** The party arguing for a narrower meaning of a term bears the burden of proving it, and subjective intent counts only if it matches an objective meaning.
 
 **Rule: UCC § 1-303 hierarchy.** Express terms control over course of performance (this contract), which controls over course of dealing (past contracts between the parties), which controls over usage of trade (the industry).
@@ -668,7 +670,7 @@
 **Case: C & J Fertilizer, Inc. v. Allied Mutual Insurance Co.** (Iowa 1975)
 - **Facts:** C & J's burglary policies defined "burglary" to require visible marks of forcible entry "upon . . . the exterior of the premises at the place of such entry." Thieves left truck tire tracks and broke an interior door with tools, but the outer plexiglass door could be forced open without leaving marks. Loss: about $10,000 of chemicals. When the coverage was sold, the agent said only that there had to be visible evidence of a burglary (that is, not an inside job). The policy was mailed afterward. The insured's president, a farmer with a high school education, never read the fine-print definition. The agent himself was surprised by the denial. The trial court found the definition unambiguous and ruled for the insurer.
 - **Issue:** Is the insured bound by a fine-print definition of burglary that defeats coverage for an actual third-party burglary?
-- **Holding:** Reversed (5–4). The court applied the doctrine of reasonable expectations: "The objectively reasonable expectations of applicants and intended beneficiaries regarding the terms of insurance contracts will be honored even though painstaking study of the policy provisions would have negated those expectations." An ordinary insured would expect coverage for a real third-party burglary. The court also relied on implied warranty and unconscionability (R2 § 237 cmt. f, Tentative Draft, which became § 211).
+- **Holding:** No. Reversed (5–4). The court applied the doctrine of reasonable expectations: "The objectively reasonable expectations of applicants and intended beneficiaries regarding the terms of insurance contracts will be honored even though painstaking study of the policy provisions would have negated those expectations." An ordinary insured would expect coverage for a real third-party burglary. The court also relied on implied warranty and unconscionability (R2 § 237 cmt. f, Tentative Draft, which became § 211).
 - **Takeaway:** In insurance and other form contracts, courts honor the insured's objectively reasonable expectations even against unambiguous fine print.
 
 **Rule: Standards of meaning (R2 § 201).**
@@ -679,7 +681,7 @@
 **Case: Joyner v. Adams** (N.C. Ct. App. 1987)
 - **Facts:** A commercial lease amendment required the lessee, a developer, to have the lots "developed" by a deadline or pay retroactively increased rent. The lessee had put in the infrastructure (streets, water, sewer) on every lot but hadn't built buildings on all of them. The lessor said "developed" meant buildings.
 - **Issue:** How should a court resolve a dispute when the parties attached different meanings to "developed"?
-- **Holding:** The trial court shouldn't have resolved the dispute by construing the term against the drafter. Where each party attached a different meaning, the court must apply R2 § 201: did either party know or have reason to know the other's meaning? The case was remanded for those findings.
+- **Holding:** By applying R2 § 201, not by construing the term against the drafter. The trial court shouldn't have resolved the dispute by construing the term against the drafter. Where each party attached a different meaning, the court must apply R2 § 201: did either party know or have reason to know the other's meaning? The case was remanded for those findings.
 - **Takeaway:** When the parties attached different meanings to a term, the court must apply R2 § 201 (who knew or had reason to know the other's meaning) before resorting to construing against the drafter.
 
 ---
@@ -720,7 +722,7 @@
 **Case: Thompson v. Libby** (Minn. 1885)
 - **Facts:** A signed writing for the sale of logs covered the parties, goods, price ($10 per thousand feet), and payment. It said nothing about quality. The buyer (Libby) tried to prove an oral warranty of quality made at the time of sale. There was no claim of fraud and no request for reformation.
 - **Issue:** Can a buyer prove an oral warranty of quality that isn't in a written sales contract?
-- **Holding:** Excluded. The writing was complete on its face, so it's conclusively presumed to hold the whole agreement. The rule "forbids to add by parol where the writing is silent, as well as to vary where it speaks." A warranty is part of the sale, not a collateral agreement on a "distinct subject."
+- **Holding:** No, the evidence was excluded. The writing was complete on its face, so it's conclusively presumed to hold the whole agreement. The rule "forbids to add by parol where the writing is silent, as well as to vary where it speaks." A warranty is part of the sale, not a collateral agreement on a "distinct subject."
 - **Takeaway:** A writing that is complete on its face is conclusively presumed fully integrated, so an oral warranty can't be added.
 
 **Rule: Collateral oral agreements (three conditions).** An oral agreement may vary a written contract only if:
@@ -731,7 +733,7 @@
 **Case: Mitchill v. Lath** (N.Y. 1928)
 - **Facts:** The Laths sold Mrs. Mitchill their farm. They orally promised to remove an unsightly icehouse that they owned on a neighbor's land across the road. She signed a detailed written contract of sale that said nothing about the icehouse, took the deed, and spent money improving the property. The Laths never removed the icehouse.
 - **Issue:** Can a buyer prove the seller's oral promise to remove an icehouse that isn't in the written contract of sale?
-- **Holding:** Excluded. Condition 1 was met. Condition 2 was doubtful (a detailed writing may imply that the sellers have no other obligations). Condition 3 failed: the promise was "so clearly connected with the principal transaction as to be part and parcel of it," so the parties would have put it in the contract. Judgment for Mitchill was reversed.
+- **Holding:** No, the evidence was excluded. Condition 1 was met. Condition 2 was doubtful (a detailed writing may imply that the sellers have no other obligations). Condition 3 failed: the promise was "so clearly connected with the principal transaction as to be part and parcel of it," so the parties would have put it in the contract. Judgment for Mitchill was reversed.
 - **Takeaway:** A collateral oral agreement may vary a written contract only if it is collateral in form, doesn't contradict the writing, and is not one the parties would ordinarily be expected to put in the writing.
 
 ---
@@ -743,9 +745,10 @@
 **Rule: Fraud exception (narrow view).** The fraud exception to the parol evidence rule applies only when the fraud doesn't relate directly to the subject of the contract. An oral representation that directly contradicts the express written terms is barred. Most courts also don't let promissory estoppel get around the parol evidence rule.
 
 **Case: Sherrodd, Inc. v. Morrison-Knudsen Co.** (Mont. 1991)
-- **Facts:** An earthwork subcontractor bid $97,500, based on an alleged pre-bid statement that the job involved 25,000 cubic yards. It started work, then found the job was roughly double that. It signed the written subcontract only after (allegedly) being threatened with nonpayment for work already done and promised that extra pay would be worked out. The subcontract said "LS" (lump sum) for $97,500. It said the subcontractor had satisfied itself "by examination" about the quantity of materials. It had a merger clause, a no-oral-modification term, and required changes to be in signed writings.
+Army Corps of Engineers (owner) → Morrison-Knudsen and Schlekeway (general contractors) → COP (subcontractor) → Sherrodd (COP's subcontractor)
+- **Facts:** Morrison-Knudsen was a general contractor on an Army housing project. COP was a subcontractor on the project, and COP hired Sherrodd to do the earthwork. Sherrodd says a Morrison-Knudsen representative told it the job was 25,000 cubic yards of dirt, so it bid $97,500 ($3.90 per cubic yard). Sherrodd started work before signing a contract and found there was about twice that much dirt. Sherrodd then signed a written subcontract with COP. It says it signed only because COP threatened not to pay for work already done and promised to work out extra pay later. The subcontract said: (1) Sherrodd would be paid a lump sum of $97,500 for the whole job; (2) Sherrodd had examined the site and satisfied itself about the quantity of dirt; (3) the writing was the whole agreement, and no oral agreement before or after signing could change it; and (4) any changes had to be in a signed writing. Sherrodd never got the extra pay and sued, claiming fraud and breach of good faith.
 - **Issue:** Does the fraud exception to the parol evidence rule admit oral representations that contradict the written subcontract?
-- **Holding:** Summary judgment for the defendants. The fraud exception applies only when the fraud doesn't relate directly to the subject of the contract. When an oral representation directly contradicts the express written terms, the PER applies. The later promise of extra pay failed the modification statute (a written or executed oral agreement was required). The good-faith claim failed because no express term was breached.
+- **Holding:** No. Summary judgment for the defendants. The fraud exception applies only when the fraud doesn't relate directly to the subject of the contract. When an oral representation directly contradicts the express written terms, the PER applies. The later promise of extra pay failed the modification statute (a written or executed oral agreement was required). The good-faith claim failed because no express term was breached.
 - **Takeaway:** Under the narrow view, the fraud exception to the parol evidence rule doesn't admit oral representations that directly contradict the express written terms.
 
 **Rule: Agreement, usage, and course of performance under the UCC.**
@@ -756,7 +759,7 @@
 **Case: Nanakuli Paving & Rock Co. v. Shell Oil Co.** (9th Cir. 1981)
 - **Facts:** A long-term asphalt supply contract set the price at "Shell's Posted Price at time of delivery" and said nothing about price protection. In the Hawaii paving trade, suppliers routinely price protected pavers, holding the old price for tonnage the paver had already committed to fixed-price government bids. Shell had price protected Nanakuli twice before (1970, 1971). After the 1973 oil embargo, Shell's new management raised the price from $44 to $76 with no notice and no protection.
 - **Issue:** Can trade usage and course of performance require price protection under a contract that set the price at "Shell's Posted Price at time of delivery"?
-- **Holding:** Jury verdict for Nanakuli reinstated. The relevant trade is the Hawaii asphaltic paving trade, not just asphalt suppliers. A party is bound by usages of its own trade, and by local business practices it knew or should have known. A jury could find a usage of trade of price protection, and that Shell's two earlier protections were a course of performance, not one-time waivers. Usage can cut down an express term without negating it, as long as it doesn't "swallow it entirely." Alternatively, good faith (UCC § 1-203, now § 1-304) required advance notice and price protection, because those were the trade's commercial standards.
+- **Holding:** Yes. Jury verdict for Nanakuli reinstated. The relevant trade is the Hawaii asphaltic paving trade, not just asphalt suppliers. A party is bound by usages of its own trade, and by local business practices it knew or should have known. A jury could find a usage of trade of price protection, and that Shell's two earlier protections were a course of performance, not one-time waivers. Usage can cut down an express term without negating it, as long as it doesn't "swallow it entirely." Alternatively, good faith (UCC § 1-203, now § 1-304) required advance notice and price protection, because those were the trade's commercial standards.
 - **Takeaway:** Usage of trade and course of performance can become part of the agreement and qualify an express term, as long as they don't negate it entirely.
 
 ---
@@ -788,9 +791,9 @@
 5. **One-sided conditions:** A condition that protects only one party can be waived by that party alone. A condition for both parties can't be waived unilaterally.
 
 **Case: Oppenheimer & Co. v. Oppenheim, Appel, Dixon & Co.** (N.Y. 1995)
-- **Facts:** A sublease letter agreement said that if the plaintiff didn't deliver the prime landlord's written consent to the tenant's work by the (extended) deadline, the agreement would be "null and void." The parties would not sign the sublease "unless and until" the condition was met. On the deadline the plaintiff only phoned to say consent had been obtained. The written consent arrived 23 days late. The defendant walked away. The jury found substantial performance and awarded $1.2 million.
+- **Facts:** Oppenheimer (the plaintiff) was a tenant who wanted to sublease its old office space to Oppenheim (the defendant). They signed a letter agreement saying there would be no sublease "unless and until" Oppenheimer delivered the prime landlord's written consent to Oppenheim's planned construction by a deadline. If it didn't, the deal would be "null and void." On the deadline, Oppenheimer's lawyer only called to say the landlord had consented. Oppenheim called off the deal the next day, and the written consent arrived 23 days late. Oppenheimer sued for breach of contract. The jury found substantial performance and awarded it $1.2 million.
 - **Issue:** Does substantial performance satisfy an express condition requiring written consent by a deadline?
-- **Holding:** Reversed. This was an unambiguous express condition precedent, so it required literal performance. Substantial performance doesn't apply to express conditions. There was no forfeiture to excuse: the plaintiff hadn't spent anything in reliance on this sublease, and its $1 million licensing fee to the landlord wasn't lost. Substantial performance is a question for the judge when the inferences are certain.
+- **Holding:** No. Reversed. This was an unambiguous express condition precedent, so it required literal performance. Substantial performance doesn't apply to express conditions. There was no forfeiture to excuse: the plaintiff hadn't spent anything in reliance on this sublease, and its $1 million licensing fee to the landlord wasn't lost. Substantial performance is a question for the judge when the inferences are certain.
 - **Takeaway:** An express condition requires strict compliance, so substantial performance doesn't satisfy it, and relief comes only through an excuse such as forfeiture.
 
 **Rule: Equitable relief from forfeiture of a renewal option.** Equity may relieve a tenant in possession who missed the deadline to exercise a renewal option if the default was mere inadvertence, the forfeiture is out of proportion to the fault, and the landlord wasn't prejudiced. Courts almost never give this relief for options to purchase real estate.
@@ -798,7 +801,7 @@
 **Case: J.N.A. Realty Corp. v. Cross Bay Chelsea, Inc.** (N.Y. 1977)
 - **Facts:** A restaurant tenant had paid $155,000 for the business and lease and made improvements. It negligently missed the deadline to send written notice exercising a 24-year renewal option. It sent notice about 5 months late. The landlord, which had sent reminders about other obligations but not this one, refused to renew.
 - **Issue:** Can equity relieve a tenant who negligently missed the deadline to exercise a lease renewal option?
-- **Holding:** Equity may relieve a tenant in possession from forfeiting a renewal option when the default was "mere venial inattention" (not willful or grossly negligent), the forfeiture (improvements, goodwill of a long-standing location) is out of proportion to the fault, and the landlord was not prejudiced. The case was remanded to let the landlord prove prejudice.
+- **Holding:** Yes. Equity may relieve a tenant in possession from forfeiting a renewal option when the default was "mere venial inattention" (not willful or grossly negligent), the forfeiture (improvements, goodwill of a long-standing location) is out of proportion to the fault, and the landlord was not prejudiced. The case was remanded to let the landlord prove prejudice.
 - **Takeaway:** Equity may relieve a tenant from forfeiting a renewal option missed through mere inadvertence if the forfeiture is disproportionate and the landlord isn't prejudiced.
 
 ---
@@ -817,7 +820,7 @@
 **Case: Jacob & Youngs, Inc. v. Kent** (N.Y. 1921)
 - **Facts:** The contract for a $77,000 country house specified "wrought-iron pipe of Reading manufacture." Through the plumbing subcontractor's oversight, much of the pipe was made by other manufacturers. It was identical in quality, appearance, market value, and cost. Fixing it meant demolishing finished walls. The architect refused the final certificate. Kent refused to pay the $3,483.46 balance.
 - **Issue:** Must the owner pay when the builder used a different brand of pipe of identical quality, and if so, how are damages measured?
-- **Holding:** For the builder. An omission "both trivial and innocent" doesn't breach a condition, so there's no forfeiture. It's "atoned for" by damages. When replacement cost is "grossly and unfairly out of proportion to the good to be attained," damages are the difference in value, here "nominal or nothing." The court reasoned: Whether a promise is a condition depends "partly on justice and partly on presumable intention."; "The willful transgressor must accept the penalty of his transgression."; Forfeiture is especially harsh when the work is "united to the land" and can't be returned; Parties can make any term a condition by "apt and certain words." The law just won't presume it; Materiality is "a question of degree." It goes to the jury if the facts are in doubt.
+- **Holding:** Yes, the owner must pay, and damages are the difference in value, not the cost of replacement. An omission "both trivial and innocent" doesn't breach a condition, so there's no forfeiture. It's "atoned for" by damages. When replacement cost is "grossly and unfairly out of proportion to the good to be attained," damages are the difference in value, here "nominal or nothing." The court reasoned: Whether a promise is a condition depends "partly on justice and partly on presumable intention."; "The willful transgressor must accept the penalty of his transgression."; Forfeiture is especially harsh when the work is "united to the land" and can't be returned; Parties can make any term a condition by "apt and certain words." The law just won't presume it; Materiality is "a question of degree." It goes to the jury if the facts are in doubt.
 - **Takeaway:** A trivial and innocent deviation is not a failure of a constructive condition, so the builder recovers the price less damages measured by the difference in value when repair cost is grossly disproportionate.
 
 ---
@@ -845,7 +848,7 @@
 **Case: Sackett v. Spindler** (Cal. Ct. App. 1967)
 - **Facts:** Sackett agreed to buy all the stock of a newspaper company for $85,000. He paid about $26,000 on time. His check for the $59,000 balance bounced. Spindler gave repeated extensions and written notice. Sackett kept missing deadlines, then proposed paying over time through a "liquidating trust." Spindler declared "there will be no sale," then resold the stock for far less and sued.
 - **Issue:** Was the seller justified in treating the buyer's repeated failures to pay as a total breach and ending the contract?
-- **Holding:** Spindler was justified in treating Sackett's breach as total. Even though Sackett had partly performed and kept saying he was willing to pay, his performance was extremely uncertain and his failure was grossly negligent or willful. So Spindler's termination wasn't a wrongful repudiation, and Spindler recovered damages.
+- **Holding:** Yes. Spindler was justified in treating Sackett's breach as total. Even though Sackett had partly performed and kept saying he was willing to pay, his performance was extremely uncertain and his failure was grossly negligent or willful. So Spindler's termination wasn't a wrongful repudiation, and Spindler recovered damages.
 - **Takeaway:** An injured party may treat a breach as total and terminate when the other party's future performance is highly uncertain and its failure is willful or grossly negligent.
 
 **Rule: Anticipatory repudiation.**
@@ -863,7 +866,7 @@
 **Case: Truman L. Flatt & Sons Co. v. Schupf** (Ill. App. Ct. 1995)
 - **Facts:** A buyer agreed to buy land for $160,000. The contract was contingent on rezoning, and if rezoning was denied the contract was "voidable at Buyer's option." Facing opposition, the buyer withdrew its rezoning request. It then wrote that it was "still interested" but offered $142,500 and asked if this "revision in the contract" was acceptable. The sellers declined. Two weeks later the buyer said it would proceed at the original price. The sellers said the contract was "voided."
 - **Issue:** Was the buyer's letter offering a lower price an anticipatory repudiation, and if so, was it retracted in time?
-- **Holding:** Summary judgment for the sellers reversed. First, the letter wasn't a clear and unequivocal repudiation. At most it implied one ambiguously. A request to modify isn't a repudiation. Second, even if it was a repudiation, the buyer retracted it in time. The sellers hadn't materially changed position (no other sale, offers, or talks) and hadn't told the buyer they treated the contract as ended.
+- **Holding:** No, the letter wasn't a repudiation, and even if it was, yes, it was retracted in time. Summary judgment for the sellers reversed. First, the letter wasn't a clear and unequivocal repudiation. At most it implied one ambiguously. A request to modify isn't a repudiation. Second, even if it was a repudiation, the buyer retracted it in time. The sellers hadn't materially changed position (no other sale, offers, or talks) and hadn't told the buyer they treated the contract as ended.
 - **Takeaway:** An anticipatory repudiation must be clear and unequivocal, a request to modify isn't one, and a repudiation can be retracted until the other side materially relies or communicates that it treats it as final.
 
 ---
@@ -890,7 +893,7 @@
 **Case: Dodson v. Shrader** (Tenn. 1992)
 - **Facts:** A 16-year-old bought a used truck for $4,900. Nobody asked his age and he didn't lie about it. He drove it until the engine blew, and a hit-and-run driver later damaged it. He tried to return it, now worth $500, for a full refund.
 - **Issue:** When a minor disaffirms a purchase, must the seller give a full refund, or can it offset the minor's use and the item's depreciation?
-- **Holding:** Tennessee adopted a modified use-and-depreciation rule. If the minor wasn't overreached, there was no undue influence, the deal was fair and reasonable, and the minor paid for and used the item, then the seller may offset reasonable compensation for use, depreciation, and willful or negligent damage.
+- **Holding:** The seller can offset use and depreciation; a full refund isn't required. Tennessee adopted a modified use-and-depreciation rule. If the minor wasn't overreached, there was no undue influence, the deal was fair and reasonable, and the minor paid for and used the item, then the seller may offset reasonable compensation for use, depreciation, and willful or negligent damage.
 - **Takeaway:** A minor can back out of a contract and get their money back. But if the deal was fair and the seller didn't take advantage of them, the minor can't get a full refund.
 
 **Rule: Mental incapacity (R2 §§ 13, 15, 16).**
@@ -904,7 +907,7 @@
 **Case: Sparrow v. Demonico** (Mass. 2012)
 - **Facts:** At a day-long mediation over the family home, Susan Demonico was crying, slurring her words without having had alcohol, and "not thinking rationally." She had stopped taking Zoloft. She authorized her lawyer to sign a $100,000 settlement, then backed out.
 - **Issue:** Can a temporary emotional condition establish incapacity to enter a settlement, and what evidence is needed to prove it?
-- **Holding:** Incapacity doesn't require a permanent or long-standing illness, so a temporary condition can qualify. But medical or expert evidence is required to show that the condition interfered with her understanding or her ability to act reasonably. Lay testimony about her emotional state wasn't enough, so the settlement was enforced.
+- **Holding:** Yes, but only with medical or expert evidence. Incapacity doesn't require a permanent or long-standing illness, so a temporary condition can qualify. But medical or expert evidence is required to show that the condition interfered with her understanding or her ability to act reasonably. Lay testimony about her emotional state wasn't enough, so the settlement was enforced.
 - **Takeaway:** Incapacity can rest on a temporary condition, but it must be proved with medical or expert evidence.
 
 **Rule: Duress (R2 §§ 174–176).**
@@ -922,7 +925,7 @@
 **Case: Totem Marine Tug & Barge, Inc. v. Alyeska Pipeline Service Co.** (Alaska 1978)
 - **Facts:** Alyeska misrepresented the cargo (about 7,000 tons instead of about 2,000), delayed Totem, and then terminated the contract without giving a reason. It owed Totem $260,000–$300,000. Knowing Totem faced bankruptcy without immediate cash, Alyeska withheld payment of the acknowledged debt. Totem accepted $97,500 and signed a release.
 - **Issue:** Can a release be avoided for economic duress when the other party withheld an admitted debt from a creditor facing bankruptcy?
-- **Holding:** Summary judgment reversed. If proved, these facts are economic duress: a wrongful act (not necessarily illegal), no reasonable alternative (suing would take too long), and inducement. The release would be voidable.
+- **Holding:** Yes, if the facts are proved. Summary judgment reversed. If proved, these facts are economic duress: a wrongful act (not necessarily illegal), no reasonable alternative (suing would take too long), and inducement. The release would be voidable.
 - **Takeaway:** Wrongfully withholding an admitted debt from a party facing bankruptcy to force a low settlement can be economic duress that makes the release voidable.
 
 ---
@@ -947,7 +950,7 @@
 **Case: Odorizzi v. Bloomfield School District** (Cal. Ct. App. 1966)
 - **Facts:** A teacher was arrested, questioned, and released after 40 hours without sleep. The superintendent and principal came to his apartment, told him to resign immediately, and said there was no time to consult a lawyer. If he resigned, there'd be no publicity. If not, he'd be dismissed publicly. He resigned. The charges were later dismissed, and the district refused to reinstate him.
 - **Issue:** Can a teacher's resignation, obtained under pressure right after his arrest, be rescinded?
-- **Holding:** There was no duress or menace: threatening lawful action (dismissal proceedings) in good faith isn't unlawful. There was no fraud: there was no misrepresentation, and an employer–employee relationship isn't confidential. There was no mistake: a wrong guess about future events isn't a mistake. But he stated a claim for undue influence: he was susceptible (exhausted, distressed), and the pressure hit most of the seven factors.
+- **Holding:** Yes, for undue influence, but not for duress, fraud, or mistake. There was no duress or menace: threatening lawful action (dismissal proceedings) in good faith isn't unlawful. There was no fraud: there was no misrepresentation, and an employer–employee relationship isn't confidential. There was no mistake: a wrong guess about future events isn't a mistake. But he stated a claim for undue influence: he was susceptible (exhausted, distressed), and the pressure hit most of the seven factors.
 - **Takeaway:** Undue influence exists when excessive pressure is applied to a person who is unduly susceptible to it, making the resulting agreement voidable.
 
 **Rule: Economic duress (California).** a wrongful act (not necessarily illegal, but done in bad faith or for a coercive purpose; ordinary business arrangements don't qualify), no reasonable alternative, and causation.
@@ -955,7 +958,7 @@
 **Case: Martinez-Gonzalez v. Elkhorn Packing Co.** (9th Cir. 2022)
 - **Facts:** A migrant H-2A farmworker signed an arbitration agreement in a stack of hiring papers at an after-work orientation in a hotel parking lot. He was tired and hungry, and supervisors rushed workers through the line. The agreement was in Spanish and could be revoked within 10 days. No one said signing was required, but he believed it was.
 - **Issue:** Was an arbitration agreement signed in rushed hiring paperwork voidable for economic duress or undue influence?
-- **Holding:** The agreement was enforceable. There was no economic duress: the employer committed no wrongful act, and he had reasonable alternatives (ask questions, decline, revoke). There was no undue influence: he wasn't unduly susceptible, so the pressure would have had to be extraordinary, and it wasn't.
+- **Holding:** No. The agreement was enforceable. There was no economic duress: the employer committed no wrongful act, and he had reasonable alternatives (ask questions, decline, revoke). There was no undue influence: he wasn't unduly susceptible, so the pressure would have had to be extraordinary, and it wasn't.
 - **Takeaway:** Economic duress requires a wrongful act and no reasonable alternative, and undue influence requires real susceptibility or extraordinary pressure, so rushed hiring paperwork alone isn't enough.
 
 ### Reading: CB 632–657 (Syester; Hill)
@@ -967,7 +970,7 @@
 **Case: Syester v. Banta** (Iowa 1965)
 - **Facts:** A lonely, elderly widow bought 4,057 hours of Arthur Murray dance lessons for about $29,000. Instructors trained in high-pressure "emotional selling" told her she would become a professional dancer and gave her medals she hadn't earned. When she sued, the studio rehired her favorite instructor to talk her into firing her lawyer and signing a release in exchange for a $6,090 refund.
 - **Issue:** Can sales statements and a release obtained from an elderly customer be avoided for fraud?
-- **Holding:** The jury could find the releases were obtained by fraud (a release is itself a contract that can be avoided), and that the sales involved actionable fraud rather than opinion or puffing, given her special susceptibility (R2 § 169). $14,300 actual and $40,000 punitive damages were affirmed.
+- **Holding:** Yes. The jury could find the releases were obtained by fraud (a release is itself a contract that can be avoided), and that the sales involved actionable fraud rather than opinion or puffing, given her special susceptibility (R2 § 169). $14,300 actual and $40,000 punitive damages were affirmed.
 - **Takeaway:** Statements of opinion can be actionable fraud when made to an especially susceptible person, and a release obtained by fraud can be avoided.
 
 **Rule: Nondisclosure (R2 § 161).** Staying silent counts as asserting that a fact doesn't exist only when the party knows that disclosure is needed:
@@ -984,7 +987,7 @@
 **Case: Hill v. Jones** (Ariz. Ct. App. 1986)
 - **Facts:** Sellers of a house knew of past termite infestation and unrepaired damage. They had renewed a termite guarantee every year. They said nothing to the buyers, the realtor, or the inspector. When the buyer asked about a "ripple" in the floor, the seller said it was water damage (a half-truth). The contract had an integration clause and said the buyer had investigated the premises.
 - **Issue:** Did home sellers have a duty to disclose known termite damage, and does an integration clause bar the buyers' fraud claim?
-- **Holding:** Summary judgment for the sellers reversed. The integration clause can't shield fraud. Materiality, the buyer's diligence, and inducement were jury questions.
+- **Holding:** Yes, the sellers had a duty to disclose, and no, the integration clause doesn't bar the fraud claim. Summary judgment for the sellers reversed. The integration clause can't shield fraud. Materiality, the buyer's diligence, and inducement were jury questions.
 - **Takeaway:** A home seller must disclose known facts that materially affect the property's value and aren't readily observable or known to the buyer, and an integration clause doesn't bar a fraud claim.
 
 ---
@@ -997,7 +1000,7 @@
 **Case: Williams v. Walker-Thomas Furniture Co.** (D.C. Cir. 1965)
 - **Facts:** A furniture store sold goods on installment "leases." Under its add-on (cross-collateral) clause, every payment was spread pro rata across all items ever bought, so the store kept a security interest in everything until the entire balance was paid. Williams, a mother of seven living on a $218/month government stipend (which the store knew), bought a $514 stereo and then defaulted. The store sought to repossess everything she had bought since 1957.
 - **Issue:** May a court refuse to enforce an unconscionable installment contract?
-- **Holding:** Remanded. Courts have common-law power to refuse enforcement of an unconscionable contract, even though D.C.'s § 2-302 wasn't yet in force. The trial court must apply the two-part definition.
+- **Holding:** Yes. Remanded. Courts have common-law power to refuse enforcement of an unconscionable contract, even though D.C.'s § 2-302 wasn't yet in force. The trial court must apply the two-part definition.
 - **Takeaway:** Courts may refuse to enforce a contract that was unconscionable when made, meaning an absence of meaningful choice plus terms unreasonably favorable to the other party.
 
 ### Reading: CB 706–738 (Valley Medical; P.M. v. T.B.)
@@ -1023,7 +1026,7 @@
 **Case: Valley Medical Specialists v. Farber** (Ariz. 1999)
 - **Facts:** A pulmonologist's covenant barred him, for 3 years, from practicing any medicine within 5 miles of any of the group's three offices (about 235 square miles). It had no exception for emergencies.
 - **Issue:** Is a physician's covenant not to compete enforceable?
-- **Holding:** Unenforceable. The group had a legitimate interest in referral sources, but not in "owning" patients. 3 years was too long. Patients see a pulmonologist about every 6 months, so a much shorter period would protect the group. "Any medicine" was too broad, and the area was too large. Patients' right to choose their doctor outweighed the group's interest. The court won't rewrite the covenant, and blue-penciling couldn't save it.
+- **Holding:** No, it's unenforceable. The group had a legitimate interest in referral sources, but not in "owning" patients. 3 years was too long. Patients see a pulmonologist about every 6 months, so a much shorter period would protect the group. "Any medicine" was too broad, and the area was too large. Patients' right to choose their doctor outweighed the group's interest. The court won't rewrite the covenant, and blue-penciling couldn't save it.
 - **Takeaway:** A non-compete is unenforceable if it is broader than needed to protect a legitimate interest or if that interest is outweighed by hardship and injury to the public, and courts won't rewrite it.
 
 **Rule: Freedom of contract and public policy.** Courts invalidate a contract on public policy grounds only in cases free from doubt, given the weighty societal interest in freedom of contract.
@@ -1031,7 +1034,7 @@
 **Case: P.M. v. T.B.** (Iowa 2018)
 - **Facts:** An infertile couple hired a gestational surrogate. The embryos came from the intended father's sperm and a donor egg, so the surrogate wasn't genetically related to the children. She was paid for IVF costs and expenses, and the contract stated that payment was for services, not for the child or for giving up parental rights. After the relationship fell apart, she refused to surrender the babies.
 - **Issue:** Is a gestational surrogacy contract unenforceable as against public policy?
-- **Holding:** The contract is enforceable in favor of the biological father. No statute prohibits it. The baby-selling statute exempts surrogacy, and the 72-hour adoption waiting period doesn't apply to a non-genetic carrier. Payment is for gestational services. Public policy invalidation requires a case "free from doubt," given the "weighty societal interest in freedom of contract." Ordinary defenses (fraud, duress, unconscionability) remain available in particular cases.
+- **Holding:** No. The contract is enforceable in favor of the biological father. No statute prohibits it. The baby-selling statute exempts surrogacy, and the 72-hour adoption waiting period doesn't apply to a non-genetic carrier. Payment is for gestational services. Public policy invalidation requires a case "free from doubt," given the "weighty societal interest in freedom of contract." Ordinary defenses (fraud, duress, unconscionability) remain available in particular cases.
 - **Takeaway:** A gestational surrogacy contract is enforceable for the intended biological father because no statute or clear public policy forbids it.
 
 ---
@@ -1061,7 +1064,7 @@
 **Case: Lenawee County Board of Health v. Messerly** (Mich. 1982)
 - **Facts:** The Pickleses bought a three-unit apartment building for $25,500 on a land contract. The contract said: "Purchaser has examined this property and agrees to accept same in its present condition." Days later, raw sewage surfaced. A previous owner had installed an illegal septic system, and the lot was too small for a legal one. The county condemned the property. Neither side knew of the problem.
 - **Issue:** Can buyers rescind a land contract for mutual mistake when the property turned out to have an illegal septic system?
-- **Holding:** There was a mutual mistake about a basic assumption (that the property was fit for habitation and rental income), and it materially affected the exchange. But rescission was denied. Rescission is discretionary, and under § 154(a) the "as is" clause put the risk of the unknown defect on the buyers.
+- **Holding:** No. There was a mutual mistake about a basic assumption (that the property was fit for habitation and rental income), and it materially affected the exchange. But rescission was denied. Rescission is discretionary, and under § 154(a) the "as is" clause put the risk of the unknown defect on the buyers.
 - **Takeaway:** A mutual mistake about a basic assumption permits rescission only if the party seeking it didn't bear the risk, and an "as is" clause can place that risk on the buyer.
 
 **Rule: Mistaken construction bids.** A bidder can get relief from a clerical mistake (not a mistake of judgment) if the mistake is material, the bidder used reasonable care, and the owner can be put back where it was (e.g., *Wil-Fred's*). Compare *Drennan* (Class 12).
@@ -1069,7 +1072,7 @@
 **Case: BMW Financial Services v. Deloach** (Cal. Ct. App. 2017)
 - **Facts:** BMW's collection agency, unaware that BMW had won a $114,677 default judgment, settled the account for $14,000. BMW itself had failed to flag the account as in litigation. BMW discovered the error and repudiated the settlement a month later.
 - **Issue:** Can a creditor rescind a settlement made through its own unilateral mistake?
-- **Holding:** No rescission. BMW bore the risk under § 154(c): it caused its own error, and the other side was innocent. Risk allocation isn't limited to cases where the party neglected a legal duty. Enforcing the settlement wasn't unconscionable under § 153(a). BMW's real loss was modest (the car sold for $25,000), and lost punitive (treble) damages don't count. BMW's delay in repudiating also weighed against it.
+- **Holding:** No. BMW bore the risk under § 154(c): it caused its own error, and the other side was innocent. Risk allocation isn't limited to cases where the party neglected a legal duty. Enforcing the settlement wasn't unconscionable under § 153(a). BMW's real loss was modest (the car sold for $25,000), and lost punitive (treble) damages don't count. BMW's delay in repudiating also weighed against it.
 - **Takeaway:** A party that caused its own unilateral mistake bears the risk of it and can't rescind unless enforcement would be unconscionable.
 
 ---
@@ -1089,7 +1092,7 @@
 **Case: Hemlock Semiconductor Operations v. SolarWorld Industries Sachsen** (6th Cir. 2017)
 - **Facts:** A long-term take-or-pay contract required the buyer (Sachsen) to buy fixed quantities of polysilicon at fixed prices through 2019, or pay anyway. The buyer's advance payments helped fund the seller's $4 billion plant expansion. After China subsidized its own production (allegedly illegally), the market price collapsed below the contract price. The buyer stopped paying.
 - **Issue:** Does a collapse in market price excuse a buyer from a fixed-price take-or-pay contract under impracticability or frustration?
-- **Holding:** No excuse. About $800 million was awarded to Hemlock. On impracticability, continued market conditions aren't a basic assumption. A fixed-price contract exists precisely to allocate the risk of price swings, whatever causes them. A third party's illegal conduct affecting the market changes nothing, and holding otherwise would invite a "flood" of similar claims. A sophisticated buyer could have negotiated a price-renegotiation clause. On frustration, the contract's purpose was a stable supply at a predictable price, and that purpose wasn't frustrated. "Mutual profitability" isn't the purpose. The liquidated damages clause (the full remaining contract price) wasn't a penalty, given the seller's huge reliance investment.
+- **Holding:** No, it excuses the buyer under neither doctrine. About $800 million was awarded to Hemlock. On impracticability, continued market conditions aren't a basic assumption. A fixed-price contract exists precisely to allocate the risk of price swings, whatever causes them. A third party's illegal conduct affecting the market changes nothing, and holding otherwise would invite a "flood" of similar claims. A sophisticated buyer could have negotiated a price-renegotiation clause. On frustration, the contract's purpose was a stable supply at a predictable price, and that purpose wasn't frustrated. "Mutual profitability" isn't the purpose. The liquidated damages clause (the full remaining contract price) wasn't a penalty, given the seller's huge reliance investment.
 - **Takeaway:** A drop in market price doesn't make performance of a fixed-price contract impracticable or frustrate its purpose, whatever caused the drop.
 
 **Rule: Frustration by regulation.** A later regulation that bars a lease's intended use can excuse performance, but not if a serviceable use consistent with the lease remains. The party claiming frustration bears the burden of proving its principal purpose was frustrated.
@@ -1097,7 +1100,7 @@
 **Case: Mel Frank Tool & Supply, Inc. v. Di-Chem Co.** (Iowa 1998)
 - **Facts:** A chemical distributor leased a warehouse for "storage and distribution." The lease required compliance with city ordinances. A new fire code later barred storing hazardous chemicals in the building without expensive upgrades. The tenant moved out and stopped paying rent.
 - **Issue:** Did a new fire code barring hazardous storage frustrate the purpose of a warehouse lease?
-- **Holding:** No frustration. A later regulation that bars the lease's intended use can excuse rent. But the tenant isn't excused if a serviceable use consistent with the lease's use clause remains. A use that is less profitable, or even unprofitable, isn't substantial frustration. Di-Chem offered no evidence of what share of its inventory was hazardous. It could still store non-hazardous chemicals and food additives. As the party with superior knowledge of what it stored, it bore the risk.
+- **Holding:** No. A later regulation that bars the lease's intended use can excuse rent. But the tenant isn't excused if a serviceable use consistent with the lease's use clause remains. A use that is less profitable, or even unprofitable, isn't substantial frustration. Di-Chem offered no evidence of what share of its inventory was hazardous. It could still store non-hazardous chemicals and food additives. As the party with superior knowledge of what it stored, it bore the risk.
 - **Takeaway:** A regulation that restricts a tenant's use doesn't frustrate the lease's purpose if a serviceable use consistent with the lease remains.
 
 ---
@@ -1118,7 +1121,7 @@
 **Case: Alaska Packers' Ass'n v. Domenico** (9th Cir. 1902)
 - **Facts:** Fishermen signed on in San Francisco for $50 plus 2¢ per salmon. At a remote Alaska cannery, with the short season just beginning and no replacements available, they stopped work and demanded $100. The superintendent signed new contracts, while saying he had no authority to change them. Back in San Francisco, the company paid the original wages.
 - **Issue:** Is a promise of extra pay for the same work already owed enforceable?
-- **Holding:** Unenforceable. The promise of more pay rested only on the men's promise to do "the exact services, and none other" they already owed. That's no consideration. They took advantage of the employer's necessity. (Their claim that the nets were rotten, which might have been an unanticipated circumstance, was rejected on the facts.)
+- **Holding:** No, it's unenforceable. The promise of more pay rested only on the men's promise to do "the exact services, and none other" they already owed. That's no consideration. They took advantage of the employer's necessity. (Their claim that the nets were rotten, which might have been an unanticipated circumstance, was rejected on the facts.)
 - **Takeaway:** A promise of extra pay for performing a duty already owed is unenforceable for lack of consideration.
 
 **Rule: Modification under UCC § 2-209.**
@@ -1133,14 +1136,51 @@
 **Case: Kelsey-Hayes Co. v. Galtaco Redlaw Castings Corp.** (E.D. Mich. 1990)
 - **Facts:** Galtaco was the sole supplier of castings under a 3-year fixed-price requirements contract. Losing money, it demanded a 30% price increase, then another 30%, and threatened to stop shipping. Kelsey-Hayes couldn't find another supplier for 18–24 weeks, and a short interruption could shut down Ford's production line. Kelsey-Hayes agreed but protested strenuously. It later withheld about $2 million, roughly the amount of the increases.
 - **Issue:** Was a price increase agreed to under a supplier's threat to stop shipping voidable for economic duress?
-- **Holding:** Summary judgment denied. A jury could find economic duress: (1) a wrongful threat (threatening to breach unless paid more); (2) no reasonable alternative (it couldn't cover in time, and suing for damages was inadequate); and (3) adequate protest. The UCC's good faith test doesn't displace common-law duress. A modification made under duress doesn't supersede the original contract.
+- **Holding:** Yes, a jury could find it was. Summary judgment denied. A jury could find economic duress: (1) a wrongful threat (threatening to breach unless paid more); (2) no reasonable alternative (it couldn't cover in time, and suing for damages was inadequate); and (3) adequate protest. The UCC's good faith test doesn't displace common-law duress. A modification made under duress doesn't supersede the original contract.
 - **Takeaway:** A threat to breach unless paid more, leaving the other party no reasonable alternative, is economic duress that can invalidate a modification, even under the UCC.
 
 **Case: Brookside Farms v. Mama Rizzo's, Inc.** (S.D. Tex. 1995)
 - **Facts:** A written basil requirements contract had a 91,000-lb minimum and set prices of $3.80 per lb in season and $5.00 off season. It had a NOM clause and a no-waiver clause. The buyer orally asked for more stem removal at higher prices and promised to note the changes on its copy of the contract. The new prices then appeared on purchase orders, invoices, and checks, and the buyer paid them without protest. Later the buyer refused to pay for 3,041 lbs and refused to buy the minimum.
 - **Issue:** Is an oral modification enforceable despite a no-oral-modification clause?
-- **Holding:** The oral modification was enforceable despite the NOM and no-waiver clauses. The buyer was estopped: The buyer had promised to put the changes in writing, and Brookside reasonably relied. Under § 2-201(3)(c), the Statute of Frauds (and the private one created by the NOM clause) is satisfied for goods received and accepted. The buyer was the one that materially breached.
+- **Holding:** Yes. The oral modification was enforceable despite the NOM and no-waiver clauses. The buyer was estopped: The buyer had promised to put the changes in writing, and Brookside reasonably relied. Under § 2-201(3)(c), the Statute of Frauds (and the private one created by the NOM clause) is satisfied for goods received and accepted. The buyer was the one that materially breached.
 - **Takeaway:** An oral modification can be enforced despite a no-oral-modification clause through estoppel, waiver, or the received-and-accepted exception to the Statute of Frauds.
+
+# UNIT XIII — Remedies: Expectation Damages (Class 36)
+
+## Class 36 — Expectation Damages: Calculations
+
+### Reading: CB 893–922 (Crabby's; Lukaszewski; American Standard)
+**Rule: The three interests (Fuller & Perdue; R2 § 344).** Contract remedies can protect the **expectation** interest (put the plaintiff where performance would have), the **reliance** interest (put the plaintiff back where she was before the contract), or the **restitution** interest (make the defendant give back the benefit it got). Expectation is the norm (R2 § 347): it is both the floor and the ceiling of the award.
+
+**Rule: General measure of expectation damages (R2 § 347).** Damages = loss in value + other loss (incidental and consequential) − cost avoided − loss avoided. Damages must flow from the breach, be proven with reasonable certainty, and be within the parties' contemplation (foreseeable). The injured party must mitigate.
+
+**Rule: Nominal damages (R2 § 346(2)).** A breach with no provable loss still gets a small sum fixed without regard to loss.
+
+**Case: Crabby's, Inc. v. Hamilton** (Mo. Ct. App. 2008)
+- **Facts:** Crabby's agreed to sell its Joplin restaurant property to Hamilton (later assigned to Paragon, with Hamilton staying on the contract) for $290,000. A financing contingency required a written loan commitment within 30 days, or the contract would "automatically terminate." The buyers never applied for a loan on the contract's terms and never furnished a commitment. After the deadline passed, they signed amendments saying "all other terms and conditions of the contract remain unchanged," took a key, switched the utilities, and applied for restaurant licenses. Two days before closing they repudiated, citing removed fixtures and tax liens, not financing, and bought a different building. The seller resold for $235,000 eleven and one-half months later.
+- **Issue:** Did the buyers breach despite the financing contingency, and is a resale nearly a year after breach evidence of market value on the date of breach?
+- **Holding:** Yes to both. Affirmed the $95,547.30 judgment for the seller. The buyers waived the financing contingency by clear, unequivocal, and decisive conduct, so they breached. The resale came within a reasonable time and wasn't a compelled sale, so it was substantial evidence of fair market value at breach.
+- **Takeaway:** When a buyer breaches a contract to buy land, the seller recovers the contract price minus the market value at the time of breach, and a resale within a reasonable time is evidence of that market value.
+
+**Rule: Land sale damages.** The measure is the contract price minus the market value on the date set for performance (seller's claim), or market value minus contract price (buyer's claim). Fair market value is what a willing seller under no compulsion and a willing buyer under no compulsion would agree on. The plaintiff can also recover incidental and consequential losses (taxes, utilities, mortgage interest while the property sat unsold), subject to foreseeability, certainty, and mitigation. **English rule:** a seller who fails to convey in good faith because of a title defect owes only reliance damages. **American rule** (gaining ground): expectation damages for any unexcused failure to convey.
+
+**Rule: UCC counterparts.** Seller's resale (§ 2-706) and contract–market damages (§ 2-708); buyer's cover (§ 2-712) and market–contract damages (§ 2-713).
+
+**Case: Handicapped Children's Education Board v. Lukaszewski** (Wis. 1983)
+- **Facts:** Lukaszewski, a speech therapist, signed a 1978–79 contract at $10,760 to work at Lightfoot School, 45 miles from her home. In August she took a $13,000 job near home. The Board refused to release her and threatened legal action, so she came back, but after a tense meeting in September she left, citing high blood pressure, and returned to the other job. The only qualified replacement had more experience and, under the union salary schedule, cost $1,026.64 more per year.
+- **Issue:** Did Lukaszewski breach despite her health claim, and did the Board suffer damages when its replacement cost more?
+- **Holding:** Yes to both. Breach upheld: the trial court found her health problem came from the stress she created by trying to repudiate, not from the Board. The Board recovers the $1,026.64. It bargained for her services at her price; the replacement's extra experience was forced on it and isn't a benefit that offsets damages. The Board mitigated by hiring the cheapest qualified substitute. (Dissent: medically certified symptoms justified leaving, whatever caused them.)
+- **Takeaway:** When an employee breaches, the employer recovers the extra cost of getting equivalent services, measured by what it bargained for, not by the replacement's objective value.
+
+**Rule: Damages for breach of an employment contract.** Employee breaches: the employer recovers the cost of substitute services beyond the contract price, plus foreseeable consequential damages, and must mitigate by hiring at the lowest reasonable cost. Courts almost never order specific performance against an employee. Incapacity or a real risk to health can excuse a personal service contract (R2 § 262), but only if nonperformance actually resulted from it.
+
+**Case: American Standard, Inc. v. Schectman** (N.Y. App. Div. 1981)
+- **Facts:** American Standard closed its pig iron plant in Tonawanda and sold the buildings and equipment to Schectman, a demolition contractor, for $275,000 plus his promise to remove the equipment, demolish the structures, and grade the site to about one foot below grade. He left foundations and walls above grade. Completing the work would cost about $90,000 (the jury's figure). Schectman offered proof that the shortfall made almost no difference in the land's value: it sold for $183,000, only $3,000 below full market value.
+- **Issue:** Is the owner's recovery the cost of completing the work or the difference in the property's value?
+- **Holding:** Cost of completion, not the difference in value. The court affirmed the $90,000 verdict. Diminution in value applies only when the contractor substantially performed in good faith and correcting the defects would be economic waste (*Jacob & Youngs*), or when the broken promise is incidental to the main purpose and completion would cost disproportionately much (*Peevyhouse*). Schectman did neither: the grading was a main part of the bargain, and he didn't substantially perform.
+- **Takeaway:** For a contractor's defective or unfinished work, the owner recovers the reasonable cost of completion, even if that exceeds the drop in the property's market value, unless the contractor substantially performed in good faith and completion would be economic waste.
+
+**Rule: Cost to complete vs. diminution in value (R2 § 348(2)).** If loss in value isn't proven with reasonable certainty, the injured party may recover the diminution in market value, or the reasonable cost of completing or repairing if that cost isn't clearly disproportionate to the probable loss in value. *Groves v. John Wunder Co.* awarded cost to complete; *Peevyhouse v. Garland Coal* (where restoring the farm would have cost $29,000 to fix a $300 drop in value) awarded diminution. The debate: subjective or idiosyncratic value to the owner, efficiency and overcompensation (Posner) versus the owner's right to the performance it paid for.
 
 ---
 
@@ -1184,8 +1224,10 @@
 | 1978 | Totem Marine v. Alyeska | Economic duress: withholding an admitted debt |
 | 1980 | Katz v. Danny Dare | Retirement in reliance on a pension promise |
 | 1981 | Nanakuli Paving v. Shell | Trade usage and course of performance supplement express terms |
+| 1981 | American Standard v. Schectman | Owner recovers cost to complete, not diminution in value |
 | 1982 | Lenawee County v. Messerly | Mutual mistake; "as is" clause allocates risk to buyer |
 | 1983 | Morin v. Baystone | Objective satisfaction standard for commercial goods |
+| 1983 | Handicapped Children's Ed. Bd. v. Lukaszewski | Employer recovers extra cost of a substitute employee |
 | 1985 | Normile v. Miller | Counteroffer; indirect revocation |
 | 1986 | Hill v. Jones | Home seller must disclose known latent defects |
 | 1987 | Joyner v. Adams | Different meanings → apply R2 § 201, not contra proferentem |
@@ -1209,6 +1251,7 @@
 | 1999 | Valley Medical Specialists v. Farber | Physician non-compete unenforceable |
 | 2000 | Credit Bureau Enterprises v. Pelo | Implied-in-law contract for emergency care |
 | 2008 | Harvey v. Dow | General promise plus conduct supports § 90 |
+| 2008 | Crabby's v. Hamilton | Land sale damages: contract price minus market value at breach |
 | 2009 | DeFontes v. Dell | Shrinkwrap needs notice of the right to reject |
 | 2010 | Beaver v. Brumlow | Part performance; specific performance of land sale |
 | 2011 | Aceves v. U.S. Bank | Promise to negotiate enforced through reliance |
