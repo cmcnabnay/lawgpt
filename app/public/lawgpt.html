@@ -3729,7 +3729,7 @@ pre code {
         <div class="documents-head">
           <div>
             <div class="documents-title">Quiz</div>
-            <div class="documents-subtitle" id="qzIntro">Multiple-choice questions written from your study guides. Each quiz samples sections from across the whole outline, favoring ones you haven't been quizzed on yet.</div>
+            <div class="documents-subtitle" id="qzIntro"></div>
           </div>
         </div>
         <div class="qz-setup">
@@ -16993,7 +16993,7 @@ function qzRenderSetup(){
     `<button type="button" data-k="${k}" aria-pressed="${k === quizState.mode}">${v}</button>`).join("");
   qz("qzIntro").textContent = caseMode
     ? "Each card describes a case from your briefs; type its name. One party is enough, and small typos are fine. Cases you haven't been quizzed on come first."
-    : "Multiple-choice questions written from your study guides. Each quiz samples sections from across the whole outline, favoring ones you haven't been quizzed on yet.";
+    : "";
   qz("qzCountL").textContent = caseMode ? "Number of cases" : "Number of questions";
   // Case briefs carry no unit to filter by, so the topic dropdown is hidden in case mode.
   qz("qzUnitsL").style.display = qz("qzUnitsDd").style.display = caseMode ? "none" : "";
