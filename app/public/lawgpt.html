@@ -3706,9 +3706,9 @@ pre code {
       <div class="schedule-wrap">
         <div class="schedule-course-switch" id="scheduleSemesterSwitch">
           <button type="button" class="schedule-course-btn" data-semester="fall2026">Fall 2026</button>
-          <button type="button" class="schedule-course-btn" data-semester="spring2027">Spring 2027</button>
+          <button type="button" class="schedule-course-btn active" data-semester="spring2027">Spring 2027</button>
         </div>
-        <div class="schedule-course-switch" id="scheduleCourseSwitch" style="display:none;"></div>
+        <div class="schedule-course-switch" id="scheduleCourseSwitch"></div>
         <div class="schedule-note" id="scheduleNote"></div>
         <div id="scheduleBody"></div>
       </div>
@@ -6016,7 +6016,7 @@ function setCaseFormValues(values){
 
 document.getElementById("caseFormGrid").addEventListener("input", () => { caseFormDirty = true; });
 
-const CASE_COURSE_LABELS = { civpro: "Civil Procedure", contracts: "Contracts", lss: "Lawyering Skills & Strategies", torts: "Torts" };
+const CASE_COURSE_LABELS = { civpro: "Civil Procedure", contracts: "Contracts", lss: "Lawyering Skills & Strategies", torts: "Torts", conlaw: "Constitutional Law", crimlaw: "Criminal Law" };
 
 // Refreshes the table dropdown from Supabase. Called whenever the Notes or
 // Database tab is opened (both share this same cache/dropdown), not on
@@ -7391,8 +7391,8 @@ async function generateReadingReport({ course, classLabel, title, prompt, docume
 
 // Course code -> the display label used both for the folder heading and for
 // each item's meta line (see renderReportSidebar below).
-const COURSE_LABELS = { lss: "LSS", civpro: "CivPro", contracts: "Contracts", torts: "Torts" };
-const COURSE_FOLDER_ORDER = ["civpro", "contracts", "torts", "lss"];
+const COURSE_LABELS = { lss: "LSS", civpro: "CivPro", contracts: "Contracts", torts: "Torts", conlaw: "ConLaw", crimlaw: "Crim" };
+const COURSE_FOLDER_ORDER = ["civpro", "contracts", "torts", "lss", "conlaw", "crimlaw"];
 
 // Which course folders are expanded, keyed by course code (or "" for the
 // no-course catch-all) -- session-only, not persisted. Tracked as
@@ -8749,12 +8749,12 @@ const EMAIL_COURSE_LABELS = {
   contracts: "Contracts",
   torts: "Torts",
   lawyering_skills_and_strategies_I: "Lawyering Skills & Strategies I",
-  lawyering_skills_and_strategies: "Lawyering Skills & Strategies",
+  lawyering_skills_and_strategies_II: "Lawyering Skills & Strategies II",
   uncategorized: "Uncategorized"
 };
 
 function emailCourseLabel(courseFolder){
-  return EMAIL_COURSE_LABELS[courseFolder] || courseFolder || "Uncategorized";
+  return EMAIL_COURSE_LABELS[courseFolder] || (courseFolder === "lawyering_skills_and_strategies" ? "Lawyering Skills & Strategies" : courseFolder) || "Uncategorized";
 }
 
 function emailDocumentButtonsHtml(documentIds){
@@ -9880,7 +9880,8 @@ const CALENDAR_COURSE_COLORS = {
   civil_procedure: "#8fb3d9",
   contracts: "#e0b97a",
   torts: "#9fcc9a",
-  lawyering_skills_and_strategies_I: "#c8a2e0"
+  lawyering_skills_and_strategies_I: "#c8a2e0",
+  lawyering_skills_and_strategies_II: "#d9a2c8"
 };
 const CALENDAR_OTHER_COLOR = "#a3a9b3";
 
@@ -11487,10 +11488,10 @@ const CONTRACTS_SCHEDULE = [{"classLabel": "Class 1", "topic": "Introduction to 
 const TORTS_SCHEDULE = [{"classLabel":"Week 1","topic":"Introduction & Intentional Torts","readings":[{"text":"Introduction\nThe Aims of Tort Law\nAdaptability to New Situations\nRobertson v. Rochester Box\nThe History of Tort Law\nThe Forms of Action: Scott v. Shepard\nWhat does it mean to be responsible?\nThe Modern Landscape\nIntentional Torts\nIntention: Beauchamp v. Dow Chem.; Wagner v. State","pages":"pp. 1-40"},{"text":"Scott v. Shepherd","pages":"Outside source","hideText":true}]},{"classLabel":"Week 2","topic":"Intentional Torts, Continued","readings":[{"text":"Battery: Leichtman v. WLW Jacor Comms., Inc\nAssault: Dickens v. Puryear\nTransferred Intent & Participation Liability: Singer v. Marx; Halberstam v. Welsh\nFalse Imprisonment: McCann v. Wal-Mart Stores, Inc.; Fojtic v. Charter Medical Corp.\nTrespass to Land: John Larkin, Inc. v. Marceau\nTrespass to Chattel & Conversion\nNOTE: We are skipping the materials on Intentional Infliction of Emotional Distress.\nDefenses\nConsent: Hellriegel v. Tholl; Reavis v. Slominski\nSelf Defense: Silas v. Bowen","pages":"pp. 40-88; 114-142"}]},{"classLabel":"Week 3","topic":"Intentional Torts & Negligence (Breach)","readings":[{"text":"Intentional Torts Continued\nDefenses, Cont.\nDefense of Property: Brown v. Martinez\nDiscipline\nNecessity: Ploof v. Putnam; Vincent v. Lake Erie Transportation Co.\nNegligence\nHistorical Development: Brown v. Kendall\nThe Prima Facie Case of Negligence\nThe Standard of Care: Vaughan v. Menlove; Delair v. McAdoo\nVariations on the Standard of Care: Goss v. Allen; Creasy v. Rusk; Haley v. London Elec.\nThe Calculus of Risk: Barker v. City of Philadelphia","pages":"pp. 142-206"}]},{"classLabel":"Week 4","topic":"Negligence (Breach)","readings":[{"text":"The Calculus of Risk Continued: U.S. v. Carroll Towing; Pitre v. Employers Liability Assurance Corp.\nEstablishing the Standard of Care: the Function of Judge and Jury: Baltimore & Ohio Railroad Co. v. Goodman; Pokora v. Wabash Railway Co.\nEstablishing the Standard of Care by Deference to the Legislature – Negligence per se: Martin v. Herzog; Tedla v. Ellman; Barnum v. Williams; Perry v. S.N.\nProof of Negligence – Custom and Expert Testimony\nCustom: Dempsey v. Addison Crane\nMalpractice: Shilkret v. Annapolis Emergency Hosp. Assn.; Helling v. Carey","pages":"pp. 206-277"}]},{"classLabel":"Week 5","topic":"Negligence (Breach) & Negligence (Duty)","readings":[{"text":"Negligence (Breach)\nMalpractice, continued: Miller v. Kennedy\nCircumstantial Evidence – Res Ipsa Loquitor: Byrne v. Boadle; Morejon v. Rais Construction Co.; Swiney v. Malone Freight Lines Inc.; Ybarra v. Spangard\nNegligence (Duty)\nWhat is Duty and How Do Courts Decide?\nFoundational Duty Rules: Thompson v. Kaczinski; Brown v. Kerr; Palsgraf v. Long Island R.R – Part 1","pages":"pp. 278-349"}]},{"classLabel":"Week 6","topic":"Negligence (Duty)","readings":[{"text":"Affirmative Duties to Warn or Rescue: Price v. E.I Dupont de Nemours & Co.; Grimes v. Kennedy Krieger Institute, Inc.; Farwell v. Keaton; Maldonado v. Southern Pacific; Thompson v. County of Alameda; Uhr v. East Greenbush Central School Dist.\nNo Duty Based on Public Policy: Strauss v. Belle Realty Co.; Graff v. Beard","pages":"pp. 349-424"}]},{"classLabel":"Week 7","topic":"Negligence (Duty)","readings":[{"text":"Landowner Liability: Cochran v. Burger King, Inc.; Nelson v. Freeland; Bennett v. Stanley; Posecai v. Wal-Mart\nImmunities (I will give a lecture on the various types of Immunities you should skim the material.)\nSpecial Duties Based on Type of Harm\nEmotional Harm: Falzone v. Busch; Portee v. Jaffee; Catsouras v. California Highway Patrol; Boyles v. Kerr\nWrongful Life/Birth (We will skip over these materials. I will say a few words about these torts.)\nEconomic Harm: Aiken v. Debow","pages":"pp. 424-463; 505-540; 560-577"}]},{"classLabel":"Week 8","topic":"Causation & Scope of Liability","readings":[{"text":"Cause in Fact\nGeneral Principles\nEstablishing Causation -- Sufficiency of the Evidence: Stubbs v. City of Rochester, Daly v. Bergstedt; General Electric v Joiner; Matsuyama v Birnbaum\nMultiple Causes and Defendants: Kingston v. Chicago & Northwest Railway Co.; Summers v. Tice; Sindell v. Abbott Laboratories\nScope of Liability\nIntroduction\nFoundational Cases: In Re Polemis; Palsgraf v. Long Island R.R. Part II","pages":"pp. 579-653"}]},{"classLabel":"Week 9","topic":"Scope of Liability & Plaintiff's Conduct","readings":[{"text":"Scope of Liability Continued\nFoundational Cases Continued: Wagon Mound I\nApplication in Newer Cases: Hughes v. Lord Advocate; Doughty v. Turner Mfg.; In re Kinsman; Wagon Mound II\nIntervening Cause: Latzel v. Bartek; Brauer v. N.Y. Central & Hutson River R.R.\nPlaintiff's Conduct\nContributory Negligence: Butterfield v. Forrester","pages":"pp. 653-725"}]},{"classLabel":"Week 10","topic":"Plaintiff's Conduct, Apportionment & Strict Liability","readings":[{"text":"Plaintiff's Conduct and Apportionment\nComparative Negligence: Hoffman v. Jones; Bradley v. Appalachian Power Co.\nAssumption of the Risk: La Frenz v. Lake County Fair Board; Jones v. Three Rivers Management Corp.; Herod v. Grant; Auckenthaler v. Grundmeyer\nAvoidable Consequences, Mitigation of Damages\nMultiple Parties\nVicarious Liability: Wong-Leong v. Hawaiian Independent Refinery, Inc.; Jones v. Healthsouth Treasure Valley Hospital\nImputed Contributory Negligence\nApportionment, Joint & Several Liability and Contribution: Walt Disney World Co. v. Wood\nStrict Liability\nAnimals: Duren v. Kunkel","pages":"pp. 725-822"}]},{"classLabel":"Week 11","topic":"Strict Liability; Products Liability","readings":[{"text":"Strict Liability Continued\nDangerous Activities (Origins): Fletcher v. Rylands; Rylands v. Fletcher\nAbnormally Dangerous Activities: Loose v. Buchannan; Klein v. Pyrodyne; Indiana Harbor Belt v. American Cynamid; Foster v. Preston Mill\nThe Coase Theorem\nProducts Liability\nNegligence – Destroying the Privity Barrier: MacPherson v. Buick Motor Co.\nBreach of Warranty\nStrict Liability in Torts: Greenman v. Yuba Power Products, Inc.","pages":"pp. 822-905"}]},{"classLabel":"Week 12","topic":"Products Liability Continued","readings":[{"text":"The Concept of Defect in Products Liability today\nManufacturing Defects: Smoot v. Mazda Motors\nDesign Defects: Branham v. Ford Motor Co.; Riley v. Becton Dickson\nWarning Defects: Lewis v. Sea Ray Boats, Inc.; Burke v. Spartanics Ltd.; Feldman v. Lederle Labs.\nDefendants and Interests Covered by Products Liability\nDefenses\nPlaintiff's Behavior","pages":"pp. 905-995"}]},{"classLabel":"Week 13","topic":"Products Liability Continued and Nuisance","readings":[{"text":"Products Liability Continued\nPre-Emption: Bates v. Dow Agrosciences LLC\nCompliance with Regulations\nProducts Liability in Other Countries\nNuisance\nNOTE: We will do as much of the nuisance chapter as time permits. If we run short of time, we will move on to the damages chapter.\nOverview (also reread the Larkin case on page 79)\nPrivate Nuisance: Crosstex North Texas Pipeline v. Gardiner; Impellizerri v. Jamesville Federated Church\nRemedies: Boomer v. Atlantic Cement Co.\nPublic Nuisance: State v. Lead Industries Association\nPrivate Enforcement of a Public Nuisance: Graceland Corp. v. Consolidated Laundries Corp.","pages":"pp. 996-1058"}]},{"classLabel":"Week 14","topic":"Damages","readings":[{"text":"Categories of Compensatory Damages: Seffert v. Los Angeles Transit Lines; Wainwright v. Fontenot; McDougald v. Garber\nIndirect Non-fatal Injury to Others (spousal and parent-child consortium): Roberts v. Williamson\nDamages in Death-Related Tort Claims: Green v. Bittner\nAttorney Fees and Contingency Fee.","pages":"pp. 1059-1149"}]}]
 ;
 
-let scheduleActiveCourse = "civpro";
-const CONLAW_SCHEDULE = [{"classLabel": "Class 1", "date": "", "topic": "Background / Constitutional Inflection Points", "readings": [{"text": "Controversies at adoption: CB pp. 24-41", "depth": 0}, {"text": "Handout i: Chap. 1, Joseph Fishkin & William E. Forbath, The Anti-Oligarchy Constitution", "depth": 0}, {"text": "Handout 1: FDR’s Fireside Chat", "depth": 0}, {"text": "Handout 2: Bowie Remarks to the Presidential Commission on the Supreme Court of the United States, June 30, 2021 pp. 1-11.", "depth": 0}]}, {"classLabel": "Class 2", "date": "", "topic": "Fundamental Debate #1: Where Do We Look to Find Constitutional Meaning?", "readings": [{"text": "Handout 3: Bartrum, The Modalities of Constitutional Argument", "depth": 0}, {"text": "Handout 4: Using (or Choosing?) History—Dobbs, Baude, Siegel", "depth": 0}, {"text": "Excerpts of Dobbs v. Jackson Women’s Health Org,", "depth": 1}, {"text": "Handout iv: Siegel, How “History and Tradition Perpetuates Inequality, 60 Houston L. Rev. 901, pp. 920-932.", "depth": 0}]}, {"classLabel": "Class 3", "date": "", "topic": "Fundamental Debate #2: Who Decides?", "readings": [{"text": "Marbury v. Madison: pp. 254-264", "depth": 0}, {"text": "Andrew Jackson’s Veto Message: pp. 82-87", "depth": 1}, {"text": "Abraham Lincoln’s First Inaugural Address: pp. 133-39", "depth": 1}, {"text": "Departmentalism: pp. 281-85c", "depth": 0}]}, {"classLabel": "Class 4", "date": "", "topic": "Who decides (con.)? and the Road to Civil War", "readings": [{"text": "Handout 7: The Conservative Who Wants to Bring Down the Supreme Court, The New Yorker, January 5, 2023.", "depth": 0}, {"text": "Handout 5:", "depth": 0}, {"text": "Moyn Remarks to the Presidential Commission on the Supreme Court of the United States, June 30, 2021 pp. 2-5, 10-22", "depth": 1}, {"text": "Bouie, Down With Judicial Supremacy!", "depth": 1}, {"text": "Slavery Before the Civil War: pg. 94-126", "depth": 0}, {"text": "Optional: More Perfect podcast, American Pendulum II", "depth": 0}]}, {"classLabel": "Class 5", "date": "", "topic": "The Civil War, Post-Civil War and Reconstruction", "readings": [{"text": "CB 127-156", "depth": 0}, {"text": "The Thirteenth Amendment and the Civil Rights Act of 1866: pg. 156-77", "depth": 0}, {"text": "Choose one of the following to provide background for United States v. Cruikshank", "depth": 0}, {"text": "Blog Post: Danny Lewis, The 1873 Colfax Massacre Crippled the Reconstruction Era, Smithsonian Mag., Apr. 13, 2016", "depth": 1}, {"text": "Podcast: Southern Hollows, Fire & Bones (17:45) (trigger warning: the background music is really annoying)", "depth": 1}, {"text": "Podcast: This Day in History Class, Colfax Massacre – April 13, 1873 (7:00 – start at 2:00)", "depth": 1}]}, {"classLabel": "Class 6", "date": "", "topic": "The 14th Amendment – Who are the “People”?", "readings": [{"text": "Women: Handout 9: Bradwell v. Illinois", "depth": 0}, {"text": "Native Americans: Handout 10: Brest et al. re Cherokee Nation", "depth": 0}, {"text": "Asian Exclusion: Handout 11: Chae Chan Ping", "depth": 0}]}, {"classLabel": "Class 7", "date": "", "topic": "The 14th Amendment – Race & Congressional Power: The Enforcement Power", "readings": [{"text": "Strauder v. West Virginia: CB. 968-73", "depth": 0}, {"text": "Plessy v. Ferguson: CB. 973-82", "depth": 0}, {"text": "The Power to Enforce the Reconstruction Amendments", "depth": 0}, {"text": "The Civil Rights Cases: CB. 608-612", "depth": 1}, {"text": "City of Boerne & Morrison, CB: 621-639", "depth": 1}]}, {"classLabel": "Class 8", "date": "", "topic": "Congressional Power: The Enforcement Power & The Commerce Clause", "readings": [{"text": "CB: 349-394", "depth": 0}]}, {"classLabel": "Class 9", "date": "", "topic": "Commerce Clause Framework & New Deal Commerce Clause", "readings": [{"text": "CB 401-443", "depth": 0}]}, {"classLabel": "Class 10", "date": "", "topic": "Commerce Clause for Integration & Rehnquist CC.", "readings": [{"text": "CB 443-475", "depth": 0}]}, {"classLabel": "Class 11", "date": "", "topic": "The Taxing Power, the Spending Power & 10th Amendment", "readings": [{"text": "CB 475-521", "depth": 0}]}, {"classLabel": "Class 12", "date": "", "topic": "The Tenth Amendment & Obamacare on Trial", "readings": [{"text": "CB 521-556", "depth": 0}]}, {"classLabel": "Class 13", "date": "", "topic": "Taxing Power", "readings": [{"text": "CB 556-588", "depth": 0}]}, {"classLabel": "Class 14", "date": "", "topic": "Equal Protection", "readings": [{"text": "CB 953-967", "depth": 0}, {"text": "CB 982-1001", "depth": 0}]}, {"classLabel": "Class 15", "date": "", "topic": "EP Con.", "readings": [{"text": "CB 1001-1043", "depth": 0}]}, {"classLabel": "Class 16", "date": "", "topic": "EP Con.", "readings": [{"text": "CB 1043-1072", "depth": 0}]}, {"classLabel": "Class 17", "date": "", "topic": "EP Con.", "readings": [{"text": "CB 1072-1110", "depth": 0}]}, {"classLabel": "Class 18", "date": "", "topic": "EP Con.", "readings": [{"text": "CB 1110-1158", "depth": 0}]}, {"classLabel": "Class 19", "date": "", "topic": "EP Con.", "readings": [{"text": "CB 1166-70", "depth": 0}, {"text": "CB supplement 2024 pp. 75-97", "depth": 0}, {"text": "CB 1198-1217", "depth": 0}]}, {"classLabel": "Class 20", "date": "", "topic": "EP Con", "readings": [{"text": "CB 1217-1265", "depth": 0}]}, {"classLabel": "Class 21", "date": "", "topic": "Due Process", "readings": [{"text": "CB 1267-1297", "depth": 0}]}, {"classLabel": "Class 22", "date": "", "topic": "", "readings": [{"text": "CB 1305-1331", "depth": 0}, {"text": "CB 1333-46", "depth": 0}]}, {"classLabel": "Class 23", "date": "", "topic": "", "readings": [{"text": "LONGER READING LEAVE TIME!", "depth": 0}, {"text": "CB 1362-78", "depth": 0}, {"text": "CB Supplement pp. 107-162", "depth": 0}]}, {"classLabel": "Class 24", "date": "", "topic": "SDP", "readings": [{"text": "CB 1477-1500", "depth": 0}]}, {"classLabel": "Class 25", "date": "", "topic": "LGBTQ+ SDP", "readings": [{"text": "CB 1501-1536", "depth": 0}]}, {"classLabel": "Class 26", "date": "", "topic": "Executive Power", "readings": [{"text": "CB 695-723", "depth": 0}, {"text": "CB Supplement 2024 pp. 42-72", "depth": 0}, {"text": "Cass Sunstein, Opinion-The Dubious Theory Behind Trump’s Power Grab (available in dropbox)", "depth": 0}]}];
+let scheduleActiveCourse = "conlaw";
+const CONLAW_SCHEDULE = [{"classLabel": "Class 1", "date": "", "topic": "Background / Constitutional Inflection Points", "readings": [{"text": "Controversies at adoption: CB pp. 24-41", "kind": "textbook", "pages": "CB 24-41"}, {"text": "Handout i: Chap. 1, Joseph Fishkin & William E. Forbath, The Anti-Oligarchy Constitution", "kind": "reading", "pages": ""}, {"text": "Handout 1: FDR’s Fireside Chat", "kind": "reading", "pages": ""}, {"text": "Handout 2: Bowie Remarks to the Presidential Commission on the Supreme Court of the United States, June 30, 2021 pp. 1-11.", "kind": "reading", "pages": ""}]}, {"classLabel": "Class 2", "date": "", "topic": "Fundamental Debate #1: Where Do We Look to Find Constitutional Meaning?", "readings": [{"text": "Handout 3: Bartrum, The Modalities of Constitutional Argument", "kind": "reading", "pages": ""}, {"text": "Handout 4: Using (or Choosing?) History—Dobbs, Baude, Siegel: Excerpts of Dobbs v. Jackson Women’s Health Org,", "kind": "case", "pages": ""}, {"text": "Handout iv: Siegel, How “History and Tradition Perpetuates Inequality, 60 Houston L. Rev. 901, pp. 920-932.", "kind": "reading", "pages": ""}]}, {"classLabel": "Class 3", "date": "", "topic": "Fundamental Debate #2: Who Decides?", "readings": [{"text": "Marbury v. Madison: pp. 254-264", "kind": "textbook", "pages": "CB 254-264"}, {"text": "Andrew Jackson’s Veto Message: pp. 82-87", "kind": "textbook", "pages": "CB 82-87"}, {"text": "Abraham Lincoln’s First Inaugural Address: pp. 133-39", "kind": "textbook", "pages": "CB 133-139"}, {"text": "Departmentalism: pp. 281-85c", "kind": "textbook", "pages": "CB 281-285"}]}, {"classLabel": "Class 4", "date": "", "topic": "Who decides (con.)? and the Road to Civil War", "readings": [{"text": "Handout 7: The Conservative Who Wants to Bring Down the Supreme Court, The New Yorker, January 5, 2023.", "kind": "reading", "pages": ""}, {"text": "Handout 5: Moyn Remarks to the Presidential Commission on the Supreme Court of the United States, June 30, 2021 pp. 2-5, 10-22", "kind": "reading", "pages": ""}, {"text": "Handout 5: Bouie, Down With Judicial Supremacy!", "kind": "reading", "pages": ""}, {"text": "Slavery Before the Civil War: pg. 94-126", "kind": "textbook", "pages": "CB 94-126"}, {"text": "Optional: More Perfect podcast, American Pendulum II", "kind": "reading", "pages": ""}]}, {"classLabel": "Class 5", "date": "", "topic": "The Civil War, Post-Civil War and Reconstruction", "readings": [{"text": "CB 127-156", "kind": "textbook", "pages": "CB 127-156"}, {"text": "The Thirteenth Amendment and the Civil Rights Act of 1866: pg. 156-77", "kind": "textbook", "pages": "CB 156-177"}, {"text": "Choose one of the following to provide background for United States v. Cruikshank", "kind": "none", "pages": ""}, {"text": "Blog Post: Danny Lewis, The 1873 Colfax Massacre Crippled the Reconstruction Era, Smithsonian Mag., Apr. 13, 2016", "kind": "reading", "pages": ""}, {"text": "Podcast: Southern Hollows, Fire & Bones (17:45) (trigger warning: the background music is really annoying)", "kind": "reading", "pages": ""}, {"text": "Podcast: This Day in History Class, Colfax Massacre – April 13, 1873 (7:00 – start at 2:00)", "kind": "reading", "pages": ""}]}, {"classLabel": "Class 6", "date": "", "topic": "The 14th Amendment – Who are the “People”?", "readings": [{"text": "Women: Handout 9: Bradwell v. Illinois", "kind": "case", "pages": ""}, {"text": "Native Americans: Handout 10: Brest et al. re Cherokee Nation", "kind": "reading", "pages": ""}, {"text": "Asian Exclusion: Handout 11: Chae Chan Ping", "kind": "case", "pages": ""}]}, {"classLabel": "Class 7", "date": "", "topic": "The 14th Amendment – Race & Congressional Power: The Enforcement Power", "readings": [{"text": "Strauder v. West Virginia: CB. 968-73", "kind": "textbook", "pages": "CB 968-973"}, {"text": "Plessy v. Ferguson: CB. 973-82", "kind": "textbook", "pages": "CB 973-982"}, {"text": "The Power to Enforce the Reconstruction Amendments: The Civil Rights Cases: CB. 608-612", "kind": "textbook", "pages": "CB 608-612"}, {"text": "The Power to Enforce the Reconstruction Amendments: City of Boerne & Morrison, CB: 621-639", "kind": "textbook", "pages": "CB 621-639"}]}, {"classLabel": "Class 8", "date": "", "topic": "Congressional Power: The Enforcement Power & The Commerce Clause", "readings": [{"text": "CB: 349-394", "kind": "textbook", "pages": "CB 349-394"}]}, {"classLabel": "Class 9", "date": "", "topic": "Commerce Clause Framework & New Deal Commerce Clause", "readings": [{"text": "CB 401-443", "kind": "textbook", "pages": "CB 401-443"}]}, {"classLabel": "Class 10", "date": "", "topic": "Commerce Clause for Integration & Rehnquist CC.", "readings": [{"text": "CB 443-475", "kind": "textbook", "pages": "CB 443-475"}]}, {"classLabel": "Class 11", "date": "", "topic": "The Taxing Power, the Spending Power & 10th Amendment", "readings": [{"text": "CB 475-521", "kind": "textbook", "pages": "CB 475-521"}]}, {"classLabel": "Class 12", "date": "", "topic": "The Tenth Amendment & Obamacare on Trial", "readings": [{"text": "CB 521-556", "kind": "textbook", "pages": "CB 521-556"}]}, {"classLabel": "Class 13", "date": "", "topic": "Taxing Power", "readings": [{"text": "CB 556-588", "kind": "textbook", "pages": "CB 556-588"}]}, {"classLabel": "Class 14", "date": "", "topic": "Equal Protection", "readings": [{"text": "CB 953-967", "kind": "textbook", "pages": "CB 953-967"}, {"text": "CB 982-1001", "kind": "textbook", "pages": "CB 982-1001"}]}, {"classLabel": "Class 15", "date": "", "topic": "EP Con.", "readings": [{"text": "CB 1001-1043", "kind": "textbook", "pages": "CB 1001-1043"}]}, {"classLabel": "Class 16", "date": "", "topic": "EP Con.", "readings": [{"text": "CB 1043-1072", "kind": "textbook", "pages": "CB 1043-1072"}]}, {"classLabel": "Class 17", "date": "", "topic": "EP Con.", "readings": [{"text": "CB 1072-1110", "kind": "textbook", "pages": "CB 1072-1110"}]}, {"classLabel": "Class 18", "date": "", "topic": "EP Con.", "readings": [{"text": "CB 1110-1158", "kind": "textbook", "pages": "CB 1110-1158"}]}, {"classLabel": "Class 19", "date": "", "topic": "EP Con.", "readings": [{"text": "CB 1166-70", "kind": "textbook", "pages": "CB 1166-1170"}, {"text": "CB supplement 2024 pp. 75-97", "kind": "textbook", "pages": "CB Supplement 2024 75-97"}, {"text": "CB 1198-1217", "kind": "textbook", "pages": "CB 1198-1217"}]}, {"classLabel": "Class 20", "date": "", "topic": "EP Con", "readings": [{"text": "CB 1217-1265", "kind": "textbook", "pages": "CB 1217-1265"}]}, {"classLabel": "Class 21", "date": "", "topic": "Due Process", "readings": [{"text": "CB 1267-1297", "kind": "textbook", "pages": "CB 1267-1297"}]}, {"classLabel": "Class 22", "date": "", "topic": "", "readings": [{"text": "CB 1305-1331", "kind": "textbook", "pages": "CB 1305-1331"}, {"text": "CB 1333-46", "kind": "textbook", "pages": "CB 1333-1346"}]}, {"classLabel": "Class 23", "date": "", "topic": "", "readings": [{"text": "LONGER READING LEAVE TIME!", "kind": "none", "pages": ""}, {"text": "CB 1362-78", "kind": "textbook", "pages": "CB 1362-1378"}, {"text": "CB Supplement pp. 107-162", "kind": "textbook", "pages": "CB Supplement 2024 107-162"}]}, {"classLabel": "Class 24", "date": "", "topic": "SDP", "readings": [{"text": "CB 1477-1500", "kind": "textbook", "pages": "CB 1477-1500"}]}, {"classLabel": "Class 25", "date": "", "topic": "LGBTQ+ SDP", "readings": [{"text": "CB 1501-1536", "kind": "textbook", "pages": "CB 1501-1536"}]}, {"classLabel": "Class 26", "date": "", "topic": "Executive Power", "readings": [{"text": "CB 695-723", "kind": "textbook", "pages": "CB 695-723"}, {"text": "CB Supplement 2024 pp. 42-72", "kind": "textbook", "pages": "CB Supplement 2024 42-72"}, {"text": "Cass Sunstein, Opinion-The Dubious Theory Behind Trump’s Power Grab (available in dropbox)", "kind": "reading", "pages": ""}]}];
 
-const CRIMLAW_SCHEDULE = [{"classLabel": "Week 1", "date": "", "topic": "Introduction", "readings": [{"text": "Wednesday — pages 1-28", "depth": 0}]}, {"classLabel": "Week 2", "date": "", "topic": "The Principles of Punishment & Introduction to Actus Reus", "readings": [{"text": "Pages 29-51", "depth": 0}, {"text": "Pages 119-146", "depth": 0}]}, {"classLabel": "Week 3", "date": "", "topic": "Introduction to Mens Rea & Proving Culpability", "readings": [{"text": "Pages 147-193", "depth": 0}]}, {"classLabel": "Week 4", "date": "", "topic": "Mens Rea: Proving Culpability (Cont.); Causation", "readings": [{"text": "Pages 193-240", "depth": 0}]}, {"classLabel": "Week 5", "date": "", "topic": "Criminal Homicide", "readings": [{"text": "Pages 241-286", "depth": 0}]}, {"classLabel": "Week 6", "date": "", "topic": "Criminal Homicide (Cont.)", "readings": [{"text": "Pages 286-332", "depth": 0}]}, {"classLabel": "Week 7", "date": "", "topic": "Criminal Homicide (Cont.)", "readings": [{"text": "Pages 333-352", "depth": 0}, {"text": "Pages 391-414", "depth": 0}]}, {"classLabel": "Week 8", "date": "", "topic": "Sexual Assault", "readings": [{"text": "TBD", "depth": 0}]}, {"classLabel": "Week 9", "date": "", "topic": "Defenses", "readings": [{"text": "Pages 479-496", "depth": 0}]}, {"classLabel": "Week 10", "date": "", "topic": "Defenses (Cont.)", "readings": [{"text": "Pages 496-545", "depth": 0}]}, {"classLabel": "Week 11", "date": "", "topic": "Defenses: Defense of Others/Property; Excuse Defenses (Cont.)", "readings": [{"text": "Pages 546-566", "depth": 0}, {"text": "Pages 582-605", "depth": 0}]}, {"classLabel": "Week 12", "date": "", "topic": "Defenses (Cont.)", "readings": [{"text": "Pages 613-657", "depth": 0}]}, {"classLabel": "Week 13", "date": "", "topic": "Larceny", "readings": [{"text": "Pages 913-942", "depth": 0}]}, {"classLabel": "Week 14", "date": "", "topic": "Class Closing", "readings": [{"text": "Speaker & Review", "depth": 0}]}];
+const CRIMLAW_SCHEDULE = [{"classLabel": "Week 1", "date": "", "topic": "Introduction", "readings": [{"text": "Wednesday — pages 1-28", "kind": "textbook", "pages": "pp. 1-28"}]}, {"classLabel": "Week 2", "date": "", "topic": "The Principles of Punishment & Introduction to Actus Reus", "readings": [{"text": "Pages 29-51", "kind": "textbook", "pages": "pp. 29-51"}, {"text": "Pages 119-146", "kind": "textbook", "pages": "pp. 119-146"}]}, {"classLabel": "Week 3", "date": "", "topic": "Introduction to Mens Rea & Proving Culpability", "readings": [{"text": "Pages 147-193", "kind": "textbook", "pages": "pp. 147-193"}]}, {"classLabel": "Week 4", "date": "", "topic": "Mens Rea: Proving Culpability (Cont.); Causation", "readings": [{"text": "Pages 193-240", "kind": "textbook", "pages": "pp. 193-240"}]}, {"classLabel": "Week 5", "date": "", "topic": "Criminal Homicide", "readings": [{"text": "Pages 241-286", "kind": "textbook", "pages": "pp. 241-286"}]}, {"classLabel": "Week 6", "date": "", "topic": "Criminal Homicide (Cont.)", "readings": [{"text": "Pages 286-332", "kind": "textbook", "pages": "pp. 286-332"}]}, {"classLabel": "Week 7", "date": "", "topic": "Criminal Homicide (Cont.)", "readings": [{"text": "Pages 333-352", "kind": "textbook", "pages": "pp. 333-352"}, {"text": "Pages 391-414", "kind": "textbook", "pages": "pp. 391-414"}]}, {"classLabel": "Week 8", "date": "", "topic": "Sexual Assault", "readings": [{"text": "TBD", "kind": "none", "pages": ""}]}, {"classLabel": "Week 9", "date": "", "topic": "Defenses", "readings": [{"text": "Pages 479-496", "kind": "textbook", "pages": "pp. 479-496"}]}, {"classLabel": "Week 10", "date": "", "topic": "Defenses (Cont.)", "readings": [{"text": "Pages 496-545", "kind": "textbook", "pages": "pp. 496-545"}]}, {"classLabel": "Week 11", "date": "", "topic": "Defenses: Defense of Others/Property; Excuse Defenses (Cont.)", "readings": [{"text": "Pages 546-566", "kind": "textbook", "pages": "pp. 546-566"}, {"text": "Pages 582-605", "kind": "textbook", "pages": "pp. 582-605"}]}, {"classLabel": "Week 12", "date": "", "topic": "Defenses (Cont.)", "readings": [{"text": "Pages 613-657", "kind": "textbook", "pages": "pp. 613-657"}]}, {"classLabel": "Week 13", "date": "", "topic": "Larceny", "readings": [{"text": "Pages 913-942", "kind": "textbook", "pages": "pp. 913-942"}]}, {"classLabel": "Week 14", "date": "", "topic": "Class Closing", "readings": [{"text": "Speaker & Review", "kind": "none", "pages": ""}]}];
 
 // Spring 2027 courses (Constitutional Law, Criminal Law) are rendered by one
 // generic renderer: the syllabi give no calendar dates and carry nested
@@ -11507,9 +11508,9 @@ const SCHEDULE_SEMESTERS = {
     { code: "crimlaw", label: "Criminal Law" }
   ]}
 };
-let scheduleActiveSemester = null;
+let scheduleActiveSemester = "spring2027";
 
-function renderSimpleSchedule(body, schedule){
+function renderSimpleSchedule(body, schedule, courseCode){
   body.innerHTML = "";
   schedule.forEach(cls => {
     const card = document.createElement("div");
@@ -11536,15 +11537,66 @@ function renderSimpleSchedule(body, schedule){
     cls.readings.forEach(r => {
       const row = document.createElement("div");
       row.className = "schedule-reading-row";
-      if (r.depth) row.style.paddingLeft = (r.depth * 22) + "px";
       const text = document.createElement("div");
       text.className = "schedule-reading-text";
-      text.textContent = (r.depth ? "\u25E6 " : "") + r.text;
+      text.textContent = r.text;
       row.appendChild(text);
+      appendKindBadge(row, r.kind);
+      appendDocMatchBadge(row, r.kind, r.text, r.pages, courseCode);
+      if (r.kind === "textbook" || r.kind === "case" || r.kind === "reading"){
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "schedule-notes-btn";
+        btn.textContent = "Notes";
+        btn.addEventListener("click", (e) => generateSimpleCourseNotes(courseCode, cls, r, e.currentTarget));
+        row.appendChild(btn);
+      }
       card.appendChild(row);
     });
     body.appendChild(card);
   });
+}
+
+const SIMPLE_COURSE_NAMES = { conlaw: "Constitutional Law", crimlaw: "Criminal Law" };
+
+// Notes for Constitutional Law / Criminal Law readings, modeled on
+// generateContractsNotes: textbook rows look up a local file by page range,
+// case/reading rows by fuzzy title match; with no file saved yet it falls
+// back to a general-knowledge note so the button works before documents exist.
+function generateSimpleCourseNotes(courseCode, cls, reading, btn){
+  const courseName = SIMPLE_COURSE_NAMES[courseCode];
+  const folder = SCHEDULE_COURSE_TO_FOLDER[courseCode];
+  const classHeader = cls.classLabel + (cls.topic ? " \u2014 " + cls.topic : "");
+  const kind = reading.kind;
+  const generalFallback = `Using your general knowledge of this reading (if you recognize it) and the context of a 1L ${courseName} course, draft a short reading note I can use before class. Say plainly that it is based on general knowledge rather than the assigned text, and don't invent holdings, quotations, or page cites you aren't confident about.`;
+
+  const run = async () => {
+    let sourceNote, instructions, documentIds = [];
+    if (kind === "textbook"){
+      const matches = findLocalPageMatches(reading.pages, courseCode);
+      if (matches.length){
+        documentIds = matches.map(m => m.id);
+        sourceNote = `The assigned reading is ${reading.pages}. The text for ${matches.length > 1 ? "these citations is" : "this citation is"} attached below in full.`;
+        instructions = getNotesPrompt("textbook");
+      } else {
+        sourceNote = `The assigned reading is ${reading.pages}. I couldn't find a local file matching this in the documents/${folder} folder (it should be saved with a filename matching the page range, e.g. "${reading.pages}").`;
+        instructions = generalFallback;
+      }
+    } else {
+      const founds = await lookupCanvasMatches(btn, reading.text, courseCode, "Notes");
+      if (founds.length){
+        documentIds = founds.map(f => f.id);
+        sourceNote = `I found ${founds.length > 1 ? "matching documents" : "a matching document"}, titled ${founds.map(f => `"${f.title}"`).join(", ")}, among the materials imported into this app; the full text is attached below.`;
+        instructions = getNotesPrompt(kind === "case" ? "case" : "reading");
+      } else {
+        sourceNote = `I couldn't find a matching document among the materials imported into this app (it may not be saved into documents/${folder} yet).`;
+        instructions = generalFallback;
+      }
+    }
+    const prompt = `I'm prepping for ${courseName}, ${classHeader}. The assigned reading is: "${reading.text}."\n\n${sourceNote}\n\n${instructions}`;
+    await generateReadingReport({ course: courseCode, classLabel: cls.classLabel, title: reading.text, prompt, documentIds, btn });
+  };
+  run();
 }
 
 function renderScheduleCourseSwitch(){
@@ -11588,7 +11640,10 @@ const SCHEDULE_COURSE_TO_FOLDER = {
   civpro: "civil_procedure",
   contracts: "contracts",
   torts: "torts",
-  lss: "lawyering_skills_and_strategies_I"
+  lss: "lawyering_skills_and_strategies_I",
+  lss2: "lawyering_skills_and_strategies_II",
+  conlaw: "constitutional_law",
+  crimlaw: "criminal_law"
 };
 
 function docsForCourse(courseCode, docs){
@@ -11988,6 +12043,7 @@ document.getElementById("docPickerSearch").addEventListener("input", (e) => rend
 document.getElementById("docPickerCloseBtn").addEventListener("click", closeDocumentPicker);
 
 function renderSchedule(){
+  if (!document.querySelector("#scheduleCourseSwitch .schedule-course-btn")) renderScheduleCourseSwitch();
   const note = document.getElementById("scheduleNote");
   const body = document.getElementById("scheduleBody");
 
@@ -11997,11 +12053,9 @@ function renderSchedule(){
     return;
   }
   if (scheduleActiveCourse === "conlaw"){
-    renderSimpleSchedule(body, CONLAW_SCHEDULE);
-    note.textContent = "Readings are tentative; Professor Morales gives each next assignment at the end of class. The syllabus lists no dates.";
+    renderSimpleSchedule(body, CONLAW_SCHEDULE, "conlaw");
   } else if (scheduleActiveCourse === "crimlaw"){
-    renderSimpleSchedule(body, CRIMLAW_SCHEDULE);
-    note.textContent = "Weekly coverage from the syllabus (last updated 11.11.26); the professor may modify readings.";
+    renderSimpleSchedule(body, CRIMLAW_SCHEDULE, "crimlaw");
   } else if (scheduleActiveCourse === "civpro"){
     renderCivProSchedule(body);
   } else if (scheduleActiveCourse === "contracts"){
@@ -12655,7 +12709,9 @@ function normalizePageToken(str){
     // saved as just "102-106" instead. Stripping an optional "CB pp" prefix
     // from both sides means either naming convention still matches; this is
     // a no-op for CivPro/Torts filenames, which never carry that prefix.
-    .replace(/^CBpp\.?/i, "");
+    .replace(/^CBpp\.?/i, "")
+    // Constitutional Law / Criminal Law page ranges: "CB 349-394", "pp. 29-51".
+    .replace(/^(CB(?=\d)|pp\.?)/i, "");
 }
 
 function findLocalPageMatches(pagesStr, courseCode){

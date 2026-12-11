@@ -762,7 +762,7 @@ router.delete("/messages/:id", async (req, res) => {
   res.json({ ok: true });
 });
 
-const COURSE_FOLDERS = ["civil_procedure", "contracts", "torts", "lawyering_skills_and_strategies_I", "uncategorized"];
+const COURSE_FOLDERS = ["civil_procedure", "contracts", "torts", "lawyering_skills_and_strategies_I", "lawyering_skills_and_strategies_II", "uncategorized"];
 
 // Sets an email's course by hand (the Email tab's right-click menu on the
 // course pill). Its documents and calendar events move with it, and the
