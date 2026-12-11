@@ -85,7 +85,7 @@ function extFromContentTypeOrTitle(contentType, title){
 // renamed things to, rather than recreating the old long-form folder.
 const COURSE_FOLDER_ALIASES = [
   { match: /civil procedure/i, folder: "civil_procedure" },
-  { match: /lawyering skills/i, folder: "lawyering_skills_and_strategies" },
+  { match: /lawyering skills/i, folder: "lawyering_skills_and_strategies_I" },
   { match: /contracts/i, folder: "contracts" },
   { match: /torts/i, folder: "torts" },
 ];

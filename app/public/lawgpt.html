@@ -3704,12 +3704,11 @@ pre code {
 
     <div class="schedule-view" id="scheduleView" style="display:none;">
       <div class="schedule-wrap">
-        <div class="schedule-course-switch" id="scheduleCourseSwitch">
-          <button type="button" class="schedule-course-btn active" data-course="civpro">Civil Procedure</button>
-          <button type="button" class="schedule-course-btn" data-course="lss">Lawyering Skills &amp; Strategies</button>
-          <button type="button" class="schedule-course-btn" data-course="contracts">Contracts</button>
-          <button type="button" class="schedule-course-btn" data-course="torts">Torts</button>
+        <div class="schedule-course-switch" id="scheduleSemesterSwitch">
+          <button type="button" class="schedule-course-btn" data-semester="fall2026">Fall 2026</button>
+          <button type="button" class="schedule-course-btn" data-semester="spring2027">Spring 2027</button>
         </div>
+        <div class="schedule-course-switch" id="scheduleCourseSwitch" style="display:none;"></div>
         <div class="schedule-note" id="scheduleNote"></div>
         <div id="scheduleBody"></div>
       </div>
@@ -8749,6 +8748,7 @@ const EMAIL_COURSE_LABELS = {
   civil_procedure: "Civil Procedure",
   contracts: "Contracts",
   torts: "Torts",
+  lawyering_skills_and_strategies_I: "Lawyering Skills & Strategies I",
   lawyering_skills_and_strategies: "Lawyering Skills & Strategies",
   uncategorized: "Uncategorized"
 };
@@ -9880,7 +9880,7 @@ const CALENDAR_COURSE_COLORS = {
   civil_procedure: "#8fb3d9",
   contracts: "#e0b97a",
   torts: "#9fcc9a",
-  lawyering_skills_and_strategies: "#c8a2e0"
+  lawyering_skills_and_strategies_I: "#c8a2e0"
 };
 const CALENDAR_OTHER_COLOR = "#a3a9b3";
 
@@ -11488,6 +11488,94 @@ const TORTS_SCHEDULE = [{"classLabel":"Week 1","topic":"Introduction & Intention
 ;
 
 let scheduleActiveCourse = "civpro";
+const CONLAW_SCHEDULE = [{"classLabel": "Class 1", "date": "", "topic": "Background / Constitutional Inflection Points", "readings": [{"text": "Controversies at adoption: CB pp. 24-41", "depth": 0}, {"text": "Handout i: Chap. 1, Joseph Fishkin & William E. Forbath, The Anti-Oligarchy Constitution", "depth": 0}, {"text": "Handout 1: FDR’s Fireside Chat", "depth": 0}, {"text": "Handout 2: Bowie Remarks to the Presidential Commission on the Supreme Court of the United States, June 30, 2021 pp. 1-11.", "depth": 0}]}, {"classLabel": "Class 2", "date": "", "topic": "Fundamental Debate #1: Where Do We Look to Find Constitutional Meaning?", "readings": [{"text": "Handout 3: Bartrum, The Modalities of Constitutional Argument", "depth": 0}, {"text": "Handout 4: Using (or Choosing?) History—Dobbs, Baude, Siegel", "depth": 0}, {"text": "Excerpts of Dobbs v. Jackson Women’s Health Org,", "depth": 1}, {"text": "Handout iv: Siegel, How “History and Tradition Perpetuates Inequality, 60 Houston L. Rev. 901, pp. 920-932.", "depth": 0}]}, {"classLabel": "Class 3", "date": "", "topic": "Fundamental Debate #2: Who Decides?", "readings": [{"text": "Marbury v. Madison: pp. 254-264", "depth": 0}, {"text": "Andrew Jackson’s Veto Message: pp. 82-87", "depth": 1}, {"text": "Abraham Lincoln’s First Inaugural Address: pp. 133-39", "depth": 1}, {"text": "Departmentalism: pp. 281-85c", "depth": 0}]}, {"classLabel": "Class 4", "date": "", "topic": "Who decides (con.)? and the Road to Civil War", "readings": [{"text": "Handout 7: The Conservative Who Wants to Bring Down the Supreme Court, The New Yorker, January 5, 2023.", "depth": 0}, {"text": "Handout 5:", "depth": 0}, {"text": "Moyn Remarks to the Presidential Commission on the Supreme Court of the United States, June 30, 2021 pp. 2-5, 10-22", "depth": 1}, {"text": "Bouie, Down With Judicial Supremacy!", "depth": 1}, {"text": "Slavery Before the Civil War: pg. 94-126", "depth": 0}, {"text": "Optional: More Perfect podcast, American Pendulum II", "depth": 0}]}, {"classLabel": "Class 5", "date": "", "topic": "The Civil War, Post-Civil War and Reconstruction", "readings": [{"text": "CB 127-156", "depth": 0}, {"text": "The Thirteenth Amendment and the Civil Rights Act of 1866: pg. 156-77", "depth": 0}, {"text": "Choose one of the following to provide background for United States v. Cruikshank", "depth": 0}, {"text": "Blog Post: Danny Lewis, The 1873 Colfax Massacre Crippled the Reconstruction Era, Smithsonian Mag., Apr. 13, 2016", "depth": 1}, {"text": "Podcast: Southern Hollows, Fire & Bones (17:45) (trigger warning: the background music is really annoying)", "depth": 1}, {"text": "Podcast: This Day in History Class, Colfax Massacre – April 13, 1873 (7:00 – start at 2:00)", "depth": 1}]}, {"classLabel": "Class 6", "date": "", "topic": "The 14th Amendment – Who are the “People”?", "readings": [{"text": "Women: Handout 9: Bradwell v. Illinois", "depth": 0}, {"text": "Native Americans: Handout 10: Brest et al. re Cherokee Nation", "depth": 0}, {"text": "Asian Exclusion: Handout 11: Chae Chan Ping", "depth": 0}]}, {"classLabel": "Class 7", "date": "", "topic": "The 14th Amendment – Race & Congressional Power: The Enforcement Power", "readings": [{"text": "Strauder v. West Virginia: CB. 968-73", "depth": 0}, {"text": "Plessy v. Ferguson: CB. 973-82", "depth": 0}, {"text": "The Power to Enforce the Reconstruction Amendments", "depth": 0}, {"text": "The Civil Rights Cases: CB. 608-612", "depth": 1}, {"text": "City of Boerne & Morrison, CB: 621-639", "depth": 1}]}, {"classLabel": "Class 8", "date": "", "topic": "Congressional Power: The Enforcement Power & The Commerce Clause", "readings": [{"text": "CB: 349-394", "depth": 0}]}, {"classLabel": "Class 9", "date": "", "topic": "Commerce Clause Framework & New Deal Commerce Clause", "readings": [{"text": "CB 401-443", "depth": 0}]}, {"classLabel": "Class 10", "date": "", "topic": "Commerce Clause for Integration & Rehnquist CC.", "readings": [{"text": "CB 443-475", "depth": 0}]}, {"classLabel": "Class 11", "date": "", "topic": "The Taxing Power, the Spending Power & 10th Amendment", "readings": [{"text": "CB 475-521", "depth": 0}]}, {"classLabel": "Class 12", "date": "", "topic": "The Tenth Amendment & Obamacare on Trial", "readings": [{"text": "CB 521-556", "depth": 0}]}, {"classLabel": "Class 13", "date": "", "topic": "Taxing Power", "readings": [{"text": "CB 556-588", "depth": 0}]}, {"classLabel": "Class 14", "date": "", "topic": "Equal Protection", "readings": [{"text": "CB 953-967", "depth": 0}, {"text": "CB 982-1001", "depth": 0}]}, {"classLabel": "Class 15", "date": "", "topic": "EP Con.", "readings": [{"text": "CB 1001-1043", "depth": 0}]}, {"classLabel": "Class 16", "date": "", "topic": "EP Con.", "readings": [{"text": "CB 1043-1072", "depth": 0}]}, {"classLabel": "Class 17", "date": "", "topic": "EP Con.", "readings": [{"text": "CB 1072-1110", "depth": 0}]}, {"classLabel": "Class 18", "date": "", "topic": "EP Con.", "readings": [{"text": "CB 1110-1158", "depth": 0}]}, {"classLabel": "Class 19", "date": "", "topic": "EP Con.", "readings": [{"text": "CB 1166-70", "depth": 0}, {"text": "CB supplement 2024 pp. 75-97", "depth": 0}, {"text": "CB 1198-1217", "depth": 0}]}, {"classLabel": "Class 20", "date": "", "topic": "EP Con", "readings": [{"text": "CB 1217-1265", "depth": 0}]}, {"classLabel": "Class 21", "date": "", "topic": "Due Process", "readings": [{"text": "CB 1267-1297", "depth": 0}]}, {"classLabel": "Class 22", "date": "", "topic": "", "readings": [{"text": "CB 1305-1331", "depth": 0}, {"text": "CB 1333-46", "depth": 0}]}, {"classLabel": "Class 23", "date": "", "topic": "", "readings": [{"text": "LONGER READING LEAVE TIME!", "depth": 0}, {"text": "CB 1362-78", "depth": 0}, {"text": "CB Supplement pp. 107-162", "depth": 0}]}, {"classLabel": "Class 24", "date": "", "topic": "SDP", "readings": [{"text": "CB 1477-1500", "depth": 0}]}, {"classLabel": "Class 25", "date": "", "topic": "LGBTQ+ SDP", "readings": [{"text": "CB 1501-1536", "depth": 0}]}, {"classLabel": "Class 26", "date": "", "topic": "Executive Power", "readings": [{"text": "CB 695-723", "depth": 0}, {"text": "CB Supplement 2024 pp. 42-72", "depth": 0}, {"text": "Cass Sunstein, Opinion-The Dubious Theory Behind Trump’s Power Grab (available in dropbox)", "depth": 0}]}];
+
+const CRIMLAW_SCHEDULE = [{"classLabel": "Week 1", "date": "", "topic": "Introduction", "readings": [{"text": "Wednesday — pages 1-28", "depth": 0}]}, {"classLabel": "Week 2", "date": "", "topic": "The Principles of Punishment & Introduction to Actus Reus", "readings": [{"text": "Pages 29-51", "depth": 0}, {"text": "Pages 119-146", "depth": 0}]}, {"classLabel": "Week 3", "date": "", "topic": "Introduction to Mens Rea & Proving Culpability", "readings": [{"text": "Pages 147-193", "depth": 0}]}, {"classLabel": "Week 4", "date": "", "topic": "Mens Rea: Proving Culpability (Cont.); Causation", "readings": [{"text": "Pages 193-240", "depth": 0}]}, {"classLabel": "Week 5", "date": "", "topic": "Criminal Homicide", "readings": [{"text": "Pages 241-286", "depth": 0}]}, {"classLabel": "Week 6", "date": "", "topic": "Criminal Homicide (Cont.)", "readings": [{"text": "Pages 286-332", "depth": 0}]}, {"classLabel": "Week 7", "date": "", "topic": "Criminal Homicide (Cont.)", "readings": [{"text": "Pages 333-352", "depth": 0}, {"text": "Pages 391-414", "depth": 0}]}, {"classLabel": "Week 8", "date": "", "topic": "Sexual Assault", "readings": [{"text": "TBD", "depth": 0}]}, {"classLabel": "Week 9", "date": "", "topic": "Defenses", "readings": [{"text": "Pages 479-496", "depth": 0}]}, {"classLabel": "Week 10", "date": "", "topic": "Defenses (Cont.)", "readings": [{"text": "Pages 496-545", "depth": 0}]}, {"classLabel": "Week 11", "date": "", "topic": "Defenses: Defense of Others/Property; Excuse Defenses (Cont.)", "readings": [{"text": "Pages 546-566", "depth": 0}, {"text": "Pages 582-605", "depth": 0}]}, {"classLabel": "Week 12", "date": "", "topic": "Defenses (Cont.)", "readings": [{"text": "Pages 613-657", "depth": 0}]}, {"classLabel": "Week 13", "date": "", "topic": "Larceny", "readings": [{"text": "Pages 913-942", "depth": 0}]}, {"classLabel": "Week 14", "date": "", "topic": "Class Closing", "readings": [{"text": "Speaker & Review", "depth": 0}]}];
+
+// Spring 2027 courses (Constitutional Law, Criminal Law) are rendered by one
+// generic renderer: the syllabi give no calendar dates and carry nested
+// reading bullets, so each reading is its own line, indented by "depth".
+const SCHEDULE_SEMESTERS = {
+  fall2026: { label: "Fall 2026", courses: [
+    { code: "civpro", label: "Civil Procedure" },
+    { code: "lss", label: "Lawyering Skills & Strategies" },
+    { code: "contracts", label: "Contracts" },
+    { code: "torts", label: "Torts" }
+  ]},
+  spring2027: { label: "Spring 2027", courses: [
+    { code: "conlaw", label: "Constitutional Law" },
+    { code: "crimlaw", label: "Criminal Law" }
+  ]}
+};
+let scheduleActiveSemester = null;
+
+function renderSimpleSchedule(body, schedule){
+  body.innerHTML = "";
+  schedule.forEach(cls => {
+    const card = document.createElement("div");
+    card.className = "schedule-class-card";
+    const head = document.createElement("div");
+    head.className = "schedule-class-head";
+    const lbl = document.createElement("span");
+    lbl.className = "schedule-class-label";
+    lbl.textContent = cls.classLabel;
+    head.appendChild(lbl);
+    if (cls.date){
+      const d = document.createElement("span");
+      d.className = "schedule-class-date";
+      d.textContent = cls.date;
+      head.appendChild(d);
+    }
+    if (cls.topic){
+      const t = document.createElement("span");
+      t.className = "schedule-class-topic";
+      t.textContent = cls.topic;
+      head.appendChild(t);
+    }
+    card.appendChild(head);
+    cls.readings.forEach(r => {
+      const row = document.createElement("div");
+      row.className = "schedule-reading-row";
+      if (r.depth) row.style.paddingLeft = (r.depth * 22) + "px";
+      const text = document.createElement("div");
+      text.className = "schedule-reading-text";
+      text.textContent = (r.depth ? "\u25E6 " : "") + r.text;
+      row.appendChild(text);
+      card.appendChild(row);
+    });
+    body.appendChild(card);
+  });
+}
+
+function renderScheduleCourseSwitch(){
+  const sw = document.getElementById("scheduleCourseSwitch");
+  sw.innerHTML = "";
+  const sem = SCHEDULE_SEMESTERS[scheduleActiveSemester];
+  if (!sem){ sw.style.display = "none"; return; }
+  sw.style.display = "";
+  sem.courses.forEach(c => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "schedule-course-btn" + (c.code === scheduleActiveCourse ? " active" : "");
+    b.dataset.course = c.code;
+    b.textContent = c.label;
+    b.addEventListener("click", () => {
+      scheduleActiveCourse = c.code;
+      renderScheduleCourseSwitch();
+      renderSchedule();
+    });
+    sw.appendChild(b);
+  });
+}
+
+function selectScheduleSemester(key){
+  scheduleActiveSemester = key;
+  scheduleActiveCourse = SCHEDULE_SEMESTERS[key].courses[0].code;
+  document.querySelectorAll("#scheduleSemesterSwitch .schedule-course-btn").forEach(b => b.classList.toggle("active", b.dataset.semester === key));
+  renderScheduleCourseSwitch();
+  renderSchedule();
+}
+
 
 // Maps a schedule course code to the documents/<folder> slug local-scan.js
 // and the Canvas importer actually use (see COURSE_FOLDER_ALIASES in
@@ -11500,14 +11588,16 @@ const SCHEDULE_COURSE_TO_FOLDER = {
   civpro: "civil_procedure",
   contracts: "contracts",
   torts: "torts",
-  lss: "lawyering_skills_and_strategies"
+  lss: "lawyering_skills_and_strategies_I"
 };
 
 function docsForCourse(courseCode, docs){
   const folder = SCHEDULE_COURSE_TO_FOLDER[courseCode];
   const list = Array.isArray(docs) ? docs : [];
   if (!folder) return list;
-  return list.filter(d => d.courseId === folder || d.courseName === folder);
+  // Also accept the pre-rename slug so already-synced docs still match.
+  const legacy = folder === "lawyering_skills_and_strategies_I" ? "lawyering_skills_and_strategies" : null;
+  return list.filter(d => d.courseId === folder || d.courseName === folder || (legacy && (d.courseId === legacy || d.courseName === legacy)));
 }
 
 // Lets Settings show/edit the actual prompt text sent for each reading
@@ -11902,7 +11992,17 @@ function renderSchedule(){
   const body = document.getElementById("scheduleBody");
 
   note.innerHTML = "";
-  if (scheduleActiveCourse === "civpro"){
+  if (!scheduleActiveSemester){
+    body.innerHTML = '<div class="schedule-note">Select a semester to see its courses.</div>';
+    return;
+  }
+  if (scheduleActiveCourse === "conlaw"){
+    renderSimpleSchedule(body, CONLAW_SCHEDULE);
+    note.textContent = "Readings are tentative; Professor Morales gives each next assignment at the end of class. The syllabus lists no dates.";
+  } else if (scheduleActiveCourse === "crimlaw"){
+    renderSimpleSchedule(body, CRIMLAW_SCHEDULE);
+    note.textContent = "Weekly coverage from the syllabus (last updated 11.11.26); the professor may modify readings.";
+  } else if (scheduleActiveCourse === "civpro"){
     renderCivProSchedule(body);
   } else if (scheduleActiveCourse === "contracts"){
     renderContractsSchedule(body);
@@ -13326,12 +13426,8 @@ document.getElementById("quizScrapeRunBtn").addEventListener("click", async () =
   }
 });
 
-document.querySelectorAll("#scheduleCourseSwitch .schedule-course-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    scheduleActiveCourse = btn.dataset.course;
-    document.querySelectorAll("#scheduleCourseSwitch .schedule-course-btn").forEach(b => b.classList.toggle("active", b === btn));
-    renderSchedule();
-  });
+document.querySelectorAll("#scheduleSemesterSwitch .schedule-course-btn").forEach(btn => {
+  btn.addEventListener("click", () => selectScheduleSemester(btn.dataset.semester));
 });
 
 

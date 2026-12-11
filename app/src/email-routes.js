@@ -233,7 +233,7 @@ const COURSE_RECIPIENT_ADDRESSES = {
   civil_procedure: ["C_Law_Class_F26-LANHAM-Procedure@Central.UH.EDU"],
   torts: ["C_Law_Class_F26-SANDERS-Torts@Central.UH.EDU"],
   contracts: ["C_Law_Class_F26-BUSH-Contracts-B1@Central.UH.EDU"],
-  lawyering_skills_and_strategies: ["hatruske@Central.UH.EDU"],
+  lawyering_skills_and_strategies_I: ["hatruske@Central.UH.EDU"],
 };
 
 const COURSE_SENDER_ADDRESSES = {
@@ -246,14 +246,14 @@ const COURSE_SENDER_ADDRESSES = {
   ],
   torts: ["arkrasin@CougarNet.UH.EDU", "JSanders@Central.UH.edu"],
   contracts: ["ddbush@Central.UH.EDU", "mhleung@CougarNet.UH.EDU"],
-  lawyering_skills_and_strategies: ["hatruske@Central.UH.EDU"],
+  lawyering_skills_and_strategies_I: ["hatruske@Central.UH.EDU"],
 };
 
 // Canvas notifications all come from the same address, so they only count
 // for a course when the subject names that course's Canvas section.
 const CANVAS_NOTIFICATION_SENDER = "notifications@instructure.com";
 const CANVAS_SUBJECT_COURSES = [
-  { subject: "2026FA LAW5314 12469 - Lawyering Skills and Strategies I", folder: "lawyering_skills_and_strategies" },
+  { subject: "2026FA LAW5314 12469 - Lawyering Skills and Strategies I", folder: "lawyering_skills_and_strategies_I" },
 ];
 
 const EMAIL_ADDRESS_PATTERN = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
@@ -762,7 +762,7 @@ router.delete("/messages/:id", async (req, res) => {
   res.json({ ok: true });
 });
 
-const COURSE_FOLDERS = ["civil_procedure", "contracts", "torts", "lawyering_skills_and_strategies", "uncategorized"];
+const COURSE_FOLDERS = ["civil_procedure", "contracts", "torts", "lawyering_skills_and_strategies_I", "uncategorized"];
 
 // Sets an email's course by hand (the Email tab's right-click menu on the
 // course pill). Its documents and calendar events move with it, and the

@@ -211,7 +211,7 @@ const CLAUDE_CODE_CHAT_TOOLS = "Read,Grep,Glob";
 const CLAUDE_CODE_CHAT_TOOLS_NOTE =
   "You can look things up in the user's files with the Read, Grep and Glob tools: " +
   "their class notes are under notes/<course>/ and course readings under documents/<course>/ " +
-  "(courses: civil_procedure, contracts, torts, lawyering_skills_and_strategies). " +
+  "(courses: civil_procedure, contracts, torts, lawyering_skills_and_strategies_I). " +
   "Use them whenever the question refers to the user's notes or readings. " +
   "Reply with only your final answer -- never write out tool calls or commands as text.";
 
@@ -1552,7 +1552,7 @@ const MOVABLE_COURSE_IDS = new Set([
   "civil_procedure",
   "contracts",
   "torts",
-  "lawyering_skills_and_strategies",
+  "lawyering_skills_and_strategies_I",
   "uncategorized"
 ]);
 
