@@ -34,187 +34,33 @@
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
+const {
+  CACHE_DIR, MODEL_ID, DIM, QUERY_PREFIX, EMBED_BATCH, MAX_K, STOP,
+  chunkText, embedTexts, tokenize, writeIndex, readIndex, keywordOnly
+} = require("./rag-core");
+const userRag = require("./user-rag");
 
-const CACHE_DIR = path.join(__dirname, "..", ".rag-cache");
 const INDEX_FILE = path.join(CACHE_DIR, "index.json");
 const VECTORS_FILE = path.join(CACHE_DIR, "vectors.bin");
 const BM25_FILE = path.join(CACHE_DIR, "bm25.bin");
-
-const MODEL_ID = "Xenova/bge-small-en-v1.5";
-const DIM = 384;
-const QUERY_PREFIX = "Represent this sentence for searching relevant passages: ";
-
-const CHUNK_CHARS = 1800;
-const CHUNK_OVERLAP = 200;
-const EMBED_BATCH = 16;
-const MAX_K = 20;
-
-// ---------- chunking ----------
-
-// Paragraph-aware: pack whole paragraphs up to CHUNK_CHARS, hard-split any
-// single paragraph that is longer than that, and start each new chunk with the
-// tail of the previous one so a sentence on a boundary appears whole in one.
-function chunkText(text) {
-  const clean = String(text || "").replace(/\r\n?/g, "\n").replace(/[ \t]+/g, " ").trim();
-  if (!clean) return [];
-  const pieces = [];
-  for (const para of clean.split(/\n\s*\n+/)) {
-    let p = para.trim();
-    while (p.length > CHUNK_CHARS) {
-      let cut = p.lastIndexOf(". ", CHUNK_CHARS);
-      if (cut < CHUNK_CHARS * 0.5) cut = p.lastIndexOf(" ", CHUNK_CHARS);
-      if (cut < CHUNK_CHARS * 0.5) cut = CHUNK_CHARS;
-      pieces.push(p.slice(0, cut + 1).trim());
-      p = p.slice(cut + 1).trim();
-    }
-    if (p) pieces.push(p);
-  }
-  const chunks = [];
-  let cur = "";
-  for (const piece of pieces) {
-    if (cur && cur.length + piece.length + 2 > CHUNK_CHARS) {
-      chunks.push(cur);
-      cur = cur.slice(-CHUNK_OVERLAP).replace(/^\S*\s/, "") + "\n\n" + piece;
-    } else {
-      cur = cur ? cur + "\n\n" + piece : piece;
-    }
-  }
-  if (cur.trim()) chunks.push(cur);
-  return chunks;
-}
-
-// ---------- embedding ----------
-
-let extractorPromise = null;
-function getExtractor() {
-  if (!extractorPromise) {
-    extractorPromise = import("@huggingface/transformers")
-      .then(({ pipeline }) => pipeline("feature-extraction", MODEL_ID, { dtype: "q8" }))
-      .catch(err => { extractorPromise = null; throw err; });
-  }
-  return extractorPromise;
-}
-
-async function embedTexts(texts) {
-  const extractor = await getExtractor();
-  const out = await extractor(texts, { pooling: "cls", normalize: true });
-  const data = out.data; // Float32Array, texts.length * DIM
-  const rows = [];
-  for (let i = 0; i < texts.length; i++) rows.push(data.slice(i * DIM, (i + 1) * DIM));
-  return rows;
-}
 
 // ---------- index on disk / in memory ----------
 
 // { model, docs: { [docKey]: { hash, fileName, course, start, count } }, chunks: [{ docKey, fileName, course, n, text }] }
 let loaded = null; // { meta, vectors:Float32Array, bm25, mtime }
 
-function tokenize(s) {
-  return String(s || "").toLowerCase().match(/[a-z0-9§]+(?:['’][a-z]+)?/g) || [];
-}
-
-const STOP = new Set("a an and are as at be by for from has have in is it its of on or that the this to was were which with not but if their they them then than there these those what when who whom why how about into over under between within also can could would should may might will shall do does did".split(" "));
-
-// A compact inverted index: one shared vocabulary, and all postings in two
-// typed arrays (chunk number, term frequency), with each term's slice found
-// through offsets[]. A Map per chunk was several times larger than the text
-// itself (~200 MB for this corpus).
-function termsOf(c) {
-  return tokenize(c.fileName + " " + c.text).filter(t => !STOP.has(t));
-}
-
-function buildBm25(chunks) {
-  const vocab = new Map(); // term -> term number
-  const df = [];
-  const lens = new Int32Array(chunks.length);
-  const counts = new Map(); // reused for every chunk
-  const countChunk = c => {
-    counts.clear();
-    const terms = termsOf(c);
-    for (const t of terms) counts.set(t, (counts.get(t) || 0) + 1);
-    return terms.length;
-  };
-
-  chunks.forEach((c, i) => {
-    lens[i] = countChunk(c);
-    for (const t of counts.keys()) {
-      let id = vocab.get(t);
-      if (id === undefined) { id = df.length; vocab.set(t, id); df.push(0); }
-      df[id]++;
-    }
-  });
-
-  const offsets = new Int32Array(df.length + 1);
-  for (let id = 0; id < df.length; id++) offsets[id + 1] = offsets[id] + df[id];
-  const postDoc = new Int32Array(offsets[df.length]);
-  const postTf = new Uint16Array(offsets[df.length]);
-  const next = offsets.slice(0, df.length);
-  chunks.forEach((c, i) => {
-    countChunk(c);
-    for (const [t, f] of counts) {
-      const at = next[vocab.get(t)]++;
-      postDoc[at] = i;
-      postTf[at] = Math.min(f, 65535);
-    }
-  });
-
-  let total = 0;
-  for (const len of lens) total += len;
-  return { vocab, offsets, postDoc, postTf, lens, avg: total / (chunks.length || 1), N: chunks.length };
-}
-
-// The keyword index is built once, at indexing time, and saved: building it at
-// load time churns through far more memory than the finished index takes.
-// File layout: uint32 header length, JSON header (space-padded to 4 bytes),
-// then offsets, lens, postDoc (int32) and postTf (uint16).
-function writeBm25(file, b) {
-  let header = JSON.stringify({ N: b.N, avg: b.avg, postings: b.postDoc.length, terms: [...b.vocab.keys()] });
-  header += " ".repeat((4 - Buffer.byteLength(header) % 4) % 4);
-  const size = Buffer.alloc(4);
-  size.writeUInt32LE(Buffer.byteLength(header));
-  const parts = [b.offsets, b.lens, b.postDoc, b.postTf].map(a => Buffer.from(a.buffer, a.byteOffset, a.byteLength));
-  fs.writeFileSync(file, Buffer.concat([size, Buffer.from(header), ...parts]));
-}
-
-// null if the file is missing or doesn't belong to this many chunks.
-function readBm25(chunkCount) {
-  let buf;
-  try { buf = fs.readFileSync(BM25_FILE); } catch { return null; }
-  const headerLen = buf.readUInt32LE(0);
-  const h = JSON.parse(buf.toString("utf8", 4, 4 + headerLen));
-  if (h.N !== chunkCount) return null;
-  let at = buf.byteOffset + 4 + headerLen;
-  const take = (Type, n) => { const a = new Type(buf.buffer, at, n); at += n * Type.BYTES_PER_ELEMENT; return a; };
-  const offsets = take(Int32Array, h.terms.length + 1);
-  const lens = take(Int32Array, h.N);
-  const postDoc = take(Int32Array, h.postings);
-  const postTf = take(Uint16Array, h.postings);
-  return { vocab: new Map(h.terms.map((t, i) => [t, i])), offsets, lens, postDoc, postTf, avg: h.avg, N: h.N };
-}
-
 function loadIndex() {
   let mtime;
   try { mtime = fs.statSync(INDEX_FILE).mtimeMs + ":" + fs.statSync(VECTORS_FILE).mtimeMs; } catch { return null; }
   if (loaded && loaded.mtime === mtime) return loaded;
-  const meta = JSON.parse(fs.readFileSync(INDEX_FILE, "utf8"));
-  if (meta.model !== MODEL_ID) return null;
-  const buf = fs.readFileSync(VECTORS_FILE);
-  const vectors = new Float32Array(buf.buffer, buf.byteOffset, buf.byteLength / 4);
-  if (vectors.length !== meta.chunks.length * DIM) return null; // half-written / stale
-  // Built here only if bm25.bin wasn't copied along with the rest.
-  loaded = { meta, vectors, bm25: readBm25(meta.chunks.length) || buildBm25(meta.chunks), mtime };
+  const index = readIndex(CACHE_DIR);
+  if (!index) return null;
+  loaded = { ...index, mtime };
   return loaded;
 }
 
 function saveIndex(meta, vectors) {
-  fs.mkdirSync(CACHE_DIR, { recursive: true });
-  const tmpI = INDEX_FILE + ".tmp", tmpV = VECTORS_FILE + ".tmp", tmpB = BM25_FILE + ".tmp";
-  writeBm25(tmpB, buildBm25(meta.chunks));
-  fs.renameSync(tmpB, BM25_FILE);
-  fs.writeFileSync(tmpV, Buffer.from(vectors.buffer, vectors.byteOffset, vectors.byteLength));
-  fs.writeFileSync(tmpI, JSON.stringify(meta));
-  fs.renameSync(tmpV, VECTORS_FILE);
-  fs.renameSync(tmpI, INDEX_FILE);
+  writeIndex(CACHE_DIR, meta, vectors);
   loaded = null;
 }
 
@@ -298,8 +144,6 @@ async function doSync(docs, log) {
   return { docs: Object.keys(newDocs).length, chunks: newChunks.length, embedded, removed, reused };
 }
 
-function keywordOnly() { return String(process.env.RAG_MODE || "").toLowerCase() === "keyword"; }
-
 let syncTimer = null;
 // Debounced, fire-and-forget re-index -- called after a document scan. Off
 // unless RAG_BUILD_INDEX=true (see the note at the top of this file).
@@ -328,71 +172,100 @@ function matchCourse(chunkCourse, wanted) {
   return a === b || a.includes(b) || b.includes(a);
 }
 
-// Returns { ok, results:[{ fileName, course, n, text, score }], note? }
-async function search(query, { course, k = 8 } = {}) {
-  query = String(query || "").trim();
-  if (!query) return { ok: false, note: "Empty query." };
-  const idx = loadIndex();
-  if (!idx || !idx.meta.chunks.length) {
-    return { ok: false, note: "The course-materials index hasn't been built on this machine yet. Search the files directly instead." };
-  }
-  k = Math.min(Math.max(parseInt(k, 10) || 8, 1), MAX_K);
-  const { meta, vectors, bm25 } = idx;
+// Keyword statistics over every index being searched, so their BM25 scores are
+// comparable. Scored on its own, a small personal index would rate even a
+// unique word as common and lose to ordinary matches in the shared files.
+function corpusStats(parts, terms) {
+  const N = parts.reduce((n, p) => n + p.bm25.N, 0);
+  const avg = parts.reduce((n, p) => n + p.bm25.avg * p.bm25.N, 0) / N;
+  const idf = new Map(terms.map(t => {
+    const df = parts.reduce((n, p) => {
+      const id = p.bm25.vocab.get(t);
+      return id === undefined ? n : n + p.bm25.offsets[id + 1] - p.bm25.offsets[id];
+    }, 0);
+    return [t, Math.log(1 + (N - df + 0.5) / (df + 0.5))];
+  }));
+  return { avg, idf };
+}
 
-  let candidates = null;
-  if (course) {
-    candidates = [];
-    meta.chunks.forEach((c, i) => { if (matchCourse(c.course, course)) candidates.push(i); });
-    if (!candidates.length) {
-      return { ok: true, results: [], note: `No course matches "${course}". Courses: ${courses().join(", ")}.` };
-    }
-  }
-  const ids = candidates || meta.chunks.map((_, i) => i);
-
-  // vector ranking (skipped in keyword mode, which never loads the model)
-  let vecScore = [];
-  if (!keywordOnly()) {
-    const [qv] = await embedTexts([QUERY_PREFIX + query]);
-    vecScore = ids.map(i => {
+// One part = one index (shared, or the user's). Scores every allowed passage.
+function scorePart(part, terms, stats, qv, course) {
+  const { meta, vectors, bm25 } = part;
+  const allowed = i => !course || matchCourse(meta.chunks[i].course, course);
+  const vec = [];
+  if (qv) {
+    meta.chunks.forEach((c, i) => {
+      if (c.e === 0 || !allowed(i)) return; // not embedded yet: keyword only
       let s = 0;
       const o = i * DIM;
       for (let d = 0; d < DIM; d++) s += qv[d] * vectors[o + d];
-      return [i, s];
-    }).sort((a, b) => b[1] - a[1]);
+      vec.push([c, s]);
+    });
   }
-
-  // BM25 ranking
-  const terms = [...new Set(tokenize(query).filter(t => !STOP.has(t)))];
   const k1 = 1.4, b = 0.75;
-  const allowed = candidates && new Set(candidates);
   const scores = new Map();
   for (const t of terms) {
     const id = bm25.vocab.get(t);
     if (id === undefined) continue;
     const from = bm25.offsets[id], to = bm25.offsets[id + 1];
-    const idf = Math.log(1 + (bm25.N - (to - from) + 0.5) / (to - from + 0.5));
+    const idf = stats.idf.get(t);
     for (let at = from; at < to; at++) {
       const i = bm25.postDoc[at];
-      if (allowed && !allowed.has(i)) continue;
+      if (!allowed(i)) continue;
       const f = bm25.postTf[at];
-      const s = idf * (f * (k1 + 1)) / (f + k1 * (1 - b + b * bm25.lens[i] / bm25.avg));
+      const s = idf * (f * (k1 + 1)) / (f + k1 * (1 - b + b * bm25.lens[i] / stats.avg));
       scores.set(i, (scores.get(i) || 0) + s);
     }
   }
   // ties broken by chunk number, so results don't depend on term order
-  const kwScore = [...scores.entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0]);
+  const kw = [...scores.entries()].sort((a, b) => a[0] - b[0]).map(([i, s]) => [meta.chunks[i], s]);
+  return { vec, kw };
+}
 
-  // reciprocal rank fusion
+// Returns { ok, results:[{ fileName, course, source, n, text, score }], note? }
+// userId (from the signed-in session only) adds that user's uploads and notes.
+async function search(query, { course, k = 8, userId } = {}) {
+  query = String(query || "").trim();
+  if (!query) return { ok: false, note: "Empty query." };
+  const parts = [];
+  const shared = loadIndex();
+  if (shared && shared.meta.chunks.length) parts.push(shared);
+  if (userId) {
+    try {
+      const mine = await userRag.getUserIndex(userId);
+      if (mine) parts.push(mine);
+    } catch (err) {
+      console.error("[rag] couldn't load the user's index:", err.message);
+    }
+  }
+  if (!parts.length) {
+    return { ok: false, note: "The course-materials index hasn't been built on this machine yet. Search the files directly instead." };
+  }
+  k = Math.min(Math.max(parseInt(k, 10) || 8, 1), MAX_K);
+
+  // vector ranking is skipped in keyword mode, which never loads the model
+  const qv = keywordOnly() ? null : (await embedTexts([QUERY_PREFIX + query]))[0];
+  const terms = [...new Set(tokenize(query).filter(t => !STOP.has(t)))];
+  const stats = corpusStats(parts, terms);
+  const scored = parts.map(p => scorePart(p, terms, stats, qv, course));
+
+  // reciprocal rank fusion of the two rankings, across both indexes
   const fused = new Map();
   const RRF = 60;
-  vecScore.slice(0, 100).forEach(([i], r) => fused.set(i, (fused.get(i) || 0) + 1 / (RRF + r + 1)));
-  kwScore.slice(0, 100).forEach(([i], r) => fused.set(i, (fused.get(i) || 0) + 1 / (RRF + r + 1)));
-
+  [scored.flatMap(p => p.vec), scored.flatMap(p => p.kw)].forEach((list, ranking) => {
+    list.sort((a, b) => b[1] - a[1]).slice(0, 100).forEach(([c], r) => {
+      // A passage not embedded yet can't appear in the vector ranking, so its
+      // keyword rank counts twice; otherwise new uploads and notes would be
+      // crowded out by everything that is in both.
+      const weight = ranking === 1 && qv && c.e === 0 ? 2 : 1;
+      fused.set(c, (fused.get(c) || 0) + weight / (RRF + r + 1));
+    });
+  });
   const top = [...fused.entries()].sort((a, b) => b[1] - a[1]).slice(0, k);
-  return {
-    ok: true,
-    results: top.map(([i, score]) => ({ ...meta.chunks[i], score: Number(score.toFixed(4)) }))
-  };
+  if (!top.length && course) {
+    return { ok: true, results: [], note: `Nothing found for course "${course}". Courses: ${courses().join(", ")}.` };
+  }
+  return { ok: true, results: top.map(([c, score]) => ({ ...c, score: Number(score.toFixed(4)) })) };
 }
 
 // The text both tool wrappers hand back to the model.
@@ -400,7 +273,7 @@ function formatResults(res) {
   if (!res.ok) return res.note;
   if (!res.results.length) return res.note || "No matching passages.";
   return res.results
-    .map(r => `SOURCE: ${r.fileName} (course: ${r.course}, passage ${r.n + 1})\n${r.text}`)
+    .map(r => `SOURCE: ${r.fileName} (${r.source ? r.source + ", not a file on disk, " : ""}course: ${r.course}, passage ${r.n + 1})\n${r.text}`)
     .join("\n\n---\n\n");
 }
 

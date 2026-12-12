@@ -137,4 +137,18 @@ async function sync(userId, { upserts, deletes, order }){
   }
 }
 
-module.exports = { listStubs, getReport, getAllReports, sync };
+// For search (user-rag.js): ids and change stamps only, so checking for new
+// text downloads none of it.
+async function listStamps(userId){
+  if (!appPool || !userId) return [];
+  const result = await appPool.query("SELECT id, updated_at FROM saved_reports WHERE user_id = $1 ORDER BY id", [userId]);
+  return result.rows.map(r => ({ id: r.id, stamp: new Date(r.updated_at).toISOString() }));
+}
+
+async function getByIds(userId, ids){
+  if (!appPool || !userId || !ids.length) return [];
+  const result = await appPool.query("SELECT id, data FROM saved_reports WHERE user_id = $1 AND id = ANY($2::text[])", [userId, ids]);
+  return result.rows;
+}
+
+module.exports = { listStamps, getByIds, listStubs, getReport, getAllReports, sync };

@@ -23,7 +23,7 @@ const TOOLS = [
   {
     name: "search_corpus",
     description:
-      "Search the user's law school course materials (casebook excerpts, readings, slides, handouts) by meaning and by keyword. " +
+      "Search the user's law school course materials (casebook excerpts, readings, slides, handouts), and their own uploaded documents and saved notes, by meaning and by keyword. " +
       "Returns the most relevant passages, each labelled with its source file and course. " +
       "Use it when a question is about course content and you don't know which file covers it, or when the wording in the files may differ from the question's. " +
       "Searches inside PDFs, Word and PowerPoint files too, which Grep cannot. " +

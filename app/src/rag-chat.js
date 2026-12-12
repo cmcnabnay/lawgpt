@@ -24,7 +24,7 @@ const CORPUS_TOOL = {
   type: "function",
   name: "search_corpus",
   description:
-    "Search the user's law school course materials (casebook excerpts, readings, slides, handouts) by meaning and by keyword. " +
+    "Search the user's law school course materials (casebook excerpts, readings, slides, handouts), and their own uploaded documents and saved notes, by meaning and by keyword. " +
     "Returns the most relevant passages, each labelled with its source file and course. " +
     "Call it when the question is about course content and the answer isn't already in the conversation. " +
     "Don't call it for small talk or questions that need no course materials. " +
@@ -51,13 +51,13 @@ function addUsage(a, b) {
   return out;
 }
 
-async function runSearch(call) {
+async function runSearch(call, userId) {
   let args = {};
   try { args = JSON.parse(call.arguments || "{}"); } catch { /* fall through to the error below */ }
   if (call.name !== "search_corpus") return { text: `Unknown tool: ${call.name}`, args };
   if (!args.query) return { text: "Error: query is required.", args };
   try {
-    return { text: rag.formatResults(await rag.search(args.query, { course: args.course, k: args.k })), args };
+    return { text: rag.formatResults(await rag.search(args.query, { course: args.course, k: args.k, userId })), args };
   } catch (err) {
     return { text: `Error searching the course materials: ${err.message}`, args };
   }
@@ -73,7 +73,8 @@ async function runSearch(call) {
 // fallbackWithoutTools: if the first call fails with the tool attached, retry
 //   once without it -- some free OpenRouter models reject tool definitions,
 //   and an answer without course search beats an error.
-async function callWithCorpusSearch({ callModel, body, stateful = false, fallbackWithoutTools = false }) {
+// userId: the signed-in session's user (or null), never anything the model says.
+async function callWithCorpusSearch({ callModel, body, userId = null, stateful = false, fallbackWithoutTools = false }) {
   let input = body.input;
   let result = await callModel({ ...body, tools: [CORPUS_TOOL] });
   if (!result.ok && fallbackWithoutTools) return callModel(body);
@@ -88,7 +89,7 @@ async function callWithCorpusSearch({ callModel, body, stateful = false, fallbac
 
     const outputs = [];
     for (const call of calls) {
-      const { text, args } = await runSearch(call);
+      const { text, args } = await runSearch(call, userId);
       searches.push({ query: args.query || null, course: args.course || null });
       outputs.push({ type: "function_call_output", call_id: call.call_id, output: text });
     }

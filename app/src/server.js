@@ -159,16 +159,17 @@ async function callOpenaiJson(apiKey, body) {
 // to, so a message that doesn't is still one call). Notes GENERATION never
 // gets it -- those notes must be written over exactly the attached
 // documents, not whatever a search turns up.
-function openaiRequest(apiKey, body, withCorpus) {
+function openaiRequest(apiKey, body, withCorpus, userId) {
   if (!withCorpus) return callOpenaiJson(apiKey, body);
-  return callWithCorpusSearch({ callModel: b => callOpenaiJson(apiKey, b), body, stateful: true });
+  return callWithCorpusSearch({ callModel: b => callOpenaiJson(apiKey, b), body, userId, stateful: true });
 }
 
-function openrouterRequest(model, input, withCorpus) {
+function openrouterRequest(model, input, withCorpus, userId) {
   if (!withCorpus) return callOpenrouter(model, input);
   return callWithCorpusSearch({
     callModel: b => callOpenrouter(b.model, b.input, b),
     body: { model, input },
+    userId,
     fallbackWithoutTools: true
   });
 }
@@ -258,9 +259,9 @@ const CLAUDE_CODE_CHAT_TOOLS = "Read,Grep,Glob";
 // openaiRequest above). --strict-mcp-config also keeps the server account's
 // claude.ai connectors out of these runs.
 const CORPUS_MCP_TOOL = "mcp__lawgpt_corpus__search_corpus";
-const CORPUS_MCP_ARGS = () => [
+const CORPUS_MCP_ARGS = userId => [
   "--mcp-config",
-  JSON.stringify({ mcpServers: { lawgpt_corpus: ragBridge.mcpServerConfig() } }),
+  JSON.stringify({ mcpServers: { lawgpt_corpus: ragBridge.mcpServerConfig(userId) } }),
   "--strict-mcp-config"
 ];
 const CLAUDE_CODE_CORPUS_NOTE =
@@ -279,7 +280,7 @@ const CLAUDE_CODE_CHAT_TOOLS_NOTE =
 // prompt can't carry a file), which in turn requires stream-json output with
 // --verbose -- so that mode is only used when there are PDFs to send, and
 // every other call keeps the original plain-text/JSON path.
-function runClaudeCode({ model, systemPrompt, userPrompt, resumeSessionId, pdfFiles = [], corpusSearch = false }) {
+function runClaudeCode({ model, systemPrompt, userPrompt, resumeSessionId, pdfFiles = [], corpusSearch = false, userId = null }) {
   return new Promise((resolve) => {
     const sessionId = resumeSessionId || crypto.randomUUID();
     const resumeHint = `Resume it from SSH: cd ${CLAUDE_CODE_REPO_ROOT} && claude --resume ${sessionId}`;
@@ -302,7 +303,7 @@ function runClaudeCode({ model, systemPrompt, userPrompt, resumeSessionId, pdfFi
       "--model", model || CLAUDE_CODE_DEFAULT_MODEL
     ];
     args.push("--system-prompt", (systemPrompt ? systemPrompt + "\n\n" : "") + CLAUDE_CODE_CHAT_TOOLS_NOTE + (corpusSearch ? CLAUDE_CODE_CORPUS_NOTE : ""));
-    if (corpusSearch) args.push(...CORPUS_MCP_ARGS());
+    if (corpusSearch) args.push(...CORPUS_MCP_ARGS(userId));
 
     console.log(`[claude-code] ${resumeSessionId ? "resuming" : "starting"} session ${sessionId} on ${model || CLAUDE_CODE_DEFAULT_MODEL}`);
 
@@ -1213,17 +1214,17 @@ app.post("/api/chat", async (req, res) => {
 
       if (useClaudeCode) {
         const { systemText, transcript } = flattenMessagesToPrompt(passthroughInput);
-        const result = await runClaudeCode({ model: claudeCodeModel, systemPrompt: systemText, userPrompt: transcript, corpusSearch: true });
+        const result = await runClaudeCode({ model: claudeCodeModel, systemPrompt: systemText, userPrompt: transcript, corpusSearch: true, userId: req.session && req.session.userId });
         return sendClaudeCodeResult(res, result);
       }
 
       if (useOpenai) {
-        const result = await openaiRequest(personalApiKey, { model, input: passthroughInput }, true);
+        const result = await openaiRequest(personalApiKey, { model, input: passthroughInput }, true, req.session && req.session.userId);
         return res.status(result.status).json(result.data);
       }
 
       const selectedOpenrouterModel = OPENROUTER_MODEL_IDS.has(model) ? model : OPENROUTER_MODEL;
-      const result = await openrouterRequest(selectedOpenrouterModel, passthroughInput, true);
+      const result = await openrouterRequest(selectedOpenrouterModel, passthroughInput, true, req.session && req.session.userId);
       return res.status(result.ok ? result.status : 502).json(result.data);
     }
 
@@ -1287,7 +1288,7 @@ app.post("/api/chat", async (req, res) => {
           `Canvas course materials:\n\n${context || "(No relevant Canvas documents found.)"}\n\n` +
           `User question:\n${question}`;
       }
-      const result = await runClaudeCode({ model: claudeCodeModel, systemPrompt: developerText, userPrompt, resumeSessionId: claudeSessionId || undefined, pdfFiles, corpusSearch: Boolean(allowGeneralKnowledge) });
+      const result = await runClaudeCode({ model: claudeCodeModel, systemPrompt: developerText, userPrompt, resumeSessionId: claudeSessionId || undefined, pdfFiles, corpusSearch: Boolean(allowGeneralKnowledge), userId: sessionUserId });
       if (result.ok) {
         const realDocNames = attachedDocuments.map(doc => doc.fileName || doc.title).filter(Boolean);
         result.text = fixDocumentFieldsInText(result.text, realDocNames);
@@ -1328,7 +1329,7 @@ app.post("/api/chat", async (req, res) => {
           { role: "developer", content: [{ type: "input_text", text: developerText }] },
           { role: "user", content: [{ type: "input_text", text: question }] }
         ]
-      }, Boolean(allowGeneralKnowledge));
+      }, Boolean(allowGeneralKnowledge), sessionUserId);
 
       const data = followUp.data;
       const realDocNames = attachedDocuments.map(doc => doc.fileName || doc.title).filter(Boolean);
@@ -1396,7 +1397,7 @@ app.post("/api/chat", async (req, res) => {
         }
       ];
 
-      const openaiResult = await openaiRequest(personalApiKey, { model, input: augmentedInput }, Boolean(allowGeneralKnowledge));
+      const openaiResult = await openaiRequest(personalApiKey, { model, input: augmentedInput }, Boolean(allowGeneralKnowledge), sessionUserId);
 
       const data = openaiResult.data;
 
@@ -1443,7 +1444,7 @@ app.post("/api/chat", async (req, res) => {
     // Use the client's chosen model only if it's in the allow-list above --
     // never forward an arbitrary client-supplied string to OpenRouter.
     const selectedOpenrouterModel = OPENROUTER_MODEL_IDS.has(model) ? model : OPENROUTER_MODEL;
-    const result = await openrouterRequest(selectedOpenrouterModel, openrouterInput, Boolean(allowGeneralKnowledge));
+    const result = await openrouterRequest(selectedOpenrouterModel, openrouterInput, Boolean(allowGeneralKnowledge), sessionUserId);
 
     if (result.ok) {
       const realDocNames = attachedDocuments.map(doc => doc.fileName || doc.title).filter(Boolean);

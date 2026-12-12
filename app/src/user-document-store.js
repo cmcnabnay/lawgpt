@@ -146,4 +146,28 @@ async function removeDocument(userId, id) {
   return result.rowCount > 0;
 }
 
-module.exports = { getAllForUser, getDocument, getDocumentByFileName, addDocument, updateDocument, removeDocument };
+// For search (user-rag.js): ids and change stamps only (a document's text
+// never changes after insert; its course can).
+async function listStamps(userId) {
+  if (!appPool || !userId) return [];
+  const result = await appPool.query("SELECT id, added_at, course_id, course_name FROM user_documents WHERE user_id = $1 ORDER BY id", [userId]);
+  return result.rows.map(r => ({ id: String(r.id), stamp: [new Date(r.added_at).toISOString(), r.course_id, r.course_name].join("|") }));
+}
+
+async function getTexts(userId, ids) {
+  if (!appPool || !userId || !ids.length) return [];
+  const result = await appPool.query(
+    "SELECT id, user_id, title, course_id, course_name, file_name, text, added_at FROM user_documents WHERE user_id = $1 AND id = ANY($2::uuid[])",
+    [userId, ids]
+  );
+  return result.rows.map(rowToDocument);
+}
+
+// Every account with something to index -- for `npm run rag:index`.
+async function listIndexableUserIds() {
+  if (!appPool) return [];
+  const result = await appPool.query("SELECT user_id FROM user_documents UNION SELECT user_id FROM saved_reports");
+  return result.rows.map(r => String(r.user_id));
+}
+
+module.exports = { listStamps, getTexts, listIndexableUserIds, getAllForUser, getDocument, getDocumentByFileName, addDocument, updateDocument, removeDocument };

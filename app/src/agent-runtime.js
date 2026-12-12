@@ -428,7 +428,7 @@ function emailMcpArgs(userId){
         args: [EMAIL_MCP_SERVER],
         env: { LAWGPT_EMAIL_USER_ID: String(userId || "") }
       },
-      lawgpt_corpus: ragBridge.mcpServerConfig()
+      lawgpt_corpus: ragBridge.mcpServerConfig(userId)
     }
   };
   return ["--mcp-config", JSON.stringify(config), "--strict-mcp-config"];
@@ -474,7 +474,7 @@ const ADMIN_PROMPT_NOTE =
 
 const RESTRICTED_PROMPT_NOTE =
   "\n\n---\n\nYou can only read files under documents/ and notes/, search the course materials by meaning with " +
-  "the search_corpus tool (it also searches inside PDF, Word and PowerPoint files, which Grep can't; prefer it for " +
+  "the search_corpus tool (it also searches inside PDF, Word and PowerPoint files, which Grep can't, and the user's own uploaded documents and saved notes; prefer it for " +
   "questions about course content when you don't know which file covers it, then Read the source file for the full text), " +
   "and read the user's own synced email through the search_emails and read_email tools. You cannot edit, create or save files or documents anywhere " +
   "(including claude.ai), run commands, or fetch URLs -- put your whole answer in your response.";
