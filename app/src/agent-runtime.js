@@ -409,11 +409,15 @@ const RESTRICTED_SETTINGS = JSON.stringify({
 // Every run gets the lawgpt-email MCP server (email-mcp-server.js), pinned
 // to the signed-in user's id through its environment -- the only way the
 // agent reads email. The tools take no user id, so a run can only ever see
-// its own user's rows in email_messages. --strict-mcp-config (both modes)
-// keeps every other MCP server out, including the server account's own
-// claude.ai connectors such as Microsoft 365.
+// its own user's rows in email_messages. It also gets lawgpt-corpus
+// (rag-mcp-server.js), whose search_corpus tool searches the course
+// materials by meaning (including inside PDF/Word/PowerPoint files, which
+// Grep can't read). --strict-mcp-config (both modes) keeps every other MCP
+// server out, including the server account's own claude.ai connectors such
+// as Microsoft 365.
 const EMAIL_MCP_SERVER = path.join(__dirname, "email-mcp-server.js");
-const EMAIL_TOOLS = ["mcp__lawgpt_email__search_emails", "mcp__lawgpt_email__read_email"];
+const CORPUS_MCP_SERVER = path.join(__dirname, "rag-mcp-server.js");
+const MCP_TOOLS = ["mcp__lawgpt_email__search_emails", "mcp__lawgpt_email__read_email", "mcp__lawgpt_corpus__search_corpus"];
 
 function emailMcpArgs(userId){
   const config = {
@@ -423,6 +427,11 @@ function emailMcpArgs(userId){
         command: process.execPath,
         args: [EMAIL_MCP_SERVER],
         env: { LAWGPT_EMAIL_USER_ID: String(userId || "") }
+      },
+      lawgpt_corpus: {
+        type: "stdio",
+        command: process.execPath,
+        args: [CORPUS_MCP_SERVER]
       }
     }
   };
@@ -440,10 +449,10 @@ const ADMIN_SETTINGS = JSON.stringify({
 });
 
 function permissionArgs(restricted, userId){
-  if (!restricted) return ["--permission-mode", "auto", "--allowedTools", ...EMAIL_TOOLS, "--settings", ADMIN_SETTINGS, ...emailMcpArgs(userId)];
+  if (!restricted) return ["--permission-mode", "auto", "--allowedTools", ...MCP_TOOLS, "--settings", ADMIN_SETTINGS, ...emailMcpArgs(userId)];
   return [
     "--permission-mode", "dontAsk",
-    "--allowedTools", "Read(./documents/**)", "Read(./notes/**)", "Glob", "Grep", "WebSearch", ...EMAIL_TOOLS,
+    "--allowedTools", "Read(./documents/**)", "Read(./notes/**)", "Glob", "Grep", "WebSearch", ...MCP_TOOLS,
     "--disallowedTools", "Bash", "Edit", "Write", "NotebookEdit", "WebFetch", "Agent",
     "--settings", RESTRICTED_SETTINGS,
     ...emailMcpArgs(userId)
@@ -455,8 +464,10 @@ const ADMIN_PROMPT_NOTE =
   "modify anything under documents/. Otherwise put your output in your response.";
 
 const RESTRICTED_PROMPT_NOTE =
-  "\n\n---\n\nYou can only read files under documents/ and notes/, and the user's own synced email through " +
-  "the search_emails and read_email tools. You cannot edit, create or save files or documents anywhere " +
+  "\n\n---\n\nYou can only read files under documents/ and notes/, search the course materials by meaning with " +
+  "the search_corpus tool (it also searches inside PDF, Word and PowerPoint files, which Grep can't; prefer it for " +
+  "questions about course content when you don't know which file covers it, then Read the source file for the full text), " +
+  "and read the user's own synced email through the search_emails and read_email tools. You cannot edit, create or save files or documents anywhere " +
   "(including claude.ai), run commands, or fetch URLs -- put your whole answer in your response.";
 
 // Sends a follow-up message into an already-finished run's own Claude Code

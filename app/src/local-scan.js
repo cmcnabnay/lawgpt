@@ -12,6 +12,7 @@ const fs = require("fs");
 const path = require("path");
 
 const documentStore = require("./document-store");
+const rag = require("./rag-store");
 const { extractText, DOCS_ROOT } = require("./canvas-routes");
 
 const MAX_STORED_PDF_BYTES = 20 * 1024 * 1024; // same cap canvas-routes.js uses
@@ -161,6 +162,12 @@ async function doScan() {
       added++;
     }
   }
+
+  // Keep the search_corpus index (rag-store.js) in step with what's on disk.
+  // Debounced and fire-and-forget: embedding new files takes a while and must
+  // not hold up the scan (or the request that triggered it). Unchanged
+  // documents are skipped, so a scan that found nothing new costs nothing.
+  rag.scheduleSync(() => documentStore.getAllDocuments());
 
   return added;
 }
