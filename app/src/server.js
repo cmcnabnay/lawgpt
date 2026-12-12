@@ -38,6 +38,7 @@ const quizCorpus = require("./quiz-corpus");
 const { scanLocalDocuments } = require("./local-scan");
 const { callWithCorpusSearch } = require("./rag-chat");
 const ragBridge = require("./rag-bridge");
+const { RESTRICTED_SETTINGS, COURSE_READ_RULES, NO_SKILLS_ARGS } = require("./agent-runtime");
 
 app.use(cors());
 
@@ -289,8 +290,13 @@ function runClaudeCode({ model, systemPrompt, userPrompt, resumeSessionId, pdfFi
         ? ["--input-format", "stream-json", "--output-format", "stream-json", "--verbose"]
         : ["--output-format", "json"]),
       "--tools", CLAUDE_CODE_CHAT_TOOLS,
-      "--allowedTools", corpusSearch ? `${CLAUDE_CODE_CHAT_TOOLS},${CORPUS_MCP_TOOL}` : CLAUDE_CODE_CHAT_TOOLS,
-      "--disallowedTools", "Read(**/.env*)",
+      // Same limits as a non-admin Agent run: Read/Grep/Glob only under
+      // documents/ and notes/, and no skills (see agent-runtime.js).
+      ...NO_SKILLS_ARGS,
+      "--permission-mode", "dontAsk",
+      "--settings", RESTRICTED_SETTINGS,
+      "--allowedTools", ...COURSE_READ_RULES, ...(corpusSearch ? [CORPUS_MCP_TOOL] : []),
+      "--disallowedTools", "Skill",
       resumeSessionId ? "--resume" : "--session-id", sessionId,
       "--permission-prompts", "none",
       "--model", model || CLAUDE_CODE_DEFAULT_MODEL

@@ -444,12 +444,25 @@ const ADMIN_SETTINGS = JSON.stringify({
   permissions: { deny: [`Edit(/${REPO_DOCUMENTS}/**)`] }
 });
 
+// No run, admin or not, gets skills: the server account's skills (including
+// ones synced from its claude.ai account) are personal and aren't part of
+// LawGPT. --disable-slash-commands also stops a prompt from invoking one as
+// "/name", which denying the Skill tool alone wouldn't.
+const NO_SKILLS_ARGS = ["--disable-slash-commands"];
+
+// Glob and Grep have no rules of their own: the Read rules govern them. So
+// they must NOT be listed bare in --allowedTools -- that pre-approves them on
+// every path the server account can read. With only these Read rules under
+// dontAsk, all three are limited to documents/ and notes/.
+const COURSE_READ_RULES = ["Read(./documents/**)", "Read(./notes/**)"];
+
 function permissionArgs(restricted, userId){
-  if (!restricted) return ["--permission-mode", "auto", "--allowedTools", ...MCP_TOOLS, "--settings", ADMIN_SETTINGS, ...emailMcpArgs(userId)];
+  if (!restricted) return [...NO_SKILLS_ARGS, "--permission-mode", "auto", "--allowedTools", ...MCP_TOOLS, "--disallowedTools", "Skill", "--settings", ADMIN_SETTINGS, ...emailMcpArgs(userId)];
   return [
+    ...NO_SKILLS_ARGS,
     "--permission-mode", "dontAsk",
-    "--allowedTools", "Read(./documents/**)", "Read(./notes/**)", "Glob", "Grep", "WebSearch", ...MCP_TOOLS,
-    "--disallowedTools", "Bash", "Edit", "Write", "NotebookEdit", "WebFetch", "Agent",
+    "--allowedTools", ...COURSE_READ_RULES, "WebSearch", ...MCP_TOOLS,
+    "--disallowedTools", "Skill", "Bash", "Edit", "Write", "NotebookEdit", "WebFetch", "Agent",
     "--settings", RESTRICTED_SETTINGS,
     ...emailMcpArgs(userId)
   ];
@@ -519,4 +532,8 @@ function killRun(runId){
   liveRuns.delete(runId);
 }
 
-module.exports = { startRun, continueRun, getLiveRun, killRun, loadExternalSession };
+module.exports = {
+  permissionArgs,
+  RESTRICTED_SETTINGS,
+  COURSE_READ_RULES,
+  NO_SKILLS_ARGS, startRun, continueRun, getLiveRun, killRun, loadExternalSession };
