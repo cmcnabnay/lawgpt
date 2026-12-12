@@ -37,6 +37,7 @@ const savedReportStore = require("./saved-report-store");
 const quizCorpus = require("./quiz-corpus");
 const { scanLocalDocuments } = require("./local-scan");
 const { callWithCorpusSearch } = require("./rag-chat");
+const ragBridge = require("./rag-bridge");
 
 app.use(cors());
 
@@ -50,6 +51,12 @@ app.use(express.json({ limit: "30mb" }));
 // so express.static's automatic "/" handling won't pick it up on its own.
 const PUBLIC_DIR = path.join(__dirname, "..", "public");
 app.use(express.static(PUBLIC_DIR));
+
+// search_corpus for the Claude CLI's MCP process, answered here so the index
+// and model are loaded once, in this process (see rag-bridge.js). Guarded by a
+// per-boot secret, not by address: behind a reverse proxy every request looks
+// like localhost.
+app.post("/api/internal/corpus-search", ragBridge.handler);
 app.get("/", (req, res) => {
   res.sendFile(path.join(PUBLIC_DIR, "lawgpt.html"));
 });
@@ -250,9 +257,9 @@ const CLAUDE_CODE_CHAT_TOOLS = "Read,Grep,Glob";
 // openaiRequest above). --strict-mcp-config also keeps the server account's
 // claude.ai connectors out of these runs.
 const CORPUS_MCP_TOOL = "mcp__lawgpt_corpus__search_corpus";
-const CORPUS_MCP_ARGS = [
+const CORPUS_MCP_ARGS = () => [
   "--mcp-config",
-  JSON.stringify({ mcpServers: { lawgpt_corpus: { type: "stdio", command: process.execPath, args: [path.join(__dirname, "rag-mcp-server.js")] } } }),
+  JSON.stringify({ mcpServers: { lawgpt_corpus: ragBridge.mcpServerConfig() } }),
   "--strict-mcp-config"
 ];
 const CLAUDE_CODE_CORPUS_NOTE =
@@ -289,7 +296,7 @@ function runClaudeCode({ model, systemPrompt, userPrompt, resumeSessionId, pdfFi
       "--model", model || CLAUDE_CODE_DEFAULT_MODEL
     ];
     args.push("--system-prompt", (systemPrompt ? systemPrompt + "\n\n" : "") + CLAUDE_CODE_CHAT_TOOLS_NOTE + (corpusSearch ? CLAUDE_CODE_CORPUS_NOTE : ""));
-    if (corpusSearch) args.push(...CORPUS_MCP_ARGS);
+    if (corpusSearch) args.push(...CORPUS_MCP_ARGS());
 
     console.log(`[claude-code] ${resumeSessionId ? "resuming" : "starting"} session ${sessionId} on ${model || CLAUDE_CODE_DEFAULT_MODEL}`);
 

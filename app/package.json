@@ -3,7 +3,8 @@
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
-    "build:editor": "esbuild editor-src/editor-entry.js --bundle --format=iife --global-name=LawgptEditor --outfile=public/editor-bundle.js"
+    "build:editor": "esbuild editor-src/editor-entry.js --bundle --format=iife --global-name=LawgptEditor --outfile=public/editor-bundle.js",
+    "rag:index": "node scripts/rag-index.js"
   },
   "dependencies": {
     "@azure/msal-node": "^5.6.0",

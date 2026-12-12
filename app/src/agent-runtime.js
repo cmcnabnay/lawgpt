@@ -29,6 +29,7 @@ const os = require("os");
 const path = require("path");
 const agentStore = require("./agent-store");
 const { streamJsonUserMessage } = require("./pdf-documents");
+const ragBridge = require("./rag-bridge");
 
 const liveRuns = new Map(); // runId -> { userId, title, output, result, turns, status, child }
 const flushTimers = new Map();
@@ -416,7 +417,6 @@ const RESTRICTED_SETTINGS = JSON.stringify({
 // server out, including the server account's own claude.ai connectors such
 // as Microsoft 365.
 const EMAIL_MCP_SERVER = path.join(__dirname, "email-mcp-server.js");
-const CORPUS_MCP_SERVER = path.join(__dirname, "rag-mcp-server.js");
 const MCP_TOOLS = ["mcp__lawgpt_email__search_emails", "mcp__lawgpt_email__read_email", "mcp__lawgpt_corpus__search_corpus"];
 
 function emailMcpArgs(userId){
@@ -428,11 +428,7 @@ function emailMcpArgs(userId){
         args: [EMAIL_MCP_SERVER],
         env: { LAWGPT_EMAIL_USER_ID: String(userId || "") }
       },
-      lawgpt_corpus: {
-        type: "stdio",
-        command: process.execPath,
-        args: [CORPUS_MCP_SERVER]
-      }
+      lawgpt_corpus: ragBridge.mcpServerConfig()
     }
   };
   return ["--mcp-config", JSON.stringify(config), "--strict-mcp-config"];

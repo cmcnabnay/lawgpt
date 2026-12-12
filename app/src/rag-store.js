@@ -21,6 +21,15 @@
 //     being missed, which pure embeddings are bad at.
 //   * Re-indexing is incremental: a document is only re-embedded when the hash
 //     of its text changes, and documents that disappeared are dropped.
+//
+// Memory and CPU matter: the production server is small. So
+//   * The server does NOT build the index unless RAG_BUILD_INDEX=true.
+//     Embedding thousands of chunks on a 1 GB box swaps it to a standstill.
+//     Build it on a bigger machine (`npm run rag:index`) and copy .rag-cache/
+//     over; a copied index is picked up without a restart.
+//   * Nothing is loaded until the first search.
+//   * RAG_MODE=keyword skips the embedding model altogether (BM25 only): much
+//     less memory, but no search by meaning.
 
 const fs = require("fs");
 const path = require("path");
@@ -29,6 +38,7 @@ const crypto = require("crypto");
 const CACHE_DIR = path.join(__dirname, "..", ".rag-cache");
 const INDEX_FILE = path.join(CACHE_DIR, "index.json");
 const VECTORS_FILE = path.join(CACHE_DIR, "vectors.bin");
+const BM25_FILE = path.join(CACHE_DIR, "bm25.bin");
 
 const MODEL_ID = "Xenova/bge-small-en-v1.5";
 const DIM = 384;
@@ -105,24 +115,81 @@ function tokenize(s) {
 
 const STOP = new Set("a an and are as at be by for from has have in is it its of on or that the this to was were which with not but if their they them then than there these those what when who whom why how about into over under between within also can could would should may might will shall do does did".split(" "));
 
+// A compact inverted index: one shared vocabulary, and all postings in two
+// typed arrays (chunk number, term frequency), with each term's slice found
+// through offsets[]. A Map per chunk was several times larger than the text
+// itself (~200 MB for this corpus).
+function termsOf(c) {
+  return tokenize(c.fileName + " " + c.text).filter(t => !STOP.has(t));
+}
+
 function buildBm25(chunks) {
-  const df = new Map();
-  const tfs = [];
-  const lens = [];
-  for (const c of chunks) {
-    const tf = new Map();
-    let len = 0;
-    for (const t of tokenize(c.fileName + " " + c.text)) {
-      if (STOP.has(t)) continue;
-      tf.set(t, (tf.get(t) || 0) + 1);
-      len++;
+  const vocab = new Map(); // term -> term number
+  const df = [];
+  const lens = new Int32Array(chunks.length);
+  const counts = new Map(); // reused for every chunk
+  const countChunk = c => {
+    counts.clear();
+    const terms = termsOf(c);
+    for (const t of terms) counts.set(t, (counts.get(t) || 0) + 1);
+    return terms.length;
+  };
+
+  chunks.forEach((c, i) => {
+    lens[i] = countChunk(c);
+    for (const t of counts.keys()) {
+      let id = vocab.get(t);
+      if (id === undefined) { id = df.length; vocab.set(t, id); df.push(0); }
+      df[id]++;
     }
-    for (const t of tf.keys()) df.set(t, (df.get(t) || 0) + 1);
-    tfs.push(tf);
-    lens.push(len);
-  }
-  const avg = lens.reduce((a, b) => a + b, 0) / (lens.length || 1);
-  return { df, tfs, lens, avg, N: chunks.length };
+  });
+
+  const offsets = new Int32Array(df.length + 1);
+  for (let id = 0; id < df.length; id++) offsets[id + 1] = offsets[id] + df[id];
+  const postDoc = new Int32Array(offsets[df.length]);
+  const postTf = new Uint16Array(offsets[df.length]);
+  const next = offsets.slice(0, df.length);
+  chunks.forEach((c, i) => {
+    countChunk(c);
+    for (const [t, f] of counts) {
+      const at = next[vocab.get(t)]++;
+      postDoc[at] = i;
+      postTf[at] = Math.min(f, 65535);
+    }
+  });
+
+  let total = 0;
+  for (const len of lens) total += len;
+  return { vocab, offsets, postDoc, postTf, lens, avg: total / (chunks.length || 1), N: chunks.length };
+}
+
+// The keyword index is built once, at indexing time, and saved: building it at
+// load time churns through far more memory than the finished index takes.
+// File layout: uint32 header length, JSON header (space-padded to 4 bytes),
+// then offsets, lens, postDoc (int32) and postTf (uint16).
+function writeBm25(file, b) {
+  let header = JSON.stringify({ N: b.N, avg: b.avg, postings: b.postDoc.length, terms: [...b.vocab.keys()] });
+  header += " ".repeat((4 - Buffer.byteLength(header) % 4) % 4);
+  const size = Buffer.alloc(4);
+  size.writeUInt32LE(Buffer.byteLength(header));
+  const parts = [b.offsets, b.lens, b.postDoc, b.postTf].map(a => Buffer.from(a.buffer, a.byteOffset, a.byteLength));
+  fs.writeFileSync(file, Buffer.concat([size, Buffer.from(header), ...parts]));
+}
+
+// null if the file is missing or doesn't belong to this many chunks.
+function readBm25(chunkCount) {
+  let buf;
+  try { buf = fs.readFileSync(BM25_FILE); } catch { return null; }
+  const headerLen = buf.readUInt32LE(0);
+  const h = JSON.parse(buf.toString("utf8", 4, 4 + headerLen));
+  if (h.N !== chunkCount) return null;
+  let at = buf.byteOffset + 4 + headerLen;
+  const take = (Type, n) => { const a = new Type(buf.buffer, at, n); at += n * Type.BYTES_PER_ELEMENT; return a; };
+  const offsets = take(Int32Array, h.terms.length + 1);
+  const lens = take(Int32Array, h.N);
+  const postDoc = take(Int32Array, h.postings);
+  const postTf = take(Uint16Array, h.postings);
+  return { vocab: new Map(h.terms.map((t, i) => [t, i])), offsets, lens, postDoc, postTf, avg: h.avg, N: h.N };
 }
 
 function loadIndex() {
@@ -134,13 +201,16 @@ function loadIndex() {
   const buf = fs.readFileSync(VECTORS_FILE);
   const vectors = new Float32Array(buf.buffer, buf.byteOffset, buf.byteLength / 4);
   if (vectors.length !== meta.chunks.length * DIM) return null; // half-written / stale
-  loaded = { meta, vectors, bm25: buildBm25(meta.chunks), mtime };
+  // Built here only if bm25.bin wasn't copied along with the rest.
+  loaded = { meta, vectors, bm25: readBm25(meta.chunks.length) || buildBm25(meta.chunks), mtime };
   return loaded;
 }
 
 function saveIndex(meta, vectors) {
   fs.mkdirSync(CACHE_DIR, { recursive: true });
-  const tmpI = INDEX_FILE + ".tmp", tmpV = VECTORS_FILE + ".tmp";
+  const tmpI = INDEX_FILE + ".tmp", tmpV = VECTORS_FILE + ".tmp", tmpB = BM25_FILE + ".tmp";
+  writeBm25(tmpB, buildBm25(meta.chunks));
+  fs.renameSync(tmpB, BM25_FILE);
   fs.writeFileSync(tmpV, Buffer.from(vectors.buffer, vectors.byteOffset, vectors.byteLength));
   fs.writeFileSync(tmpI, JSON.stringify(meta));
   fs.renameSync(tmpV, VECTORS_FILE);
@@ -196,6 +266,7 @@ async function doSync(docs, log) {
   const removed = Object.keys(oldMeta.docs).filter(k => !wanted.has(k)).length;
 
   if (!toEmbed.length && !removed && old) {
+    if (!fs.existsSync(BM25_FILE)) saveIndex(oldMeta, oldVectors); // index from before bm25.bin
     return { docs: Object.keys(newDocs).length, chunks: newChunks.length, embedded: 0, removed: 0 };
   }
 
@@ -227,9 +298,13 @@ async function doSync(docs, log) {
   return { docs: Object.keys(newDocs).length, chunks: newChunks.length, embedded, removed, reused };
 }
 
+function keywordOnly() { return String(process.env.RAG_MODE || "").toLowerCase() === "keyword"; }
+
 let syncTimer = null;
-// Debounced, fire-and-forget re-index -- called after a document scan.
+// Debounced, fire-and-forget re-index -- called after a document scan. Off
+// unless RAG_BUILD_INDEX=true (see the note at the top of this file).
 function scheduleSync(getDocs, delayMs = 5000) {
+  if (String(process.env.RAG_BUILD_INDEX || "").toLowerCase() !== "true") return;
   clearTimeout(syncTimer);
   syncTimer = setTimeout(() => {
     syncIndex(getDocs()).then(
@@ -259,7 +334,7 @@ async function search(query, { course, k = 8 } = {}) {
   if (!query) return { ok: false, note: "Empty query." };
   const idx = loadIndex();
   if (!idx || !idx.meta.chunks.length) {
-    return { ok: false, note: "The course-materials index hasn't been built yet (it builds in the background after the server starts). Try again in a few minutes, or search the files directly." };
+    return { ok: false, note: "The course-materials index hasn't been built on this machine yet. Search the files directly instead." };
   }
   k = Math.min(Math.max(parseInt(k, 10) || 8, 1), MAX_K);
   const { meta, vectors, bm25 } = idx;
@@ -274,30 +349,38 @@ async function search(query, { course, k = 8 } = {}) {
   }
   const ids = candidates || meta.chunks.map((_, i) => i);
 
-  // vector ranking
-  const [qv] = await embedTexts([QUERY_PREFIX + query]);
-  const vecScore = ids.map(i => {
-    let s = 0;
-    const o = i * DIM;
-    for (let d = 0; d < DIM; d++) s += qv[d] * vectors[o + d];
-    return [i, s];
-  }).sort((a, b) => b[1] - a[1]);
+  // vector ranking (skipped in keyword mode, which never loads the model)
+  let vecScore = [];
+  if (!keywordOnly()) {
+    const [qv] = await embedTexts([QUERY_PREFIX + query]);
+    vecScore = ids.map(i => {
+      let s = 0;
+      const o = i * DIM;
+      for (let d = 0; d < DIM; d++) s += qv[d] * vectors[o + d];
+      return [i, s];
+    }).sort((a, b) => b[1] - a[1]);
+  }
 
   // BM25 ranking
   const terms = [...new Set(tokenize(query).filter(t => !STOP.has(t)))];
   const k1 = 1.4, b = 0.75;
-  const kwScore = ids.map(i => {
-    let s = 0;
-    const tf = bm25.tfs[i];
-    for (const t of terms) {
-      const f = tf.get(t);
-      if (!f) continue;
-      const n = bm25.df.get(t) || 0;
-      const idf = Math.log(1 + (bm25.N - n + 0.5) / (n + 0.5));
-      s += idf * (f * (k1 + 1)) / (f + k1 * (1 - b + b * bm25.lens[i] / bm25.avg));
+  const allowed = candidates && new Set(candidates);
+  const scores = new Map();
+  for (const t of terms) {
+    const id = bm25.vocab.get(t);
+    if (id === undefined) continue;
+    const from = bm25.offsets[id], to = bm25.offsets[id + 1];
+    const idf = Math.log(1 + (bm25.N - (to - from) + 0.5) / (to - from + 0.5));
+    for (let at = from; at < to; at++) {
+      const i = bm25.postDoc[at];
+      if (allowed && !allowed.has(i)) continue;
+      const f = bm25.postTf[at];
+      const s = idf * (f * (k1 + 1)) / (f + k1 * (1 - b + b * bm25.lens[i] / bm25.avg));
+      scores.set(i, (scores.get(i) || 0) + s);
     }
-    return [i, s];
-  }).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
+  }
+  // ties broken by chunk number, so results don't depend on term order
+  const kwScore = [...scores.entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0]);
 
   // reciprocal rank fusion
   const fused = new Map();

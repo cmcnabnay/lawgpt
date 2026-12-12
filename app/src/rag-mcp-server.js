@@ -5,16 +5,17 @@
 // search_corpus tool over the course materials. Same shape as
 // email-mcp-server.js: newline-delimited JSON-RPC 2.0, no MCP SDK.
 //
-// All the retrieval lives in rag-store.js; this is only the transport. It
-// reads the on-disk index (.rag-cache/) itself rather than asking the main
-// server, because the CLI spawns it as a separate process. Both the index and
-// the embedding model load lazily on the first search, so a run that never
-// calls the tool pays nothing.
+// All the retrieval lives in rag-store.js; this is only the transport. When
+// the LawGPT server spawned the CLI, the search is forwarded to that server
+// (RAG_SEARCH_URL/TOKEN, set by rag-bridge.js) so this short-lived process
+// never loads its own copy of the index and model. Run standalone (no URL), it
+// searches the on-disk index itself, loading it on the first call.
 //
 // The corpus is the shared course materials (the same files the CLI can
 // already Read under documents/), so unlike the email server there is no
 // per-user scoping to enforce.
 
+require("dotenv").config({ path: require("path").join(__dirname, "..", ".env"), quiet: true });
 const readline = require("readline");
 const rag = require("./rag-store");
 
@@ -41,8 +42,19 @@ const TOOLS = [
 
 async function callTool(name, args) {
   if (name !== "search_corpus") throw new Error(`Unknown tool: ${name}`);
-  const res = await rag.search(args && args.query, { course: args && args.course, k: args && args.k });
-  return rag.formatResults(res);
+  const { query, course, k } = args || {};
+  const url = process.env.RAG_SEARCH_URL;
+  // No local fallback if the server can't be reached: loading a second copy of
+  // the model is exactly what a small server can't afford.
+  if (!url) return rag.formatResults(await rag.search(query, { course, k }));
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Rag-Token": process.env.RAG_SEARCH_TOKEN || "" },
+    body: JSON.stringify({ query, course, k }),
+    signal: AbortSignal.timeout(60000)
+  });
+  if (!res.ok) throw new Error(`Course search failed (HTTP ${res.status}). Search the files directly instead.`);
+  return (await res.json()).text;
 }
 
 function send(msg) {
