@@ -29,6 +29,7 @@ const os = require("os");
 const path = require("path");
 const agentStore = require("./agent-store");
 const { streamJsonUserMessage } = require("./pdf-documents");
+const ragBridge = require("./rag-bridge");
 
 const liveRuns = new Map(); // runId -> { userId, title, output, result, turns, status, child }
 const flushTimers = new Map();
@@ -409,11 +410,14 @@ const RESTRICTED_SETTINGS = JSON.stringify({
 // Every run gets the lawgpt-email MCP server (email-mcp-server.js), pinned
 // to the signed-in user's id through its environment -- the only way the
 // agent reads email. The tools take no user id, so a run can only ever see
-// its own user's rows in email_messages. --strict-mcp-config (both modes)
-// keeps every other MCP server out, including the server account's own
-// claude.ai connectors such as Microsoft 365.
+// its own user's rows in email_messages. It also gets lawgpt-corpus
+// (rag-mcp-server.js), whose search_corpus tool searches the course
+// materials by meaning (including inside PDF/Word/PowerPoint files, which
+// Grep can't read). --strict-mcp-config (both modes) keeps every other MCP
+// server out, including the server account's own claude.ai connectors such
+// as Microsoft 365.
 const EMAIL_MCP_SERVER = path.join(__dirname, "email-mcp-server.js");
-const EMAIL_TOOLS = ["mcp__lawgpt_email__search_emails", "mcp__lawgpt_email__read_email"];
+const MCP_TOOLS = ["mcp__lawgpt_email__search_emails", "mcp__lawgpt_email__read_email", "mcp__lawgpt_corpus__search_corpus"];
 
 function emailMcpArgs(userId){
   const config = {
@@ -423,7 +427,8 @@ function emailMcpArgs(userId){
         command: process.execPath,
         args: [EMAIL_MCP_SERVER],
         env: { LAWGPT_EMAIL_USER_ID: String(userId || "") }
-      }
+      },
+      lawgpt_corpus: ragBridge.mcpServerConfig(userId)
     }
   };
   return ["--mcp-config", JSON.stringify(config), "--strict-mcp-config"];
@@ -439,12 +444,25 @@ const ADMIN_SETTINGS = JSON.stringify({
   permissions: { deny: [`Edit(/${REPO_DOCUMENTS}/**)`] }
 });
 
+// No run, admin or not, gets skills: the server account's skills (including
+// ones synced from its claude.ai account) are personal and aren't part of
+// LawGPT. --disable-slash-commands also stops a prompt from invoking one as
+// "/name", which denying the Skill tool alone wouldn't.
+const NO_SKILLS_ARGS = ["--disable-slash-commands"];
+
+// Glob and Grep have no rules of their own: the Read rules govern them. So
+// they must NOT be listed bare in --allowedTools -- that pre-approves them on
+// every path the server account can read. With only these Read rules under
+// dontAsk, all three are limited to documents/ and notes/.
+const COURSE_READ_RULES = ["Read(./documents/**)", "Read(./notes/**)"];
+
 function permissionArgs(restricted, userId){
-  if (!restricted) return ["--permission-mode", "auto", "--allowedTools", ...EMAIL_TOOLS, "--settings", ADMIN_SETTINGS, ...emailMcpArgs(userId)];
+  if (!restricted) return [...NO_SKILLS_ARGS, "--permission-mode", "auto", "--allowedTools", ...MCP_TOOLS, "--disallowedTools", "Skill", "--settings", ADMIN_SETTINGS, ...emailMcpArgs(userId)];
   return [
+    ...NO_SKILLS_ARGS,
     "--permission-mode", "dontAsk",
-    "--allowedTools", "Read(./documents/**)", "Read(./notes/**)", "Glob", "Grep", "WebSearch", ...EMAIL_TOOLS,
-    "--disallowedTools", "Bash", "Edit", "Write", "NotebookEdit", "WebFetch", "Agent",
+    "--allowedTools", ...COURSE_READ_RULES, "WebSearch", ...MCP_TOOLS,
+    "--disallowedTools", "Skill", "Bash", "Edit", "Write", "NotebookEdit", "WebFetch", "Agent",
     "--settings", RESTRICTED_SETTINGS,
     ...emailMcpArgs(userId)
   ];
@@ -455,8 +473,10 @@ const ADMIN_PROMPT_NOTE =
   "modify anything under documents/. Otherwise put your output in your response.";
 
 const RESTRICTED_PROMPT_NOTE =
-  "\n\n---\n\nYou can only read files under documents/ and notes/, and the user's own synced email through " +
-  "the search_emails and read_email tools. You cannot edit, create or save files or documents anywhere " +
+  "\n\n---\n\nYou can only read files under documents/ and notes/, search the course materials by meaning with " +
+  "the search_corpus tool (it also searches inside PDF, Word and PowerPoint files, which Grep can't, and the user's own uploaded documents and saved notes; prefer it for " +
+  "questions about course content when you don't know which file covers it, then Read the source file for the full text), " +
+  "and read the user's own synced email through the search_emails and read_email tools. You cannot edit, create or save files or documents anywhere " +
   "(including claude.ai), run commands, or fetch URLs -- put your whole answer in your response.";
 
 // Sends a follow-up message into an already-finished run's own Claude Code
@@ -512,4 +532,8 @@ function killRun(runId){
   liveRuns.delete(runId);
 }
 
-module.exports = { startRun, continueRun, getLiveRun, killRun, loadExternalSession };
+module.exports = {
+  permissionArgs,
+  RESTRICTED_SETTINGS,
+  COURSE_READ_RULES,
+  NO_SKILLS_ARGS, startRun, continueRun, getLiveRun, killRun, loadExternalSession };

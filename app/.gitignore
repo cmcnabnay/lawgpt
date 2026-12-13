@@ -2,3 +2,4 @@ node_modules/
 email-state.json
 msal-token-cache.json
 .env
+.rag-cache/
