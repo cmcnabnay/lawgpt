@@ -3278,12 +3278,12 @@ pre code {
 
     <div class="settings-divider"></div>
 
-    <h2>Linked project folder</h2>
-    <p>Save/Download and Open default into this repo's own <code>notes/</code> folder once you've linked it. Click "Link folder now" and pick this app's <strong>"lawgpt" folder itself</strong> (the one containing <code>lawgpt.html</code>) — <strong>not</strong> the <code>notes</code> folder inside it; the app creates/uses the <code>notes</code> subfolder automatically from there. Picking anything else (e.g. <code>notes</code> itself, or an unrelated folder) is rejected rather than linked, so it can't create a stray <code>notes</code> folder somewhere unexpected. This link is remembered by your browser — it survives reloads and proxy server restarts, and stays linked until you use "Forget linked folder" below.</p>
-    <div class="settings-status" id="settingsFolderStatus"></div>
-    <div class="settings-actions">
-      <button type="button" id="settingsLinkFolderBtn">Link folder now</button>
-      <button type="button" class="btn-secondary" id="settingsForgetFolderBtn">Forget linked folder</button>
+    <h2>Default model</h2>
+    <p>The model selected when you open LawGPT. You can still switch models in the sidebar at any time. Saved for your account in this browser.</p>
+    <div class="settings-form">
+      <label for="settingsDefaultModelSelect">Model</label>
+      <select class="model-select" id="settingsDefaultModelSelect"></select>
+      <div class="settings-status" id="settingsDefaultModelStatus"></div>
     </div>
     </div>
 
@@ -4371,7 +4371,10 @@ function applyChatProviderToModelSelect(){
   // Admins default to Claude Code until they pick something else by hand
   // (modelPickedByUser, set by the "change" listener below), so signing in
   // as admin selects it without overriding a deliberate choice.
-  if (isAdminUser && !modelPickedByUser) {
+  const savedDefault = getDefaultModel();
+  if (!modelPickedByUser && hasModelOption(savedDefault)) {
+    modelSelect.value = savedDefault;
+  } else if (isAdminUser && !modelPickedByUser) {
     modelSelect.value = isClaudeCodeModel(previousValue) && previousValue !== LEGACY_CLAUDE_CODE_MODEL_ID
       ? previousValue
       : CLAUDE_CODE_DEFAULT_MODEL;
@@ -4383,6 +4386,45 @@ function applyChatProviderToModelSelect(){
 }
 let modelPickedByUser = false;
 modelSelect.addEventListener("change", () => { modelPickedByUser = true; });
+
+// The default model set in Settings, kept per account in this browser.
+function defaultModelKey(){
+  return "lawgptDefaultModel:" + currentUser;
+}
+function getDefaultModel(){
+  if (!currentUser) return "";
+  try{ return localStorage.getItem(defaultModelKey()) || ""; } catch(e){ return ""; }
+}
+function hasModelOption(id){
+  return Array.from(modelSelect.options).some(o => o.value === id);
+}
+
+const settingsDefaultModelSelect = document.getElementById("settingsDefaultModelSelect");
+const settingsDefaultModelStatus = document.getElementById("settingsDefaultModelStatus");
+
+// Copies the sidebar's list, so it offers exactly what this account can use.
+function populateSettingsDefaultModel(){
+  settingsDefaultModelSelect.innerHTML = '<option value="">Automatic</option>' + modelSelect.innerHTML;
+  const saved = getDefaultModel();
+  settingsDefaultModelSelect.value = hasModelOption(saved) ? saved : "";
+  settingsDefaultModelStatus.textContent = "";
+}
+
+settingsDefaultModelSelect.addEventListener("change", () => {
+  const id = settingsDefaultModelSelect.value;
+  try{
+    if (id) localStorage.setItem(defaultModelKey(), id);
+    else localStorage.removeItem(defaultModelKey());
+  } catch(e){
+    settingsDefaultModelStatus.textContent = "Couldn't save — this browser is blocking storage.";
+    settingsDefaultModelStatus.className = "settings-status err";
+    return;
+  }
+  modelPickedByUser = false;
+  applyChatProviderToModelSelect();
+  settingsDefaultModelStatus.textContent = "Saved.";
+  settingsDefaultModelStatus.className = "settings-status ok";
+});
 
 async function refreshChatProvider(){
   try{
@@ -4460,7 +4502,7 @@ function openSettings(){
   refreshKeyStatus();
   refreshEmailClientIdStatus();
   refreshEmailFolderStatus();
-  refreshFolderStatus();
+  populateSettingsDefaultModel();
   settingsApiKeyInput.focus();
   populateSettingsPromptEditor();
 }
@@ -4794,67 +4836,6 @@ document.getElementById("settingsCloseBtn").addEventListener("click", closeSetti
 document.getElementById("settingsGoToAccountBtn").addEventListener("click", () => {
   closeSettings();
   openAccountModal();
-});
-document.getElementById("settingsForgetFolderBtn").addEventListener("click", async () => {
-  const btn = document.getElementById("settingsForgetFolderBtn");
-  const original = btn.textContent;
-  await clearRepoRootHandle();
-  const status = document.getElementById("settingsFolderStatus");
-  status.textContent = "No folder linked yet.";
-  status.className = "settings-status";
-  btn.textContent = "Forgotten — you'll be asked again";
-  setTimeout(() => { btn.textContent = original; }, 2000);
-});
-
-// Shows whether a folder is currently linked, the same way refreshKeyStatus
-// shows whether an API key is configured -- called on Settings open so the
-// status reflects what's actually stored in IndexedDB (and so survives a
-// proxy server restart, page reload, or new tab, none of which touch it --
-// it's purely a browser-side grant, not server state).
-async function refreshFolderStatus(){
-  const status = document.getElementById("settingsFolderStatus");
-  if (!window.showDirectoryPicker){
-    status.textContent = "This browser doesn't support folder linking (File System Access API unavailable) — Save/Download will use the browser's own download flow instead.";
-    status.className = "settings-status";
-    return;
-  }
-  const stored = await getStoredRepoRootHandle();
-  if (stored){
-    status.textContent = `Folder linked: "${stored.name}".`;
-    status.className = "settings-status ok";
-  } else {
-    status.textContent = "No folder linked yet.";
-    status.className = "settings-status";
-  }
-}
-
-// Links the folder directly from this click -- the picker call is the
-// FIRST thing that happens (no prior await/alert), which is the most
-// reliable way to satisfy the browser's "must be a direct response to a
-// user gesture" requirement for showDirectoryPicker.
-document.getElementById("settingsLinkFolderBtn").addEventListener("click", async () => {
-  const status = document.getElementById("settingsFolderStatus");
-  if (!window.showDirectoryPicker){
-    status.textContent = "This browser doesn't support folder linking (File System Access API unavailable) — Save/Download will use the browser's own download flow instead.";
-    status.className = "settings-status";
-    return;
-  }
-  try{
-    const handle = await window.showDirectoryPicker({ id: "lawgpt-repo-root", startIn: "documents", mode: "readwrite" });
-    if (!(await looksLikeRepoRoot(handle))){
-      status.textContent = `"${handle.name}" doesn't contain lawgpt.html, so it wasn't linked — pick the "lawgpt" folder itself, not a subfolder like "notes".`;
-      status.className = "settings-status err";
-      return;
-    }
-    await storeRepoRootHandle(handle);
-    repoRootHandlePromise = Promise.resolve(handle);
-    status.textContent = `Folder linked: "${handle.name}".`;
-    status.className = "settings-status ok";
-  } catch(err){
-    if (err && err.name === "AbortError") return; // user cancelled the picker
-    status.textContent = "Couldn't link a folder: " + err.message;
-    status.className = "settings-status err";
-  }
 });
 settingsOverlay.addEventListener("click", (e) => {
   if (e.target === settingsOverlay) closeSettings();
@@ -16228,12 +16209,11 @@ async function getRepoRootHandle(){
       // real click), and a blocking dialog first can burn through that
       // window by the time it's dismissed, making the picker call fail
       // with a SecurityError that then silently falls back to a plain
-      // browser download. The explanation of what to pick (this app's
-      // "lawgpt" folder itself, not "notes" inside it) lives in the
-      // Settings panel's "Linked project folder" section instead.
+      // browser download. A wrong pick is
+      // explained by the alert below.
       const handle = await window.showDirectoryPicker({ id: "lawgpt-repo-root", startIn: "documents", mode: "readwrite" });
       if (!(await looksLikeRepoRoot(handle))){
-        alert(`"${handle.name}" doesn't look like the "lawgpt" folder (no lawgpt.html inside it), so it wasn't linked -- Save/Download will use the browser's own download flow this time. Pick the "lawgpt" folder itself from Settings → Linked project folder.`);
+        alert(`"${handle.name}" doesn't look like the "lawgpt" folder (no lawgpt.html inside it), so it wasn't linked -- Save/Download will use the browser's own download flow this time. Reload the page and pick the "lawgpt" folder itself.`);
         return null;
       }
       await storeRepoRootHandle(handle);
