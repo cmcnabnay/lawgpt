@@ -164,7 +164,7 @@ function writeIndex(dir, meta, vectors) {
   const at = name => path.join(dir, name);
   writeBm25(at("bm25.bin.tmp"), buildBm25(meta.chunks));
   fs.writeFileSync(at("vectors.bin.tmp"), Buffer.from(vectors.buffer, vectors.byteOffset, vectors.byteLength));
-  fs.writeFileSync(at("index.json.tmp"), JSON.stringify(meta));
+  fs.writeFileSync(at("index.json.tmp"), JSON.stringify(meta, null, 2));
   for (const f of ["bm25.bin", "vectors.bin", "index.json"]) fs.renameSync(at(f + ".tmp"), at(f));
 }
 

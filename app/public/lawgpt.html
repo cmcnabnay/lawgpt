@@ -3404,6 +3404,7 @@ pre code {
       <label for="modelSelect">Model</label>
       <select class="model-select" id="modelSelect">
         <optgroup label="GPT-6">
+          <option value="gpt-6.3-astra">gpt-6.2-astra</option>
           <option value="gpt-6.2-astra">gpt-6.2-astra</option>
           <option value="gpt-6.2-sol">gpt-6.2-sol</option>
           <option value="gpt-6.1-sol">gpt-6.1-sol</option>
@@ -3423,40 +3424,15 @@ pre code {
           <option value="gpt-5.4-mini">gpt-5.4-mini</option>
           <option value="gpt-5.4-nano">gpt-5.4-nano</option>
           <option value="gpt-5.3-codex">gpt-5.3-codex</option>
-          <option value="gpt-5.3-chat-latest">gpt-5.3-chat-latest</option>
           <option value="gpt-5.2-pro">gpt-5.2-pro</option>
           <option value="gpt-5.2">gpt-5.2</option>
-          <option value="gpt-5.2-codex">gpt-5.2-codex</option>
-          <option value="gpt-5.2-chat-latest">gpt-5.2-chat-latest</option>
-          <option value="gpt-5.1-codex-max">gpt-5.1-codex-max</option>
-          <option value="gpt-5.1-codex">gpt-5.1-codex</option>
-          <option value="gpt-5.1-codex-mini">gpt-5.1-codex-mini</option>
           <option value="gpt-5.1">gpt-5.1</option>
-          <option value="gpt-5.1-chat-latest">gpt-5.1-chat-latest</option>
-        </optgroup>
-        <optgroup label="GPT-5">
-          <option value="gpt-5-pro">gpt-5-pro</option>
-          <option value="gpt-5">gpt-5</option>
-          <option value="gpt-5-mini">gpt-5-mini</option>
-          <option value="gpt-5-nano">gpt-5-nano</option>
-          <option value="gpt-5-codex">gpt-5-codex</option>
-          <option value="gpt-5-chat-latest">gpt-5-chat-latest</option>
-        </optgroup>
-        <optgroup label="Reasoning (o-series)">
-          <option value="o1-pro">o1-pro</option>
-          <option value="o1">o1</option>
-          <option value="o3">o3</option>
-          <option value="o3-mini">o3-mini</option>
-          <option value="o4-mini">o4-mini</option>
         </optgroup>
         <optgroup label="GPT-4.x">
           <option value="gpt-4.1">gpt-4.1 &mdash; drafting</option>
           <option value="gpt-4.1-mini">gpt-4.1-mini</option>
-          <option value="gpt-4.1-nano">gpt-4.1-nano</option>
           <option value="gpt-4o">gpt-4o &mdash; balanced</option>
           <option value="gpt-4o-mini" selected>gpt-4o-mini &mdash; fast</option>
-          <option value="gpt-4-turbo">gpt-4-turbo</option>
-          <option value="gpt-4">gpt-4</option>
         </optgroup>
       </select>
     </div>
@@ -4141,6 +4117,7 @@ const PROXY_ORIGIN = RUNTIME_ORIGIN;
 const MODEL_PRICING = {
   // GPT-6 prices are the short-context tier (<=272K input tokens, checked
   // 2026-11-30); longer prompts bill higher, so cost shown for those is low.
+  "gpt-6.3-astra":        { input: 8.00,  cachedInput: 0.40,  output: 40.00 },
   "gpt-6.2-astra":        { input: 8.00,  cachedInput: 0.40,  output: 40.00 },
   "gpt-6.2-sol":          { input: 2.00,  cachedInput: 0.10,  output: 10.00 },
   "gpt-6.1-sol":          { input: 2.00,  cachedInput: 0.10,  output: 10.00 },
@@ -4158,34 +4135,13 @@ const MODEL_PRICING = {
   "gpt-5.4-mini":         { input: 0.75,  cachedInput: 0.075, output: 4.50 },
   "gpt-5.4-nano":         { input: 0.20,  cachedInput: 0.02,  output: 1.25 },
   "gpt-5.3-codex":        { input: 1.75,  cachedInput: 0.175, output: 14.00 },
-  "gpt-5.3-chat-latest":  { input: 1.75,  cachedInput: 0.175, output: 14.00 },
   "gpt-5.2-pro":          { input: 21.00, cachedInput: 21.00, output: 168.00 },
   "gpt-5.2":              { input: 1.75,  cachedInput: 0.175, output: 14.00 },
-  "gpt-5.2-codex":        { input: 1.75,  cachedInput: 0.175, output: 14.00 },
-  "gpt-5.2-chat-latest":  { input: 1.75,  cachedInput: 0.175, output: 14.00 },
-  "gpt-5.1-codex-max":    { input: 1.25,  cachedInput: 0.125, output: 10.00 },
-  "gpt-5.1-codex":        { input: 1.25,  cachedInput: 0.125, output: 10.00 },
-  "gpt-5.1-codex-mini":   { input: 1.25,  cachedInput: 0.125, output: 10.00 },
   "gpt-5.1":              { input: 1.25,  cachedInput: 0.125, output: 10.00 },
-  "gpt-5.1-chat-latest":  { input: 1.25,  cachedInput: 0.125, output: 10.00 },
-  "gpt-5-pro":            { input: 15.00, cachedInput: 15.00, output: 120.00 },
-  "gpt-5":                { input: 1.25,  cachedInput: 0.125, output: 10.00 },
-  "gpt-5-mini":           { input: 0.25,  cachedInput: 0.025, output: 2.00 },
-  "gpt-5-nano":           { input: 0.05,  cachedInput: 0.005, output: 0.40 },
-  "gpt-5-codex":          { input: 1.25,  cachedInput: 0.125, output: 10.00 },
-  "gpt-5-chat-latest":    { input: 1.25,  cachedInput: 0.125, output: 10.00 },
-  "o1-pro":               { input: 150.00, cachedInput: 150.00, output: 600.00 },
-  "o1":                   { input: 15.00, cachedInput: 7.50,  output: 60.00 },
-  "o3":                   { input: 2.00,  cachedInput: 0.50,  output: 8.00 },
-  "o3-mini":              { input: 1.10,  cachedInput: 0.55,  output: 4.40 },
-  "o4-mini":              { input: 1.10,  cachedInput: 0.275, output: 4.40 },
   "gpt-4.1":              { input: 2.00,  cachedInput: 0.50,  output: 8.00 },
   "gpt-4.1-mini":         { input: 0.40,  cachedInput: 0.10,  output: 1.60 },
-  "gpt-4.1-nano":         { input: 0.10,  cachedInput: 0.025, output: 0.40 },
   "gpt-4o":               { input: 2.50,  cachedInput: 1.25,  output: 10.00 },
   "gpt-4o-mini":          { input: 0.15,  cachedInput: 0.075, output: 0.60 },
-  "gpt-4-turbo":          { input: 10.00, cachedInput: 10.00, output: 30.00 },
-  "gpt-4":                { input: 30.00, cachedInput: 30.00, output: 60.00 }
 };
 
 // ====== CUSTOM SELECT DROPDOWNS ======
