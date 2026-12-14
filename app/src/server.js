@@ -117,7 +117,9 @@ const OPENROUTER_MODELS = [
   { id: "scaledown/toolcall:free", note: "untested" },
   { id: "~recursive/flint-latest:free", note: "untested" },
   { id: "recursive/flint-v1.1:free", note: "untested" },
-  { id: "meta/muse-ember-1.1:free", note: "untested" }
+  { id: "meta/muse-ember-1.1:free", note: "untested" },
+  { id: "~z-ai/glm-latest:free", note: "untested" },
+  { id: "z-ai/glm-5.3:free", note: "untested" }
 ];
 const OPENROUTER_MODEL_IDS = new Set(OPENROUTER_MODELS.map(m => m.id));
 
