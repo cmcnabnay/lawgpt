@@ -107,19 +107,19 @@ const OPENROUTER_MODEL = process.env.OPENROUTER_MODEL || "nvidia/nemotron-3-ultr
 // chat message at all; adding them to this dropdown would just make picking
 // them silently fail every request.
 const OPENROUTER_MODELS = [
-  { id: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free", note: "often overloaded/times out" },
-  { id: "nvidia/nemotron-3.5-lightning:free", note: "reliable" },
-  { id: "google/gemma-4-26b-a4b-it:free", note: "often rate-limited" },
-  { id: "google/gemma-4-31b-it:free", note: "often rate-limited" },
-  { id: "nvidia/nemotron-3-ultra-550b-a55b:free", note: "reliable" },
-  { id: "nvidia/nemotron-3.5-super-vl:free", note: "untested" },
-  { id: "liquid/lfm-3-1.7b:free", note: "untested" },
-  { id: "scaledown/toolcall:free", note: "untested" },
-  { id: "~recursive/flint-latest:free", note: "untested" },
-  { id: "recursive/flint-v1.1:free", note: "untested" },
-  { id: "meta/muse-ember-1.1:free", note: "untested" },
-  { id: "~z-ai/glm-latest:free", note: "untested" },
-  { id: "z-ai/glm-5.3:free", note: "untested" }
+  { id: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"},
+  { id: "nvidia/nemotron-3.5-lightning:free"},
+  { id: "google/gemma-4-26b-a4b-it:free"},
+  { id: "google/gemma-4-31b-it:free"},
+  { id: "nvidia/nemotron-3-ultra-550b-a55b:free"},
+  { id: "nvidia/nemotron-3.5-super-vl:free"},
+  { id: "liquid/lfm-3-1.7b:free"},
+  { id: "scaledown/toolcall:free"},
+  { id: "~recursive/flint-latest:free"},
+  { id: "recursive/flint-v1.1:free"},
+  { id: "meta/muse-ember-1.1:free"},
+  { id: "~z-ai/glm-latest:free"},
+  { id: "z-ai/glm-5.3:free"}
 ];
 const OPENROUTER_MODEL_IDS = new Set(OPENROUTER_MODELS.map(m => m.id));
 
