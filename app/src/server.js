@@ -1871,11 +1871,11 @@ app.get("/api/quiz/cases", publicReadLimiter, async (req, res) => {
   if (!readonlyPool) return res.status(500).json({ error: { message: "SUPABASE_READONLY_DB_URL isn't configured." } });
   try {
     const result = await readonlyPool.query(
-      `SELECT "case", facts, procedural_posture, issue, holding, rule, importance FROM cases WHERE course = $1 ORDER BY "case"`, [course]);
+      `SELECT "case", facts, procedural_posture, issue, holding, rule, takeaway FROM cases WHERE course = $1 ORDER BY "case"`, [course]);
     const cases = result.rows.map(r => {
       const { name, aka } = quizCorpus.cleanCaseName(r.case);
       return { id: r.case, name, aka, facts: r.facts || "", posture: r.procedural_posture || "", issue: r.issue || "",
-        holding: r.holding || "", rule: r.rule || "", importance: r.importance || "" };
+        holding: r.holding || "", rule: r.rule || "", takeaway: r.takeaway || "" };
     });
     res.json({ subject: req.query.subject, course, cases });
   } catch (err) {

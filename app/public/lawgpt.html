@@ -5869,7 +5869,10 @@ function getSelectedTableInfo(){
 // for.
 const TABLE_FIELD_CONFIG = {
   cases: {
-    order: ["case", "course", "document", "facts", "procedural_posture", "issue", "holding", "rule", "reasoning", "plantiff_arguments", "defendant_arguments", "disposition", "importance"],
+    order: ["case", "course", "document", "facts", "procedural_posture", "issue", "holding", "rule", "reasoning", "plantiff_arguments", "defendant_arguments", "takeaway"],
+    // Legacy columns that may still exist in the database table but should
+    // not appear in the editor after the notes template changed.
+    hidden: ["disposition", "importance"],
     labels: {
       procedural_posture: "Procedural Posture",
       plantiff_arguments: "Plaintiff's/Appellee's Arguments",
@@ -5877,10 +5880,12 @@ const TABLE_FIELD_CONFIG = {
     }
   },
   rules: {
-    order: ["rule_name", "course", "source", "document", "statement", "legal_question", "requirements", "application", "exceptions"]
+    order: ["rule_name", "course", "document", "source", "statement", "requirements", "application"],
+    hidden: ["legal_question", "exceptions"]
   },
   definitions: {
-    order: ["term", "course", "document", "definition", "significance", "distinction", "case"],
+    order: ["term", "course", "definition", "document", "case"],
+    hidden: ["significance", "distinction", "meaning", "why_it_matters"],
     // Label rows in the "load an existing row" dropdown as "Term — Course"
     // rather than the first column after the key (the full definition).
     preview: ["course"]
@@ -5897,9 +5902,10 @@ function renderCaseFormFields(tableInfo, excludeColumns){
   const exclude = new Set(excludeColumns || []);
   const config = TABLE_FIELD_CONFIG[tableInfo.name];
   const byName = new Map(tableInfo.columns.map(c => [c.name, c]));
+  const hidden = new Set((config && config.hidden) || []);
   const columns = config
     ? config.order.map(name => byName.get(name)).filter(Boolean)
-        .concat(tableInfo.columns.filter(c => !config.order.includes(c.name)))
+        .concat(tableInfo.columns.filter(c => !config.order.includes(c.name) && !hidden.has(c.name)))
     : tableInfo.columns;
   columns.forEach(col => {
     if (exclude.has(col.name)) return;
@@ -6345,7 +6351,7 @@ const KNOWN_TOP_SECTION_TITLES = new Set([
   "precedent", "case comparisons", "examples", "examples and hypotheticals",
   "arguments / policy", "big picture", "how the rules fit together",
   "important authorities", "important distinctions", "important legal concepts",
-  "important terms", "key points", "what i need to know", "exam analysis"
+  "important terms", "key points", "what i need to know", "exam analysis", "takeaway"
 ]);
 
 // Locates a top-level numbered section ("### 4. CASES", "# 3. CASE BRIEF",
@@ -6424,8 +6430,7 @@ function parseCasesFromReport(reportText, report){
       reasoning: ["reasoning", "court's reasoning"],
       plantiff_arguments: ["plaintiff's/appellee's arguments", "plaintiff arguments", "plaintiff's arguments", "appellee's arguments"],
       defendant_arguments: ["defendant/appellant's arguments", "defendant arguments", "defendant's arguments", "appellant's arguments"],
-      disposition: ["disposition"],
-      importance: ["importance"]
+      takeaway: ["takeaway", "takeway"]
     };
     const { fields, markers } = extractReportFields(block, fieldMap);
     // Only trust the block's bare first line as the case's own name if that
@@ -6459,10 +6464,8 @@ function parseRulesFromReport(reportText, report){
       source: ["source"],
       document: ["document"],
       statement: ["statement"],
-      legal_question: ["legal question"],
       requirements: ["requirements"],
-      application: ["application"],
-      exceptions: ["exceptions"]
+      application: ["application"]
     });
     // The rule's own name is the heading that introduced this block, e.g.
     // "**Rule 1: Offer Definition**" -- strip a leading "Rule"/"Rule N:".
@@ -6492,9 +6495,8 @@ function parseDefinitionsFromReport(reportText, report){
     // or "**Term**" on its own line with "Tort" as the body underneath.
     const { fields } = extractReportFields(block, {
       __term: ["term", "terms"],
+      document: ["document"],
       definition: ["definition"],
-      significance: ["significance", "meaning", "meaning in this case", "why it matters"],
-      distinction: ["distinction"],
       case: ["case", "cases", "related case"]
     });
     // Try the literal "Term:"/"Terms:" field first -- unambiguous when
@@ -6505,12 +6507,12 @@ function parseDefinitionsFromReport(reportText, report){
       for (const line of block.split("\n")){
         const trimmed = line.trim();
         const m = /^#{1,4}\s+(.+?)\s*$/.exec(trimmed) || /^\*\*(.+?)\*\*:?\s*$/.exec(trimmed) || /^<b>(.+?)<\/b>:?\s*$/i.exec(trimmed);
-        if (m && !/^(?:(?:term|terms|definition|significance|distinction|meaning|why it matters)\b|(?:case|cases|related case)\s*(?::|$))/i.test(m[1])){ name = m[1].trim(); break; }
+        if (m && !/^(?:(?:term|terms|definition|document|documents|significance|distinction|meaning|why it matters)\b|(?:case|cases|related case)\s*(?::|$))/i.test(m[1])){ name = m[1].trim(); break; }
       }
     }
     if (!name){
       const first = firstNonBlankLine(block);
-      if (!/^(?:(?:term|terms|definition|significance|distinction|meaning|why it matters)\b|(?:case|cases|related case)\s*(?::|$))/i.test(first)) name = first;
+      if (!/^(?:(?:term|terms|definition|document|documents|significance|distinction|meaning|why it matters)\b|(?:case|cases|related case)\s*(?::|$))/i.test(first)) name = first;
     }
     if (!name) name = `Term ${idx + 1}`;
     delete fields.__term;
@@ -6670,9 +6672,9 @@ function populateDatabaseTableList(){
 // mode keeps the order it was written in. Columns not listed here are
 // appended after these, in whatever order the database returned them.
 const DB_RESULT_COLUMN_ORDER = {
-  cases: ["course", "case", "document", "facts", "procedural_posture", "issue", "holding", "rule", "reasoning", "plantiff_arguments", "defendant_arguments", "disposition", "importance"],
-  rules: ["course", "rule_name", "source", "document", "statement", "legal_question", "requirements", "application", "exceptions"],
-  definitions: ["course", "term", "definition"]
+  cases: ["course", "case", "document", "facts", "procedural_posture", "issue", "holding", "rule", "reasoning", "plantiff_arguments", "defendant_arguments", "takeaway"],
+  rules: ["course", "rule_name", "document", "source", "statement", "requirements", "application"],
+  definitions: ["course", "term", "definition", "document", "case"]
 };
 
 function orderDbResultColumns(query, columns){
@@ -10657,36 +10659,9 @@ const NOTES_PROMPT_TEXTBOOK = `You are my law school reading-notes assistant.
 
 Read the entire assigned reading carefully and create detailed, exam-oriented notes. Your goal is NOT merely to summarize the reading. Your goal is to turn the reading into a structured set of notes that I can use to understand the doctrine, prepare for class, brief the cases, and study for an exam.
 
-FORMATTING: Use <b> to start bold text and </b> to end it (do not use markdown asterisks for bold). Use "-" for every bullet point. A field's own heading (e.g. <b>Rule: ...</b>, <b>Case Name: ...</b>, <b>[Term]</b>) has no bullet and is not indented. Every subheader beneath it (Source, Document, Statement, Legal Question, Requirements, Application, Exceptions, Facts, Procedural Posture, etc.) is bulleted with "-" but is NOT indented. When a subheader has a single value, put that value on the same line right after its colon (e.g. "- Document: CB pp. 68-85"). When a subheader has multiple values as a bulleted or numbered list, put the list on the following lines, indented beneath the subheader, one item per line. When quoting a source, do not use brackets to mark changed capitalization or other alterations (write "When one of the parties..." not "[W]hen one of the parties..."); just capitalize or lowercase the letter as needed for the sentence.
+FORMATTING: Use <b> to start bold text and </b> to end it (do not use markdown asterisks for bold). Use "-" for every bullet point. A field's own heading (e.g. <b>Rule: ...</b>, <b>Case Name: ...</b>, <b>[Term]</b>) has no bullet and is not indented. Every subheader beneath it (Source, Document, Statement, Requirements, Application, Facts, Procedural Posture, Takeaway, etc.) is bulleted with "-" but is NOT indented. When a subheader has a single value, put that value on the same line right after its colon (e.g. "- Document: CB pp. 68-85"). When a subheader has multiple values as a bulleted or numbered list, put the list on the following lines, indented beneath the subheader, one item per line. When quoting a source, do not use brackets to mark changed capitalization or other alterations (write "When one of the parties..." not "[W]hen one of the parties..."); just capitalize or lowercase the letter as needed for the sentence.
 
-### 1. Rules
-
-Identify every important legal rule or principle in the reading — this section is not limited to rules that come from a case; include rules stated directly by the textbook/casebook narrative, Restatement/UCC provisions, and rules established or applied by any case in the reading. Every rule discussed in a case brief in the Cases section below must also appear here in full, under the same name/number used there (see the Cases section's Rule field). State every rule using exactly this format:
-
-<b>Rule: [citation/section, or a short descriptive name if the source doesn't cite one — the rule name names the general doctrine only. Never put a case name, a party's name, or the facts of how the case applied the rule into it, in parentheses or otherwise: the case goes in Source, and how it applied goes in Application. Avoid parentheses and slashes joining alternate names in rule names; e.g. "Collateral agreement test", not "Collateral agreement test (three-part)" or "Collateral agreement test (treating Mrs. Mitchill as principal)". Use a parenthetical only when two rules in the same notes would otherwise have the identical name and need a short doctrinal distinction. Subsection numbers that are part of a citation, like § 2-207(3), are fine]</b>
-
-- <b>Source</b>: Restatement / UCC / case holding / textbook narrative — say which, and cite the specific provision, case, or passage it comes from.
-- <b>Document</b>: Copy the file name character-for-character from the SOURCE: label of the attached material, including its extension (e.g., CB pp 87-93.txt, Lucy v Zehmer.pdf) — the literal on-disk file name, with no quotation marks around it, no paraphrase, no abbreviation, and not the generic "assigned reading." If multiple documents are attached, identify which one this particular rule is drawn from.
-- <b>Statement</b>: State the rule in one or two sentences. Preserve any qualifying language the source uses — don't flatten a qualifier like "materially different" into "different," or otherwise simplify away a distinction the source drew deliberately.
-- <b>Legal Question</b>: What legal question does the rule answer?
-- <b>Requirements</b>: If the rule has a single requirement, state it directly after the colon. If it has multiple requirements, list them as a numbered list indented beneath this header:
-    1. [requirement 1]
-    2. [requirement 2]
-    ...
-- <b>Application</b>: How the rule actually gets used in practice — what question a court or party invokes it to answer, and what triggers reliance on it.
-- <b>Exceptions</b>: Anything that narrows the rule, carves out a category, or states when it does not apply. Pull this from comments, caveats, or surrounding text, not just the black-letter statement.
-
-Separate each rule from the next with a line containing only three hyphens (---), so each rule is a distinct, clearly-bounded block.
-
-Do not end any sentence in this section with a period — the only exception is the Legal Question, which may end with "?" if phrased as a question.
-
-Also distinguish the rule from related rules when useful.
-
-Do not omit a rule simply because it appears obvious.
-
-When the reading gives a rule through a case rather than stating it explicitly, identify the rule that can reasonably be inferred from the case.
-
-### 2. Case Narrative
+### 1. Case Narrative
 
 For every case in the reading, before the structured case brief in the next section, give a plain narrative summary — a few paragraphs of prose (not a bulleted list) that tell the real-world story behind the case, the way you'd explain it out loud to a friend. This section is about what actually happened between the parties out in the world, before anyone went to court — not about the litigation itself. Make sure the narrative explicitly covers:
 
@@ -10701,7 +10676,7 @@ After laying out what actually happened, close with a sentence or two on the leg
 
 If the opinion doesn't state a date or location, say so rather than guessing. This is the version to read first for a quick, intuitive grasp of the case before working through the structured brief.
 
-### 3. Cases
+### 2. Cases
 
 For every case, create a separate case brief containing exactly these fields, in exactly this order:
 
@@ -10713,7 +10688,7 @@ For every case, create a separate case brief containing exactly these fields, in
     - [legally significant fact — what happened, what the plaintiff did, what the defendant did, relevant dates]
     - [fact that became important to the court's reasoning]
     - ...
-- <b>Procedural Posture</b>: Trace the case's full procedural path in chronological order, ending with the posture in the court that authored the assigned opinion, and NEVER state that court's own ruling, reasoning, or disposition — those belong in Holding and Disposition below. Put the chain on the lines following this header, indented beneath it, one step per line, each beginning with "-" followed immediately by the content of that step. Do not bold anything in these lines, do not label them, and do not add any indented line that is not itself a step in the chain.
+- <b>Procedural Posture</b>: Trace the case's full procedural path in chronological order, ending with the posture in the court that authored the assigned opinion, and NEVER state that court's own ruling, reasoning, or disposition — those belong in Holding and Takeaway below. Put the chain on the lines following this header, indented beneath it, one step per line, each beginning with "-" followed immediately by the content of that step. Do not bold anything in these lines, do not label them, and do not add any indented line that is not itself a step in the chain.
 
     Court steps and movement steps must strictly alternate: every court in the chain other than the current one gets its own court step stating what it ruled, and every transition between two courts gets its own movement step — never move from one court step directly to another, and never place the current court immediately after a movement step that departed from a court two levels below. One court produces one line, two courts produce three lines, three courts produce five, four courts produce seven; count your lines against the number of courts before finishing.
 
@@ -10787,7 +10762,7 @@ For every case, create a separate case brief containing exactly these fields, in
     - [Current body]: [Party] is the [applicant / petitioner / claimant / appellant]; [Party] is the [respondent], and [note whether the body sits as a single instance with no appellate layer, and whether its remedial power is declaratory or leaves compliance to the states or to a political organ]
 - <b>Issue</b>: State the legal question the court had to answer, as a precise question (prefer "Whether ___").
 - <b>Holding</b>: Give the current court's answer to the legal issue, and name that court (trial court, appeals court, state supreme court, etc.) rather than referring to it generically as "the court" — Procedural Posture may reference a different, earlier court's ruling, so the court doing the holding must be clear.
-- <b>Rule</b>: Give each rule the court relied on as its name/citation followed by its one-sentence statement — e.g., "Restatement (Second) § 39: A counteroffer constitutes a rejection of the original offer and creates a new offer for the original offeror to accept." Do NOT repeat the full Document/Legal Question/Requirements/Application/Exceptions breakdown here — that belongs in the Rules section above, and each rule must appear there in full under this same name/citation (add it there if it isn't already listed).
+- <b>Rule</b>: Give each rule the court relied on as its name/citation followed by its one-sentence statement — e.g., "Restatement (Second) § 39: A counteroffer constitutes a rejection of the original offer and creates a new offer for the original offeror to accept." Do NOT repeat the full Document/Source/Statement/Requirements/Application breakdown here — that belongs in the Rules section below, and each rule must appear there in full under this same name/citation (add it there if it isn't already listed).
 
     If the court relied on exactly one rule, state it directly after the colon. If it relied on more than one, leave the header line empty after the colon and list every rule indented beneath it, one rule per line, in the same way as Reasoning and the Arguments fields:
     - [rule name/citation]: [one-sentence statement]
@@ -10803,12 +10778,36 @@ For every case, create a separate case brief containing exactly these fields, in
 - <b>Defendant/Appellant's Arguments</b>: Same as above.
     - [argument]
     - ...
-- <b>Disposition</b>: State what the current court ultimately did, naming that court (trial court, appeals court, state supreme court, etc.).
-- <b>Importance</b>: Explain why this case appears in the assigned reading and what I should learn from it.
+- <b>Takeaway</b>: In one to two sentences, state the case's lesson as one exam-ready point I could drop straight into an answer.
 
 Separate each case brief from the next with a line containing only three hyphens (---), so each case is a distinct, clearly-bounded block.
 
 Do not end any sentence in this section with a period — the only exception is the Issue, which may end with "?" if phrased as a question.
+
+### 3. Rules
+
+Identify every important legal rule or principle in the reading — this section is not limited to rules that come from a case; include rules stated directly by the textbook/casebook narrative, Restatement/UCC provisions, and rules established or applied by any case in the reading. Every rule discussed in a case brief in the Cases section above must also appear here in full, under the same name/number used there (see the Cases section's Rule field). State every rule using exactly this format:
+
+<b>Rule: [citation/section, or a short descriptive name if the source doesn't cite one — the rule name names the general doctrine only. Never put a case name, a party's name, or the facts of how the case applied the rule into it, in parentheses or otherwise: the case goes in Source, and how it applied goes in Application. Avoid parentheses and slashes joining alternate names in rule names; e.g. "Collateral agreement test", not "Collateral agreement test (three-part)" or "Collateral agreement test (treating Mrs. Mitchill as principal)". Use a parenthetical only when two rules in the same notes would otherwise have the identical name and need a short doctrinal distinction. Subsection numbers that are part of a citation, like § 2-207(3), are fine]</b>
+
+- <b>Document</b>: Copy the file name character-for-character from the SOURCE: label of the attached material, including its extension (e.g., CB pp 87-93.txt, Lucy v Zehmer.pdf) — the literal on-disk file name, with no quotation marks around it, no paraphrase, no abbreviation, and not the generic "assigned reading." If multiple documents are attached, identify which one this particular rule is drawn from.
+- <b>Source</b>: Restatement / UCC / case holding / textbook narrative — say which, and cite the specific provision, case, or passage it comes from.
+- <b>Statement</b>: State the rule in one or two sentences. Preserve any qualifying language the source uses — don't flatten a qualifier like "materially different" into "different," or otherwise simplify away a distinction the source drew deliberately.
+- <b>Requirements</b>: If the rule has a single requirement, state it directly after the colon. If it has multiple requirements, list them as a numbered list indented beneath this header:
+    1. [requirement 1]
+    2. [requirement 2]
+    ...
+- <b>Application</b>: How the rule actually gets used in practice — what question a court or party invokes it to answer, and what triggers reliance on it.
+
+Separate each rule from the next with a line containing only three hyphens (---), so each rule is a distinct, clearly-bounded block.
+
+Do not end any sentence in this section with a period.
+
+Also distinguish the rule from related rules when useful.
+
+Do not omit a rule simply because it appears obvious.
+
+When the reading gives a rule through a case rather than stating it explicitly, identify the rule that can reasonably be inferred from the case.
 
 ### 4. Definitions
 
@@ -10819,8 +10818,7 @@ Write each term as one plain term. Don't join alternate names or forms with a sl
 <b>[Term]</b>
 
 - <b>Definition</b>: Give a clear definition.
-- <b>Significance</b>: Explain its significance in this reading.
-- <b>Distinction</b>: Distinguish it from similar concepts when necessary.
+- <b>Document</b>: Copy the file name character-for-character from the SOURCE: label of the attached material, including its extension (e.g., CB pp 87-93.txt, Lucy v Zehmer.pdf) — the literal on-disk file name, with no quotation marks around it, no paraphrase, no abbreviation, and not the generic "assigned reading." If multiple documents are attached, identify which one this term is drawn from.
 - <b>Case</b>: Name the case from this reading that the term comes from or is applied in, using the same case name as in the Cases section. If several cases in the reading use it, name each. If it isn't tied to any case in the reading, write "None (general terminology)."
 
 Separate each term from the next with a line containing only three hyphens (---), so each term is a distinct, clearly-bounded block.
@@ -10859,34 +10857,9 @@ Your goal is to create notes that allow me to:
 
 Be extremely faithful to the assigned reading. Do not add outside law unless I specifically ask for it.
 
-FORMATTING: Use <b> to start bold text and </b> to end it (do not use markdown asterisks for bold). Use "-" for every bullet point. A field's own heading (e.g. <b>Rule: ...</b>, <b>Case Name: ...</b>, <b>[Term]</b>) has no bullet and is not indented. Every subheader beneath it (Source, Document, Statement, Legal Question, Requirements, Application, Exceptions, Facts, Procedural Posture, etc.) is bulleted with "-" but is NOT indented. When a subheader has a single value, put that value on the same line right after its colon (e.g. "- Document: CB pp. 68-85"). When a subheader has multiple values as a bulleted or numbered list, put the list on the following lines, indented beneath the subheader, one item per line. When quoting a source, do not use brackets to mark changed capitalization or other alterations (write "When one of the parties..." not "[W]hen one of the parties..."); just capitalize or lowercase the letter as needed for the sentence.
+FORMATTING: Use <b> to start bold text and </b> to end it (do not use markdown asterisks for bold). Use "-" for every bullet point. A field's own heading (e.g. <b>Rule: ...</b>, <b>Case Name: ...</b>, <b>[Term]</b>) has no bullet and is not indented. Every subheader beneath it (Source, Document, Statement, Requirements, Application, Facts, Procedural Posture, Takeaway, etc.) is bulleted with "-" but is NOT indented. When a subheader has a single value, put that value on the same line right after its colon (e.g. "- Document: CB pp. 68-85"). When a subheader has multiple values as a bulleted or numbered list, put the list on the following lines, indented beneath the subheader, one item per line. When quoting a source, do not use brackets to mark changed capitalization or other alterations (write "When one of the parties..." not "[W]hen one of the parties..."); just capitalize or lowercase the letter as needed for the sentence.
 
-# 1. Rules
-
-Identify every important legal rule the court uses or establishes — this includes the rule(s) the court applies to decide the case, any rule it draws from precedent, and any rule it distinguishes or rejects along the way. Every rule discussed in the case brief below must also appear here in full, under the same name/citation used there (see the Case Brief section's Rule field). State every rule using exactly this format:
-
-<b>Rule: [citation/section, or a short descriptive name if the opinion doesn't cite one — the rule name names the general doctrine only. Never put a case name, a party's name, or the facts of how the case applied the rule into it, in parentheses or otherwise: the case goes in Source, and how it applied goes in Application. Avoid parentheses and slashes joining alternate names in rule names; e.g. "Collateral agreement test", not "Collateral agreement test (three-part)" or "Collateral agreement test (treating Mrs. Mitchill as principal)". Use a parenthetical only when two rules in the same notes would otherwise have the identical name and need a short doctrinal distinction. Subsection numbers that are part of a citation, like § 2-207(3), are fine]</b>
-
-- <b>Source</b>: Restatement / UCC / case holding / textbook narrative — here this will normally be a case holding (this case or the precedent it relies on); name the case if the opinion identifies one.
-- <b>Document</b>: Copy the file name character-for-character from the SOURCE: label of the attached material, including its extension (e.g., CB pp 87-93.txt, Lucy v Zehmer.pdf) — the literal on-disk file name, with no quotation marks around it, no paraphrase, no abbreviation, and not the generic "assigned reading."
-- <b>Statement</b>: State the rule in one or two sentences. Preserve any qualifying language the opinion uses — don't flatten a qualifier like "materially different" into "different," or otherwise simplify away a distinction the court drew deliberately.
-- <b>Legal Question</b>: What legal question does the rule answer?
-- <b>Requirements</b>: If the rule has a single requirement, state it directly after the colon. If it has multiple requirements, list them as a numbered list indented beneath this header:
-    1. [requirement 1]
-    2. [requirement 2]
-    ...
-- <b>Application</b>: How the rule actually gets used in practice — what question a court or party invokes it to answer, and what triggers reliance on it.
-- <b>Exceptions</b>: Anything that narrows the rule, carves out a category, or states when it does not apply. Pull this from concurrences, caveats, or surrounding discussion, not just the black-letter statement.
-
-Separate each rule from the next with a line containing only three hyphens (---), so each rule is a distinct, clearly-bounded block.
-
-Do not end any sentence in this section with a period — the only exception is the Legal Question, which may end with "?" if phrased as a question.
-
-If the rule comes from precedent, identify the precedent and explain how the current court uses it.
-
-If the court distinguishes between two different standards, make that distinction explicit.
-
-# 2. Case Narrative
+# 1. Case Narrative
 
 Before the structured case brief in the next section, give a plain narrative summary — a few paragraphs of prose (not a bulleted list) that tell the real-world story behind the case, the way you'd explain it out loud to a friend. This section is about what actually happened between the parties out in the world, before anyone went to court — not about the litigation itself. Make sure the narrative explicitly covers:
 
@@ -10901,7 +10874,7 @@ After laying out what actually happened, close with a sentence or two on the leg
 
 If the opinion doesn't state a date or location, say so rather than guessing. This is the version to read first for a quick, intuitive grasp of the case before working through the structured brief.
 
-# 3. Case Brief
+# 2. Case Brief
 
 Create a complete case brief using exactly this format:
 
@@ -10914,7 +10887,7 @@ Create a complete case brief using exactly this format:
     - [fact that became important to the court's legal analysis]
     - [fact that distinguishes this case from the precedent discussed by the court]
     - ...
-- <b>Procedural Posture</b>: Trace the case's full procedural path in chronological order, ending with the posture in the court that authored the assigned opinion, and NEVER state that court's own ruling, reasoning, or disposition — those belong in Holding and Disposition below. Put the chain on the lines following this header, indented beneath it, one step per line, each beginning with "-" followed immediately by the content of that step. Do not bold anything in these lines, do not label them, and do not add any indented line that is not itself a step in the chain.
+- <b>Procedural Posture</b>: Trace the case's full procedural path in chronological order, ending with the posture in the court that authored the assigned opinion, and NEVER state that court's own ruling, reasoning, or disposition — those belong in Holding and Takeaway below. Put the chain on the lines following this header, indented beneath it, one step per line, each beginning with "-" followed immediately by the content of that step. Do not bold anything in these lines, do not label them, and do not add any indented line that is not itself a step in the chain.
 
     Court steps and movement steps must strictly alternate: every court in the chain other than the current one gets its own court step stating what it ruled, and every transition between two courts gets its own movement step — never move from one court step directly to another, and never place the current court immediately after a movement step that departed from a court two levels below. One court produces one line, two courts produce three lines, three courts produce five, four courts produce seven; count your lines against the number of courts before finishing.
 
@@ -10988,7 +10961,7 @@ Create a complete case brief using exactly this format:
     - [Current body]: [Party] is the [applicant / petitioner / claimant / appellant]; [Party] is the [respondent], and [note whether the body sits as a single instance with no appellate layer, and whether its remedial power is declaratory or leaves compliance to the states or to a political organ]
 - <b>Issue</b>: State the legal issue as a precise question (prefer "Whether ___"). If there are multiple issues, identify the primary issue and any secondary issues.
 - <b>Holding</b>: State exactly what the current court held, in one or two clear sentences, and name that court (trial court, appeals court, state supreme court, etc.) rather than referring to it generically as "the court" — Procedural Posture may reference a different, earlier court's ruling, so the court doing the holding must be clear.
-- <b>Rule</b>: Give each rule the court relied on as its name/citation followed by its one-sentence statement — e.g., "Restatement (Second) § 39: A counteroffer constitutes a rejection of the original offer and creates a new offer for the original offeror to accept." Do NOT repeat the full Document/Legal Question/Requirements/Application/Exceptions breakdown here — that belongs in the Rules section above, and each rule must appear there in full under this same name/citation (add it there if it isn't already listed).
+- <b>Rule</b>: Give each rule the court relied on as its name/citation followed by its one-sentence statement — e.g., "Restatement (Second) § 39: A counteroffer constitutes a rejection of the original offer and creates a new offer for the original offeror to accept." Do NOT repeat the full Document/Source/Statement/Requirements/Application breakdown here — that belongs in the Rules section below, and each rule must appear there in full under this same name/citation (add it there if it isn't already listed).
 
     If the court relied on exactly one rule, state it directly after the colon. If it relied on more than one, leave the header line empty after the colon and list every rule indented beneath it, one rule per line, in the same way as Reasoning and the Arguments fields:
     - [rule name/citation]: [one-sentence statement]
@@ -11004,10 +10977,32 @@ Create a complete case brief using exactly this format:
 - <b>Defendant/Appellant's Arguments</b>: Same as above, then explain which argument the current court accepted and why.
     - [argument]
     - ...
-- <b>Disposition</b>: State exactly what the current court did (e.g. affirmed, reversed, vacated, remanded, granted/denied summary judgment) and what it means for the parties, naming that court (trial court, appeals court, state supreme court, etc.).
-- <b>Importance</b>: Explain why this case appears in the assigned reading and what I should learn from it.
+- <b>Takeaway</b>: In one to two sentences, state the case's lesson as one exam-ready point I could drop straight into an answer.
 
 Do not end any sentence in this section with a period — the only exception is the Issue, which may end with "?" if phrased as a question.
+
+# 3. Rules
+
+Identify every important legal rule the court uses or establishes — this includes the rule(s) the court applies to decide the case, any rule it draws from precedent, and any rule it distinguishes or rejects along the way. Every rule discussed in the Case Brief section above must also appear here in full, under the same name/citation used there (see the Case Brief section's Rule field). State every rule using exactly this format:
+
+<b>Rule: [citation/section, or a short descriptive name if the opinion doesn't cite one — the rule name names the general doctrine only. Never put a case name, a party's name, or the facts of how the case applied the rule into it, in parentheses or otherwise: the case goes in Source, and how it applied goes in Application. Avoid parentheses and slashes joining alternate names in rule names; e.g. "Collateral agreement test", not "Collateral agreement test (three-part)" or "Collateral agreement test (treating Mrs. Mitchill as principal)". Use a parenthetical only when two rules in the same notes would otherwise have the identical name and need a short doctrinal distinction. Subsection numbers that are part of a citation, like § 2-207(3), are fine]</b>
+
+- <b>Document</b>: Copy the file name character-for-character from the SOURCE: label of the attached material, including its extension (e.g., CB pp 87-93.txt, Lucy v Zehmer.pdf) — the literal on-disk file name, with no quotation marks around it, no paraphrase, no abbreviation, and not the generic "assigned reading."
+- <b>Source</b>: Restatement / UCC / case holding / textbook narrative — here this will normally be a case holding (this case or the precedent it relies on); name the case if the opinion identifies one.
+- <b>Statement</b>: State the rule in one or two sentences. Preserve any qualifying language the opinion uses — don't flatten a qualifier like "materially different" into "different," or otherwise simplify away a distinction the court drew deliberately.
+- <b>Requirements</b>: If the rule has a single requirement, state it directly after the colon. If it has multiple requirements, list them as a numbered list indented beneath this header:
+    1. [requirement 1]
+    2. [requirement 2]
+    ...
+- <b>Application</b>: How the rule actually gets used in practice — what question a court or party invokes it to answer, and what triggers reliance on it.
+
+Separate each rule from the next with a line containing only three hyphens (---), so each rule is a distinct, clearly-bounded block.
+
+Do not end any sentence in this section with a period.
+
+If the rule comes from precedent, identify the precedent and explain how the current court uses it.
+
+If the court distinguishes between two different standards, make that distinction explicit.
 
 # 4. Definitions
 
@@ -11018,8 +11013,7 @@ Write each term as one plain term. Don't join alternate names or forms with a sl
 <b>[Term]</b>
 
 - <b>Definition</b>: Give a clear definition.
-- <b>Significance</b>: Explain its significance in this reading.
-- <b>Distinction</b>: Distinguish it from similar concepts when necessary.
+- <b>Document</b>: Copy the file name character-for-character from the SOURCE: label of the attached material, including its extension (e.g., CB pp 87-93.txt, Lucy v Zehmer.pdf) — the literal on-disk file name, with no quotation marks around it, no paraphrase, no abbreviation, and not the generic "assigned reading." If multiple documents are attached, identify which one this term is drawn from.
 - <b>Case</b>: Name the case from this reading that the term comes from or is applied in, using the same case name as in the Cases section. If several cases in the reading use it, name each. If it isn't tied to any case in the reading, write "None (general terminology)."
 
 Include procedural terms, doctrinal terms, and specialized legal terminology. Separate each term from the next with a line containing only three hyphens (---), so each term is a distinct, clearly-bounded block.
@@ -11049,7 +11043,7 @@ Do not give me a generic summary.
 
 I want a law-school case brief and analytical study guide that preserves:
 
-FACTS → PROCEDURAL POSTURE → ISSUE → RULE → ARGUMENTS → REASONING → APPLICATION → HOLDING → DISPOSITION.
+FACTS → PROCEDURAL POSTURE → ISSUE → RULE → ARGUMENTS → REASONING → APPLICATION → HOLDING → TAKEAWAY.
 
 The final notes should allow me to explain not only WHAT the court decided, but WHY it decided it and HOW the result would change if the legally significant facts changed.`;
 
@@ -11102,10 +11096,8 @@ For any legal rule, state it using exactly this format:
 - **Source:** Restatement / UCC / case holding / textbook narrative — say which, and cite the specific provision, case, or passage it comes from.
 - **Document:** Name the exact file this rule comes from, using its full file name and extension exactly as it appears in the SOURCE: label of the attached material (e.g., "CB pp 87-93.txt", "Lucy v Zehmer.pdf") — not a paraphrase and not the generic "assigned reading." If multiple documents are attached, identify which one this particular rule is drawn from.
 - **Statement:** State the rule in one or two sentences. Preserve any qualifying language the source uses — don't flatten a qualifier like "materially different" into "different," or otherwise simplify away a distinction the source drew deliberately.
-- **Legal Question:** What legal question does the rule answer?
 - **Requirements:** Break the rule into its component parts. If the source states it as a single element rather than a multi-part test, say so rather than forcing it into a list.
 - **Application:** How the rule actually gets used in practice — what question a court or party invokes it to answer, and what triggers reliance on it.
-- **Exceptions:** Anything that narrows the rule, carves out a category, or states when it does not apply. Pull this from comments, caveats, or surrounding text, not just the black-letter statement.
 
 For doctrines, principles, distinctions, and terminology, give a brief explanation of each. Bold the name of every term/doctrine/distinction the first time you introduce it (e.g. **consideration**), so key vocabulary stands out from the surrounding explanation.
 
@@ -11178,7 +11170,7 @@ These are NOT case readings and NOT textbook chapters. Do not create case briefs
 
 The purpose of these notes is to help me quickly understand and remember the legal rules before Contracts class.
 
-FORMATTING: Use <b> to start bold text and </b> to end it (do not use markdown asterisks for bold). Use "-" for every bullet point. A field's own heading (e.g. <b>Rule: ...</b>, <b>[Term]</b>) has no bullet and is not indented. Every subheader beneath it (Source, Document, Statement, Legal Question, Requirements, Application, Exceptions) is bulleted with "-" but is NOT indented. When a subheader has a single value, put that value on the same line right after its colon (e.g. "- Document: CB pp. 68-85"). When a subheader has multiple values as a bulleted or numbered list, put the list on the following lines, indented beneath the subheader, one item per line. When quoting a source, do not use brackets to mark changed capitalization or other alterations (write "When one of the parties..." not "[W]hen one of the parties..."); just capitalize or lowercase the letter as needed for the sentence.
+FORMATTING: Use <b> to start bold text and </b> to end it (do not use markdown asterisks for bold). Use "-" for every bullet point. A field's own heading (e.g. <b>Rule: ...</b>, <b>[Term]</b>) has no bullet and is not indented. Every subheader beneath it (Document, Source, Statement, Requirements, Application, Definition, Case) is bulleted with "-" but is NOT indented. When a subheader has a single value, put that value on the same line right after its colon (e.g. "- Document: CB pp. 68-85"). When a subheader has multiple values as a bulleted or numbered list, put the list on the following lines, indented beneath the subheader, one item per line. When quoting a source, do not use brackets to mark changed capitalization or other alterations (write "When one of the parties..." not "[W]hen one of the parties..."); just capitalize or lowercase the letter as needed for the sentence.
 
 ## 1. Rules
 
@@ -11186,20 +11178,18 @@ For every Restatement section, UCC provision, or other legal rule in the assigne
 
 <b>Rule: [citation/section, or a descriptive name if uncited — the rule name names the general doctrine only. Never put a case name, a party's name, or the facts of how the case applied the rule into it, in parentheses or otherwise: the case goes in Source, and how it applied goes in Application. Avoid parentheses and slashes joining alternate names in rule names; e.g. "Collateral agreement test", not "Collateral agreement test (three-part)" or "Collateral agreement test (treating Mrs. Mitchill as principal)". Use a parenthetical only when two rules in the same notes would otherwise have the identical name and need a short doctrinal distinction. Subsection numbers that are part of a citation, like § 2-207(3), are fine]</b>
 
-- <b>Source</b>: Restatement / UCC / case holding / textbook narrative — say which, and cite the specific section or provision.
 - <b>Document</b>: Name the exact file this rule comes from, using its full file name and extension exactly as it appears in the SOURCE: label of the attached material (e.g., CB pp 87-93.txt, Lucy v Zehmer.pdf) — not a paraphrase and not the generic "assigned reading." If multiple documents are attached, identify which one this particular rule is drawn from.
+- <b>Source</b>: Restatement / UCC / case holding / textbook narrative — say which, and cite the specific section or provision.
 - <b>Statement</b>: State the rule in one or two sentences. Preserve any qualifying language the source uses — don't flatten a qualifier like "materially different" into "different," or otherwise simplify away a distinction the source drew deliberately.
-- <b>Legal Question</b>: What legal question does the rule answer?
 - <b>Requirements</b>: If the rule has a single requirement, state it directly after the colon. If it has multiple requirements, list them as a numbered list indented beneath this header:
     1. [requirement 1]
     2. [requirement 2]
     ...
 - <b>Application</b>: How the rule actually gets used in practice — what question a court or party invokes it to answer, and what triggers reliance on it.
-- <b>Exceptions</b>: Anything that narrows the rule, carves out a category, or states when it does not apply. Pull this from comments, caveats, or surrounding text, not just the black-letter statement.
 
 Separate each rule from the next with a line containing only three hyphens (---), so each rule is a distinct, clearly-bounded block.
 
-Do not end any sentence in this section with a period — the only exception is the Legal Question, which may end with "?" if phrased as a question.
+Do not end any sentence in this section with a period.
 
 Preserve the terminology used by the source.
 
@@ -11244,8 +11234,9 @@ Write each term as one plain term. Don't join alternate names or forms with a sl
 
 <b>[Term]</b>
 
-- <b>Meaning</b>: [meaning]
-- <b>Why it matters</b>: [why it matters]
+- <b>Definition</b>: [definition]
+- <b>Document</b>: Copy the file name character-for-character from the SOURCE: label of the attached material, including its extension (e.g., CB pp 87-93.txt, Lucy v Zehmer.pdf) — the literal on-disk file name, with no quotation marks around it, no paraphrase, no abbreviation, and not the generic "assigned reading." If multiple documents are attached, identify which one this term is drawn from.
+- <b>Case</b>: Name the case from this reading that the term comes from or is applied in, using the same case name as in the Cases section. If several cases in the reading use it, name each. If it isn't tied to any case in the reading, write "None (general terminology)."
 
 Keep definitions concise. Do not end any sentence in this section with a period.
 
@@ -17001,9 +16992,9 @@ function qzCaseParse(text, list){
   return out;
 }
 const qzBriefLine = s => String(s || "").replace(/^\s*-\s*/gm, "").replace(/\s*\n\s*/g, " ").trim();
-// A correct answer gets just the case's takeaway: the first point of the
-// brief's "importance" field (falling back to the holding if it's empty).
-const qzTakeaway = c => qzBriefLine(String(c.importance || "").split(/\n\s*-\s*/)[0]) || qzBriefLine(c.holding);
+// A correct answer gets just the case's takeaway (falling back to the
+// holding if it's empty, and to the legacy "importance" field for old rows).
+const qzTakeaway = c => qzBriefLine(String(c.takeaway || c.importance || "").split(/\n\s*-\s*/)[0]) || qzBriefLine(c.holding);
 function qzCaseCard(q, i){
   const done = q.pick !== null;
   const verdict = q.ok ? "Correct" : q.pick ? "Not quite" : "Revealed";
