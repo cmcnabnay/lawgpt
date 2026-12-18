@@ -5884,7 +5884,7 @@ const TABLE_FIELD_CONFIG = {
     hidden: ["legal_question", "exceptions"]
   },
   definitions: {
-    order: ["term", "course", "definition", "document", "case"],
+    order: ["term", "course", "document", "definition", "case"],
     hidden: ["significance", "distinction", "meaning", "why_it_matters"],
     // Label rows in the "load an existing row" dropdown as "Term — Course"
     // rather than the first column after the key (the full definition).
@@ -6656,7 +6656,7 @@ function populateDatabaseTableList(){
     if (expandedDbTables.has(t.name)){
       const cols = document.createElement("div");
       cols.className = "database-table-columns";
-      (t.columns || []).forEach(c => {
+      orderedTableColumnsForDisplay(t).forEach(c => {
         const colEl = document.createElement("div");
         colEl.className = "database-table-column" + (c.isPrimaryKey ? " pk" : "");
         colEl.textContent = c.name + (c.isPrimaryKey ? " (primary key)" : "") + " — " + c.type;
@@ -6672,16 +6672,38 @@ function populateDatabaseTableList(){
 // mode keeps the order it was written in. Columns not listed here are
 // appended after these, in whatever order the database returned them.
 const DB_RESULT_COLUMN_ORDER = {
-  cases: ["course", "case", "document", "facts", "procedural_posture", "issue", "holding", "rule", "reasoning", "plantiff_arguments", "defendant_arguments", "takeaway"],
-  rules: ["course", "rule_name", "document", "source", "statement", "requirements", "application"],
-  definitions: ["course", "term", "definition", "document", "case"]
+  cases: ["course", "document", "case", "facts", "procedural_posture", "issue", "holding", "rule", "reasoning", "plantiff_arguments", "defendant_arguments", "takeaway"],
+  rules: ["course", "document", "rule_name", "source", "statement", "requirements", "application"],
+  definitions: ["course", "document", "term", "definition", "case"]
 };
+
+function hiddenTableColumns(tableName){
+  const config = TABLE_FIELD_CONFIG[tableName];
+  return new Set((config && config.hidden) || []);
+}
+
+// Left-panel column list for an expanded table: primary key first, then the
+// display order for that table, with legacy hidden columns omitted.
+function orderedTableColumnsForDisplay(tableInfo){
+  const all = tableInfo.columns || [];
+  const order = DB_RESULT_COLUMN_ORDER[tableInfo.name];
+  const hidden = hiddenTableColumns(tableInfo.name);
+  const visible = all.filter(c => !hidden.has(c.name));
+  if (!order) return visible;
+  const pk = visible.filter(c => c.isPrimaryKey);
+  const ordered = order.map(name => visible.find(c => c.name === name && !c.isPrimaryKey)).filter(Boolean);
+  const rest = visible.filter(c => !c.isPrimaryKey && !order.includes(c.name));
+  return pk.concat(ordered, rest);
+}
 
 function orderDbResultColumns(query, columns){
   const m = /^\s*select\s+\*\s+from\s+(?:"?public"?\.)?"?(\w+)"?/i.exec(String(query || ""));
-  const order = m && DB_RESULT_COLUMN_ORDER[m[1].toLowerCase()];
+  const tableName = m && m[1].toLowerCase();
+  const order = tableName && DB_RESULT_COLUMN_ORDER[tableName];
   if (!order) return columns;
-  return order.filter(c => columns.includes(c)).concat(columns.filter(c => !order.includes(c)));
+  const hidden = hiddenTableColumns(tableName);
+  const visible = columns.filter(c => !hidden.has(c));
+  return order.filter(c => visible.includes(c)).concat(visible.filter(c => !order.includes(c)));
 }
 
 function renderDbResults(data, query){
@@ -6888,10 +6910,12 @@ function getDbSearchState(tableName){
 
 // The table's columns in the same order its results are displayed.
 function orderedSearchColumns(tableInfo){
-  const names = tableInfo.columns.map(c => c.name);
   const order = DB_RESULT_COLUMN_ORDER[tableInfo.name];
+  const hidden = hiddenTableColumns(tableInfo.name);
+  const visible = tableInfo.columns.filter(c => !hidden.has(c.name));
+  const names = visible.map(c => c.name);
   const ordered = order ? order.filter(c => names.includes(c)).concat(names.filter(c => !order.includes(c))) : names;
-  return ordered.map(n => tableInfo.columns.find(c => c.name === n));
+  return ordered.map(n => visible.find(c => c.name === n));
 }
 
 function renderDbSearchBuilder(){
