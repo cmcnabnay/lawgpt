@@ -119,8 +119,8 @@ const OPENROUTER_MODELS = [
   { id: "recursive/flint-v1.1:free"},
   { id: "~z-ai/glm-latest:free"},
   { id: "z-ai/glm-5.3:free"},
-  { id: "scaledown/toolcall-fast:free"},
-  { id: "prime-intellect/intellect-4:free"}
+  { id: "prime-intellect/intellect-4:free"},
+  { id: "particle-ai/particle-1:free"}
 ];
 const OPENROUTER_MODEL_IDS = new Set(OPENROUTER_MODELS.map(m => m.id));
 
