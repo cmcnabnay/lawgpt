@@ -193,6 +193,8 @@ function openrouterRequest(model, input, withCorpus, userId) {
 // the subscription this CLI is logged into. The legacy "claude-code" id (an
 // option value saved before this change) still works and maps to the default.
 const CLAUDE_CODE_MODELS = [
+  { id: "claude-opus-5-6", label: "Opus 5.6" },
+  { id: "claude-sonnet-5-6", label: "Sonnet 5.6" },
   { id: "claude-opus-5-5", label: "Opus 5.5" },
   { id: "claude-sonnet-5-5", label: "Sonnet 5.5" },
   { id: "claude-haiku-5-5", label: "Haiku 5.5" },
