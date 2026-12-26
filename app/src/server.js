@@ -29,6 +29,12 @@ const { getPca, SCOPES } = require("./email-auth");
 // Creates the express application
 const app = express();
 
+// A reverse proxy or tunnel on this same machine (nginx, Tailscale Funnel)
+// passes the visitor's address in X-Forwarded-For. Trusting it only from
+// loopback makes req.ip the real visitor there, so the rate limits count each
+// visitor separately, while anyone connecting directly can't fake an address.
+app.set("trust proxy", "loopback");
+
 //In memory document store
 const documentStore = require("./document-store");
 const userDocumentStore = require("./user-document-store");
