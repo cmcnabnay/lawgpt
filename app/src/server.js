@@ -557,15 +557,15 @@ function requireLogin(req, res, next) {
   next();
 }
 
-// Gates the /api/db/* admin routes (full read/write, raw SQL). Localhost
-// keeps working the same as before (you, on the EC2 box or an SSH tunnel);
-// signing in with an 'admin'-role account now also works, from anywhere,
-// so this doesn't depend on where you're physically connecting from.
+// Gates the /api/db/* admin routes (full read/write, raw SQL). Signing in
+// with an 'admin'-role account is the only way in, from anywhere. Being on
+// localhost deliberately grants nothing: behind a reverse proxy or tunnel
+// (nginx, Tailscale Funnel) every visitor's request comes from localhost.
 // Everyone else -- signed in as a plain 'user' account or not signed in at
 // all -- stays on the read-only public endpoints (/api/cases etc.,
 // /api/public-query), same as before this existed.
 function requireDbAdmin(req, res, next) {
-  if (isLocalhostRequest(req) || (req.session && req.session.role === "admin")) {
+  if (req.session && req.session.role === "admin") {
     return next();
   }
   return res.status(403).json({ error: { message: "Admin access required." } });
@@ -605,13 +605,15 @@ async function supabaseRequest(pathAndQuery, options) {
   return { ok: res.ok, status: res.status, data };
 }
 
-// Shared by requireLocalhost/requireDbAdmin below -- used for admin-only
-// and machine-only routes (the Database tab, revealing a file on disk),
-// not for OpenAI provider choice anymore -- that's a per-account setting
-// now (see getPersonalApiKey).
+// Used by requireLocalhost below, for machine-only routes (revealing a file
+// on disk) -- never to grant admin access (see requireDbAdmin). A request
+// relayed by a reverse proxy or tunnel on this machine also arrives from
+// localhost, so one carrying any proxy header doesn't count as local.
+const PROXY_HEADERS = ["x-forwarded-for", "x-forwarded-proto", "x-forwarded-host", "x-real-ip", "forwarded", "via"];
 function isLocalhostRequest(req) {
   const ip = req.ip || req.connection.remoteAddress || "";
-  return ip === "127.0.0.1" || ip === "::1" || ip === "::ffff:127.0.0.1";
+  const isLoopback = ip === "127.0.0.1" || ip === "::1" || ip === "::ffff:127.0.0.1";
+  return isLoopback && !PROXY_HEADERS.some(h => req.headers[h] !== undefined);
 }
 
 // For routes that only make sense run on this machine itself (e.g.
@@ -1158,9 +1160,9 @@ app.post("/api/chat", async (req, res) => {
     // user could otherwise run arbitrary-cost sessions on the admin's own
     // Claude account. The frontend only shows the option in #modelSelect to
     // isAdminUser (see applyChatProviderToModelSelect in lawgpt.html), but
-    // that's cosmetic -- this is the enforcement, same isLocalhostRequest-or-
-    // admin-role check requireDbAdmin uses for the other admin-only routes.
-    if (useClaudeCode && !(isLocalhostRequest(req) || (req.session && req.session.role === "admin"))) {
+    // that's cosmetic -- this is the enforcement, same admin-role check
+    // requireDbAdmin uses for the other admin-only routes.
+    if (useClaudeCode && !(req.session && req.session.role === "admin")) {
       return res.status(403).json({ error: { message: "Claude models are admin-only." } });
     }
 
@@ -1962,7 +1964,7 @@ app.post("/api/public-query", publicQueryLimiter, async (req, res) => {
 });
 
 // ---- Generic table access (Notes tab's row editor + the Database tab) ----
-// Admin tooling only -- gated behind requireDbAdmin (localhost, or a
+// Admin tooling only -- gated behind requireDbAdmin (a
 // signed-in account with role='admin') since it can read/write/delete any
 // table in the schema and, via /api/db/query, run arbitrary SQL. Not
 // limited to `cases` -- any table in the public schema, introspected live
@@ -1982,7 +1984,7 @@ function requireSupabaseConfigured(req, res, next) {
 // ~/Documents/setup-user-accounts.sql) and would otherwise show up here
 // too via PostgREST's introspection below, which is exactly the kind of
 // thing (raw password hashes, session tokens) this editor has no business
-// exposing. Direct SQL via /api/db/query (still admin/localhost-only,
+// exposing. Direct SQL via /api/db/query (still admin-only,
 // unrestricted) is the escape hatch for genuinely needing those.
 const BROWSABLE_TABLES = new Set(["cases", "rules", "definitions"]);
 

@@ -51,10 +51,13 @@ router.use(requireLogin);
 // server.js to avoid a circular require (server.js is what mounts this
 // router). Only ever true when the HTTP request itself originated from this
 // same machine, which is the one case where "open a real terminal window"
-// (see POST /runs/:id/open-terminal below) can actually work.
+// (see POST /runs/:id/open-terminal below) can actually work -- so a request
+// relayed by a reverse proxy or tunnel on this machine doesn't count.
+const PROXY_HEADERS = ["x-forwarded-for", "x-forwarded-proto", "x-forwarded-host", "x-real-ip", "forwarded", "via"];
 function isLocalhostRequest(req) {
   const ip = req.ip || (req.connection && req.connection.remoteAddress) || "";
-  return ip === "127.0.0.1" || ip === "::1" || ip === "::ffff:127.0.0.1";
+  const isLoopback = ip === "127.0.0.1" || ip === "::1" || ip === "::ffff:127.0.0.1";
+  return isLoopback && !PROXY_HEADERS.some(h => req.headers[h] !== undefined);
 }
 
 function requireLocalhost(req, res, next) {

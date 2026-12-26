@@ -381,9 +381,9 @@ function startRun(userId, runId, prompt, cwd, title, pdfFiles = [], { restricted
 // and `claude --resume` scoping is unchanged), but can only read
 // documents/ and notes/ and answer in its response text. dontAsk denies
 // anything not on the allow list without prompting (nothing could answer a
-// prompt in -p anyway). WebFetch is blocked specifically because a request
-// to localhost:3000 passes server.js's isLocalhostRequest, which would hand
-// it the admin-only /api/db/* routes. The deny rules keep Glob/Grep (which
+// prompt in -p anyway). WebFetch is blocked so a restricted run can't
+// reach this server's own machine-only routes (server.js's requireLocalhost)
+// or anything else on its network. The deny rules keep Glob/Grep (which
 // honor Read rules) from surfacing app source or secrets like app/.env, and
 // --strict-mcp-config keeps the server account's own MCP servers out.
 // Admins (restricted: false) keep the original --permission-mode auto.
